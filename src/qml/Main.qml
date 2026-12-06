@@ -135,15 +135,15 @@ ApplicationWindow {
     onDialogChanged: {
         if (dialog === "write") writeDialog.begin()
         if (dialog === "confirm") writeDialog.begin(1, "confirm")
-        if (dialog === "setlist") { win.tab = "setlist"; setListPage.openWrite() }
+        if (dialog === "setlist") { win.tab = "setlist"; setListLoader.item.openWrite() }
         // filter:<country>,<genre family>, e.g. filter:br,rock or filter:,metal
-        if (dialog.startsWith("filter:")) { const f = dialog.slice(7).split(","); win.tab = "presets"; presetsPage.region = f[0] || ""; presetsPage.family = f[1] || "" }
-        if (dialog === "names") { win.tab = "help"; helpPage.category = "names" }
+        if (dialog.startsWith("filter:")) { const f = dialog.slice(7).split(","); win.tab = "presets"; presetsLoader.item.region = f[0] || ""; presetsLoader.item.family = f[1] || "" }
+        if (dialog === "names") { win.tab = "help"; helpLoader.item.category = "names" }
         if (dialog === "update") updatePopup.open()
         if (dialog === "pedalswitch") { patch.setValue("preamp", "gain", 80); win.guarded(() => pedal.openCurrent(), true) }
         if (dialog.startsWith("help:")) {
-            const h = dialog.slice(5).split(","); win.tab = "help"; helpPage.category = h[0]
-            if (h[1]) Qt.callLater(() => helpPage.selected = helpPage.shown.find(e => e.type === h[1]) || helpPage.selected)
+            const h = dialog.slice(5).split(","); win.tab = "help"; const help = helpLoader.item; help.category = h[0]
+            if (h[1]) Qt.callLater(() => help.selected = help.shown.find(e => e.type === h[1]) || help.selected)
         }
         if (dialog.startsWith("restore:")) writeDialog.beginRestore("file://" + dialog.slice(8))
     }
@@ -314,12 +314,16 @@ ApplicationWindow {
                     }
                 }
 
-                PresetsPage {
-                    id: presetsPage
-                    onLoadRequested: recipe => win.guarded(() => { patch.loadRecipe(recipe); win.tab = "editor" })
+                // Built the first time their tab opens, so the app starts faster.
+                Loader {
+                    id: presetsLoader
+                    active: win.tab === "presets" || item !== null
+                    sourceComponent: PresetsPage {
+                        onLoadRequested: recipe => win.guarded(() => { patch.loadRecipe(recipe); win.tab = "editor" })
+                    }
                 }
-                SetListPage { id: setListPage }
-                HelpPage { id: helpPage }
+                Loader { id: setListLoader; active: win.tab === "setlist" || item !== null; sourceComponent: SetListPage {} }
+                Loader { id: helpLoader; active: win.tab === "help" || item !== null; sourceComponent: HelpPage {} }
                 }
             }
 

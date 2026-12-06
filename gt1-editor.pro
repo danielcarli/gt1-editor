@@ -16,7 +16,8 @@ HEADERS += \
     src/app/patchmodel.h \
     src/app/theme.h \
     src/app/translator.h \
-    src/app/updater.h
+    src/app/updater.h \
+    src/app/splash.h
 
 SOURCES += \
     src/main.cpp \
@@ -26,7 +27,8 @@ SOURCES += \
     src/app/patchmodel.cpp \
     src/app/theme.cpp \
     src/app/translator.cpp \
-    src/app/updater.cpp
+    src/app/updater.cpp \
+    src/app/splash.cpp
 
 RESOURCES += src/resources.qrc
 

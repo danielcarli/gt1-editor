@@ -285,5 +285,6 @@
   "Opened %1 in the editor, but the GT-1 did not switch: %2": "%1 abierto en el editor, pero la GT-1 no cambió: %2",
   "The GT-1 did not switch to %1": "la GT-1 no pasó a %1",
   "The GT-1 is playing \"%1\", not %2": "la GT-1 está tocando «%1», no %2",
-  "The GT-1 was disconnected": "La GT-1 se desconectó"
+  "The GT-1 was disconnected": "La GT-1 se desconectó",
+  "GT-1 Editor is loading…": "Cargando GT-1 Editor…"
 }

@@ -4,6 +4,8 @@
 #include <QFontDatabase>
 #include <QGuiApplication>
 #include <QIcon>
+#include <QLocalServer>
+#include <QLocalSocket>
 #include <QQmlApplicationEngine>
 #include <QQmlEngine>
 #include <QQmlContext>
@@ -13,12 +15,14 @@
 #include <QTimer>
 #include <QFile>
 #include <QUrl>
+#include <memory>
 
 #include "app/library.h"
 #include "app/pedalslots.h"
 #include "app/patchmodel.h"
 #include "app/theme.h"
 #include "app/setlist.h"
+#include "app/splash.h"
 #include "app/translator.h"
 #include "app/updater.h"
 #include "core/gt1device.h"
@@ -56,6 +60,22 @@ int main(int argc, char *argv[]) {
     cli.addOptions({shotOption, sizeOption, selectOption, tabOption, setListOption, dialogOption, offlineOption, languageOption});
     cli.process(app);
 
+    // One copy at a time: a second launch asks the running one to come to
+    // the front and quits. Screenshot mode always runs on its own.
+    const QString instanceName = QStringLiteral("gt1-editor-%1").arg(qEnvironmentVariable("USER", qEnvironmentVariable("USERNAME")));
+    QLocalServer instanceServer;
+    if (!cli.isSet(shotOption)) {
+        QLocalSocket running;
+        running.connectToServer(instanceName);
+        if (running.waitForConnected(500)) {
+            running.write("show\n");
+            running.waitForBytesWritten(500);
+            return 0;
+        }
+        QLocalServer::removeServer(instanceName); // left over after a crash
+        instanceServer.listen(instanceName);
+    }
+
     for (const char *font : {":/fonts/SpaceGrotesk.ttf", ":/fonts/BarlowCondensed-Medium.ttf",
                              ":/fonts/BarlowCondensed-SemiBold.ttf", ":/fonts/IBMPlexMono-Regular.ttf"})
         QFontDatabase::addApplicationFont(font);
@@ -77,6 +97,14 @@ int main(int argc, char *argv[]) {
     app.installTranslator(&translator);
 
     Theme theme;
+
+    // Shown at once while the interface loads (a few seconds on older
+    // machines); not in screenshot mode.
+    std::unique_ptr<Splash> splash;
+    if (!cli.isSet(shotOption)) {
+        splash = std::make_unique<Splash>(QCoreApplication::translate("main", "GT-1 Editor is loading…"), QColor(theme.accent()));
+        splash->showNow();
+    }
     RtMidiBackend midi;
     Gt1Device device(&midi);
     PatchModel patch;
@@ -108,6 +136,27 @@ int main(int argc, char *argv[]) {
     engine.load(QUrl("qrc:/qml/Main.qml"));
     if (engine.rootObjects().isEmpty())
         return 1;
+    {
+        auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+        QObject::connect(&instanceServer, &QLocalServer::newConnection, window, [&instanceServer, window] {
+            while (QLocalSocket *other = instanceServer.nextPendingConnection())
+                QObject::connect(other, &QLocalSocket::disconnected, other, &QObject::deleteLater);
+            if (window->visibility() == QWindow::Minimized)
+                window->showNormal();
+            window->show();
+            window->raise();
+            window->requestActivate();
+            window->alert(0);
+        });
+    }
+    if (splash) {
+        // Closes once the main window has drawn its first frame.
+        auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+        QObject::connect(window, &QQuickWindow::frameSwapped, splash.get(), [&splash] {
+            if (splash)
+                QTimer::singleShot(0, [&splash] { splash.reset(); });
+        }, Qt::SingleShotConnection);
+    }
     if (!cli.isSet(offlineOption))
         device.start();
 

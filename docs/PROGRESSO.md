@@ -149,6 +149,11 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - O eco da própria troca não conta como troca feita no pedal (`m_selecting`).
 - Confirmado na GT-1 real (U22 → U02 → U22): `docs/protocol/captures/2026-12-06-select-patch.md`.
 
+### 2026-12-06 (abertura mais rápida, splash e cópia única)
+- As abas Presets, Repertório e Ajuda são criadas na primeira vez que abrem (`Loader`): o primeiro quadro caiu de ~3,1 s para ~2,1 s (medido offscreen; na tela, ~1,75 s). Pré-compilar o QML (`qtquickcompiler`) não mudou nada e ficou desligado.
+- Splash (`src/app/splash.*`): janela pintada com QPainter, sem QML, com "GT-1 Editor carregando…" traduzido; aparece ~0,5 s depois do clique e fecha no primeiro quadro da janela principal. Tamanho fixo, então o Hyprland a deixa flutuando.
+- Cópia única: `QLocalServer` "gt1-editor-<usuário>". Abrir de novo traz a janela aberta para a frente e sai (~0,5 s). O modo de screenshot ignora isso.
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.
