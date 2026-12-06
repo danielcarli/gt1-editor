@@ -147,7 +147,7 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 ### 2026-12-06 (clicar num slot troca a pedaleira)
 - Clicar num patch de usuário abre no editor e troca a GT-1 para o mesmo slot: modo editor, DT1 `00 01 00 00` = número do slot (fonte S2, "verified"), modo editor desligado. Depois relê o número e o nome tocando agora e só dá certo se baterem com o slot (S1 numera diferente; a checagem pega isso). Não grava nada.
 - O eco da própria troca não conta como troca feita no pedal (`m_selecting`).
-- **Falta confirmar na GT-1 real** e então marcar a escrita de `00 01 00 00` como CONFIRMADA em `docs/protocol/gt1-address-map.md`.
+- Confirmado na GT-1 real (U22 → U02 → U22): `docs/protocol/captures/2026-12-06-select-patch.md`.
 
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.

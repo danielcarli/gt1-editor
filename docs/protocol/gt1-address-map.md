@@ -22,7 +22,7 @@ ou documento oficial. Status: `CONFIRMADO` (testado na pedaleira), `FONTE` (docu
 | Patch temporário | `60 00 00 00` | até `60 00 11 19` (sem bytes em `10 00`–`10 0F`) | CONFIRMADO (leitura) | captures/2026-12-06-patch-memory.md; rascunho §1 |
 | Patches de usuário U01–U99 | `10 nn 00 00`, n = 0…98 | igual ao temporário | CONFIRMADO (leitura dos 99) | captures/2026-12-06-patch-memory.md |
 | Nome do patch | `+00 00`–`+00 0F` em cada área | 16 bytes ASCII | CONFIRMADO | captures/2026-12-06-fase0.md |
-| Número do patch atual | `00 01 00 00` | 2 bytes (`00 00` = U01) | CONFIRMADO (leitura) | captures/2026-12-06-patch-memory.md |
+| Número do patch atual | `00 01 00 00` | 2 bytes `hi lo`, hi·128+lo (`00 00` = U01, `00 15` = U22) | CONFIRMADO (leitura e troca de patch em modo editor) | captures/2026-12-06-patch-memory.md; captures/2026-12-06-select-patch.md |
 | Cadeia de sinal | `60 00 07 20` | 20 bytes, IDs da fonte S2 | CONFIRMADO (leitura) | PROGRESSO (v0.3); captures/2026-12-06-patch-memory.md |
 | Parâmetros | ver `src/data/params.json` | 925 | FONTE; os 925 dentro da faixa num patch real | rascunho §6; captures/2026-12-06-patch-memory.md |
 | Sistema | `00 00 xx xx` | — | FONTE | rascunho §7 |
