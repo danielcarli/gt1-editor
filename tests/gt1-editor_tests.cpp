@@ -130,6 +130,16 @@ private:
         QFile file(QFINDTESTDATA("data/u01-70s-us-hard-rock.bin"));
         return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
     }
+    // True when every DT1 sent is editor mode or (if allowed) the patch number:
+    // nothing that changes a patch or the memory.
+    static bool onlyEditorMode(const QList<QByteArray> &dt1, bool selectAllowed = false) {
+        for (const QByteArray &m : dt1) {
+            const auto msg = parse(m, gt1::ModelId);
+            if (!msg || !(msg->address == gt1::EditorMode || (selectAllowed && msg->address == gt1::CurrentPatchNumber)))
+                return false;
+        }
+        return true;
+    }
     static void write(const QString &path, const QByteArray &contents) {
         QFile file(path);
         QVERIFY(file.open(QIODevice::WriteOnly));
@@ -201,8 +211,37 @@ private slots:
         device.start();
         QTRY_COMPARE(device.state(), QString("connected"));
         QTest::qWait(150); // let a few polls go out
-        for (const QByteArray &m : midi.sent)
-            QVERIFY(m.size() < 8 || quint8(m[7]) != CmdDT1);
+        // Only editor mode, switched on to read the patch number and off again
+        // (also when the unit does not answer): nothing that changes a patch
+        // or the memory.
+        const auto dt1 = [&] {
+            QList<QByteArray> list;
+            for (const QByteArray &m : midi.sent)
+                if (m.size() >= 8 && quint8(m[7]) == CmdDT1)
+                    list << m;
+            return list;
+        };
+        QTRY_VERIFY_WITH_TIMEOUT(dt1().isEmpty() || parse(dt1().last(), gt1::ModelId)->payload == QByteArray(1, '\0'), 3000);
+        QVERIFY(onlyEditorMode(dt1()));
+    }
+
+    void showsTheSlotPlaying() {
+        FakeGt1 gt1(u01());
+        gt1.current = 21;
+        gt1.temp = gt1.user[21];
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        device.start();
+        QTRY_COMPARE_WITH_TIMEOUT(device.patchSlot(), QString("U22"), 5000);
+        QCOMPARE(device.patchName(), QString("SLOT 22"));
+        QTRY_VERIFY_WITH_TIMEOUT(!gt1.editorMode, 2000);
+
+        // Switched on the unit: number and name follow.
+        gt1.current = 4;
+        gt1.temp = gt1.user[4];
+        midi.push(QByteArray::fromHex("C004"));
+        QTRY_COMPARE_WITH_TIMEOUT(device.patchSlot(), QString("U05"), 5000);
+        QCOMPARE(device.patchName(), QString("SLOT 5"));
     }
 
     void reportsAPedalThatDoesNotAnswer() {
@@ -432,7 +471,7 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(device.userNames().value(98), QString("SLOT 99"), 5000);
         QCOMPARE(device.userNames().size(), 99);
         QCOMPARE(device.userNames().first(), QString("SLOT 1"));
-        QVERIFY(gt1.dt1.isEmpty());
+        QVERIFY(onlyEditorMode(gt1.dt1));
     }
 
     void opensAUserPatch() {
@@ -457,11 +496,8 @@ private slots:
         QCOMPARE(device.patchName(), QString("SLOT 5"));
         QVERIFY(!gt1.editorMode);
         QCOMPARE(selected.size(), 0); // its own switch is not the player's
-        QCOMPARE(gt1.dt1.size(), 3);  // editor mode on, patch number, editor mode off
-        for (const QByteArray &m : gt1.dt1) {
-            const auto a = parse(m, gt1::ModelId)->address;
-            QVERIFY(a == gt1::EditorMode || a == gt1::CurrentPatchNumber);
-        }
+        QVERIFY(onlyEditorMode(gt1.dt1, true));
+        QCOMPARE(device.patchSlot(), QString("U05"));
     }
 
     void reportsASwitchToTheWrongSlot() {
@@ -497,7 +533,7 @@ private slots:
         pedal.openCurrent();
         QTRY_COMPARE_WITH_TIMEOUT(model.name(), QString("SLOT 5"), 5000);
         QVERIFY(!model.dirty());
-        QVERIFY(gt1.dt1.isEmpty());
+        QVERIFY(onlyEditorMode(gt1.dt1));
     }
 
     void writingIsNotASwitchOfPatch() {

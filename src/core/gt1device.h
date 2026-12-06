@@ -21,6 +21,8 @@ class Gt1Device : public QObject {
     Q_PROPERTY(QString portName READ portName NOTIFY changed)
     Q_PROPERTY(QString patchName READ patchName NOTIFY changed)
     Q_PROPERTY(QString patchAddress READ patchAddress CONSTANT)
+    // Slot playing now: "U22", "P05", or "" while unknown.
+    Q_PROPERTY(QString patchSlot READ patchSlot NOTIFY changed)
     Q_PROPERTY(QString modelId READ modelId CONSTANT)
     Q_PROPERTY(QString deviceId READ deviceId NOTIFY changed)
     Q_PROPERTY(QString family READ family NOTIFY changed)
@@ -84,6 +86,9 @@ public:
     // patch number written, then read back with the patch name to check the
     // unit is on that slot. Stores nothing.
     void selectUserPatch(int index, std::function<void(bool ok, const QString &error)> done);
+    // 0-98 = U01-U99, 99-197 = P01-P99, -1 unknown.
+    int patchNumber() const { return m_patchNumber; }
+    QString patchSlot() const;
     bool isConnected() const { return m_connection && m_state == QLatin1String("connected"); }
 
 signals:
@@ -108,6 +113,7 @@ private:
     void fail(const QString &error);
     void setState(const QString &state);
     void readPatchName(bool background);
+    void readPatchNumber();
     void enqueue(Request request);
     void sendDT1(const roland::Address &address, const QByteArray &data);
     void readUserName(int index, int generation);
@@ -134,5 +140,6 @@ private:
     int m_userNamesRead = 0;
     bool m_selectPending = false; // a switch was announced; the next name read reports it
     bool m_writing = false;       // writeUserPatch uses the edit buffer
+    int m_patchNumber = -1;
     bool m_selecting = false;     // selectUserPatch: its own switch is not the player's
 };

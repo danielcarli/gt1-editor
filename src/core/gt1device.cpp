@@ -115,6 +115,7 @@ void Gt1Device::disconnectPort() {
     m_writing = false;
     m_selecting = false;
     m_selectPending = false;
+    m_patchNumber = -1;
     m_pollTimer.stop();
     m_timeoutTimer.stop();
     m_gapTimer.stop();
@@ -164,6 +165,8 @@ void Gt1Device::readPatchName(bool background) {
         }
         const bool selected = m_selectPending || (background && renamed);
         m_selectPending = false;
+        if ((selected || renamed) && !m_writing && !m_selecting)
+            readPatchNumber();
         if (selected && !m_writing && !m_selecting)
             emit patchSelected();
     });
@@ -244,6 +247,33 @@ void Gt1Device::sendDT1(const Address &address, const QByteArray &data) {
     enqueue({encodeDT1(gt1::target(), address, data), nullptr, [](bool) {}, false});
 }
 
+QString Gt1Device::patchSlot() const {
+    if (m_patchNumber < 0 || m_patchNumber >= 2 * gt1::UserPatchCount)
+        return {};
+    const bool user = m_patchNumber < gt1::UserPatchCount;
+    return QStringLiteral("%1%2").arg(user ? u'U' : u'P').arg(m_patchNumber % gt1::UserPatchCount + 1, 2, 10, QChar('0'));
+}
+
+// The unit answers the patch number only in editor mode (tried on the real
+// GT-1), so editor mode is on just for this read.
+void Gt1Device::readPatchNumber() {
+    if (!isConnected() || m_writing || m_selecting)
+        return;
+    const int generation = m_generation;
+    sendDT1(gt1::EditorMode, QByteArray(1, '\x01'));
+    readData(gt1::CurrentPatchNumber, 2, false, [this, generation](bool ok, const QByteArray &data) {
+        if (generation != m_generation)
+            return;
+        if (!m_writing && !m_selecting)
+            sendDT1(gt1::EditorMode, QByteArray(1, '\0'));
+        const int number = ok && data.size() == 2 ? quint8(data[0]) * 128 + quint8(data[1]) : -1;
+        if (number != m_patchNumber) {
+            m_patchNumber = number;
+            emit changed();
+        }
+    });
+}
+
 void Gt1Device::selectUserPatch(int index, std::function<void(bool, const QString &)> done) {
     if (!isConnected()) {
         done(false, tr("The GT-1 is not connected"));
@@ -288,6 +318,10 @@ void Gt1Device::selectUserPatch(int index, std::function<void(bool, const QStrin
             // The name in the slot list is the stored one: they must match.
             if (index < m_userNames.size() && !m_userNames[index].isEmpty() && m_userNames[index] != playing)
                 return finish(false, tr("The GT-1 is playing \"%1\", not %2").arg(playing, slot));
+            if (m_patchNumber != index) {
+                m_patchNumber = index;
+                emit changed();
+            }
             finish(true, {});
         });
     });
