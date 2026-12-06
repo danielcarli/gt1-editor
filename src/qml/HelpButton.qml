@@ -2,8 +2,9 @@
 import QtQuick
 import QtQuick.Controls
 
-// A small "?" that explains something: hover to read, click to keep it open
-// (Esc or a click outside closes it). Shows a GearCard when `entry` is set,
+// A small "?" that explains something: hover to read (the card stays open
+// while the mouse is on it), click to keep it open (Esc or a click outside
+// closes it). Shows a GearCard when `entry` is set,
 // otherwise `title` and `text`.
 Rectangle {
     id: button
@@ -26,9 +27,24 @@ Rectangle {
         text: "?"; color: hover.hovered || popup.opened ? button.fill : button.ink
         font.family: Pal.label; font.weight: Font.Bold; font.pixelSize: Math.round(button.width * 0.77)
     }
+    // Hovering the "?" or the card keeps it open; it closes a moment after
+    // the mouse leaves both. Closing as soon as the "?" lost the hover made it
+    // flicker whenever the card was placed over the button.
     HoverHandler {
         id: hover
-        onHoveredChanged: hovered ? popup.open() : (!popup.pinned && popup.close())
+        onHoveredChanged: {
+            if (hovered) {
+                closeTimer.stop()
+                popup.open()
+            } else {
+                closeTimer.restart()
+            }
+        }
+    }
+    Timer {
+        id: closeTimer
+        interval: 250
+        onTriggered: if (!hover.hovered && !cardHover.hovered && !popup.pinned) popup.close()
     }
     MouseArea {
         anchors.fill: parent; anchors.margins: -4; cursorShape: Qt.PointingHandCursor
@@ -38,14 +54,40 @@ Rectangle {
     Popup {
         id: popup
         property bool pinned: false
-        y: parent.height + 8
-        x: Math.round(parent.width / 2 - width / 2)
+        // Below the "?", above it, or beside it when the card is too tall for
+        // either (the gear cards with art often are): never over the button.
+        property string place: "below" // below, above, side
+        property real sideX: 0
+        property real sideY: 0
+        y: place === "below" ? parent.height + 8 : place === "above" ? -height - 8 : sideY
+        x: place === "side" ? sideX : Math.round(parent.width / 2 - width / 2)
+        onAboutToShow: {
+            const overlay = Overlay.overlay
+            if (!overlay) return
+            const pos = button.mapToItem(overlay, 0, 0)
+            const h = implicitHeight
+            const below = overlay.height - (pos.y + button.height + 8) - 8
+            const above = pos.y - 8 - 8
+            if (h <= below) { place = "below"; return }
+            if (h <= above) { place = "above"; return }
+            place = "side"
+            const right = overlay.width - (pos.x + button.width + 8) - 8
+            sideX = right >= width ? button.width + 8 : -width - 8
+            const top = Math.max(8, Math.min(pos.y + button.height / 2 - h / 2, overlay.height - h - 8))
+            sideY = top - pos.y
+        }
         width: button.popupWidth
         margins: 8
         padding: 16
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
         onClosed: pinned = false
-        background: Rectangle { radius: 14; color: Pal.cream; border.color: Pal.cream2 }
+        background: Rectangle {
+            radius: 14; color: Pal.cream; border.color: Pal.cream2
+            HoverHandler {
+                id: cardHover
+                onHoveredChanged: hovered ? closeTimer.stop() : closeTimer.restart()
+            }
+        }
         contentItem: Loader {
             sourceComponent: button.entry ? cardC : textC
         }
