@@ -97,7 +97,10 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 
 ### 2026-12-06 (GitHub)
 - Repositório público: https://github.com/danielcarli/gt1-editor (branch `main`). `referencias/` e `prototypes/` ficam fora (`.gitignore`).
-- CI (`.github/workflows/build.yml`): compila e testa em Linux, Windows e macOS e gera pacotes (`.tar.gz`, `.zip`, `.dmg`) como artefatos. A primeira execução no macOS falhou porque a imagem `macos-14` saiu do GitHub; trocada por `macos-latest`. Falta ver o resultado completo das três.
+- CI (`.github/workflows/build.yml`): compila e testa em Linux, Windows e macOS e gera pacotes (`.tar.gz`, `.zip`, `.dmg`) como artefatos. A primeira execução no macOS falhou porque a imagem `macos-14` saiu do GitHub; trocada por `macos-latest`.
+- CI verde nas três plataformas (run 47687846015). Duas correções só para macOS, ambas causadas pelo Qt 6.8.3 com o Xcode 26 do `macos-latest`:
+  - `qyieldcpu.h` chama `__yield()` sem incluir `<arm_acle.h>`: o `gt1-core.pri` força a inclusão de `src/platform/macos_arm_acle.h` (só no `macx`, e o cabeçalho só inclui `arm_acle.h` em ARM).
+  - O SDK do macOS 26 não tem mais `AGL.framework`: o workflow tira `-framework AGL` dos mkspecs e `.prl` do Qt instalado no runner. Quem compilar localmente no macOS com Xcode 26 precisa fazer o mesmo, ou usar um Qt mais novo.
 
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado).
