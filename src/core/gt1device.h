@@ -114,6 +114,8 @@ private:
     void setState(const QString &state);
     void readPatchName(bool background);
     void readPatchNumber();
+    void editorModeOn();
+    void editorModeOff();
     void enqueue(Request request);
     void sendDT1(const roland::Address &address, const QByteArray &data);
     void readUserName(int index, int generation);
@@ -140,6 +142,8 @@ private:
     int m_userNamesRead = 0;
     bool m_selectPending = false; // a switch was announced; the next name read reports it
     bool m_writing = false;       // writeUserPatch uses the edit buffer
-    int m_patchNumber = -1;
+    int m_patchNumber = -1;       // see patchNumber()
     bool m_selecting = false;     // selectUserPatch: its own switch is not the player's
+    bool m_pollPending = false;   // a background name read is queued
+    int m_editorUsers = 0;        // operations using editor mode now
 };

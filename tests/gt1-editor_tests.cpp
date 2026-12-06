@@ -463,6 +463,30 @@ private slots:
             QVERIFY(!written.contains(i));
     }
 
+    void pollsWhileReadingTheNames() {
+        // Reading the 99 names takes seconds on the real unit; the poll of
+        // the patch playing must not wait for all of them.
+        FakeGt1 gt1(u01());
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, {50, 10, 200, 5, 1, 10});
+        device.start();
+        QTRY_COMPARE_WITH_TIMEOUT(device.userNames().value(98), QString("SLOT 99"), 10000);
+        const QByteArray poll = encodeRQ1(gt1::target(), gt1::TempPatchName, 16);
+        int first = -1, last = -1, pollsBetween = 0;
+        for (int i = 0; i < midi.sent.size(); ++i) {
+            const auto msg = parse(midi.sent[i], gt1::ModelId);
+            if (msg && msg->command == CmdRQ1 && msg->address[0] == 0x10) {
+                if (first < 0)
+                    first = i;
+                last = i;
+            }
+        }
+        for (int i = first; i <= last; ++i)
+            if (midi.sent[i] == poll)
+                ++pollsBetween;
+        QVERIFY2(pollsBetween > 0, "no poll while the names were read");
+    }
+
     void readsTheUserPatchNames() {
         FakeGt1 gt1(u01());
         FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
@@ -494,7 +518,7 @@ private slots:
         QVERIFY2(!pedal.failed(), qPrintable(pedal.status()));
         QCOMPARE(gt1.current, 4);
         QCOMPARE(device.patchName(), QString("SLOT 5"));
-        QVERIFY(!gt1.editorMode);
+        QTRY_VERIFY_WITH_TIMEOUT(!gt1.editorMode, 3000);
         QCOMPARE(selected.size(), 0); // its own switch is not the player's
         QVERIFY(onlyEditorMode(gt1.dt1, true));
         QCOMPARE(device.patchSlot(), QString("U05"));
@@ -511,7 +535,7 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
         pedal.open(4);
         QTRY_VERIFY_WITH_TIMEOUT(pedal.failed(), 5000);
-        QVERIFY(!gt1.editorMode);
+        QTRY_VERIFY_WITH_TIMEOUT(!gt1.editorMode, 3000);
     }
 
     void loadsThePatchTheUnitSwitchedTo() {
@@ -593,8 +617,8 @@ private slots:
 
         // Editor mode on first and off at the end; nothing outside the patch areas.
         QCOMPARE(parse(gt1.dt1.first(), gt1::ModelId)->address, gt1::EditorMode);
-        QCOMPARE(parse(gt1.dt1.last(), gt1::ModelId)->payload, QByteArray(1, '\0'));
-        QVERIFY(!gt1.editorMode);
+        QTRY_COMPARE_WITH_TIMEOUT(parse(gt1.dt1.last(), gt1::ModelId)->payload, QByteArray(1, '\0'), 3000);
+        QTRY_VERIFY_WITH_TIMEOUT(!gt1.editorMode, 3000);
         for (const QByteArray &m : gt1.dt1) {
             const auto a = parse(m, gt1::ModelId)->address;
             QVERIFY(a == gt1::EditorMode || a == gt1::PatchWrite || (a[0] == 0x60 && a[1] == 0));
@@ -686,7 +710,7 @@ private slots:
         QCOMPARE(files.size(), 6);
         for (const char *slot : {"U05-SLOT_5", "U06-SLOT_6", "U07-SLOT_7"})
             QCOMPARE(files.filter(slot).size(), 2);
-        QVERIFY(!gt1.editorMode);
+        QTRY_VERIFY_WITH_TIMEOUT(!gt1.editorMode, 3000);
     }
 
     void stopsASetListWhenAWriteFails() {
@@ -793,7 +817,7 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(written.size(), 1, 10000);
         QCOMPARE(written.first().at(1).toBool(), false);
         QVERIFY(pedal.failed());
-        QVERIFY(!gt1.editorMode);
+        QTRY_VERIFY_WITH_TIMEOUT(!gt1.editorMode, 3000);
     }
 
     void savesAndOpensFiles() {

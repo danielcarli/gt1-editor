@@ -158,6 +158,11 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - O cartão mostra o slot tocando (U22, P05) em cima do nome, no tamanho do nome grande, e o nome completo embaixo.
 - `Gt1Device::patchSlot`: lê `00 01 00 00` quando o patch muda (nome novo, Program Change ou número em modo editor). Na GT-1 real, sem modo editor a leitura não tem resposta; com ele, responde. Então o modo editor liga só durante a leitura e desliga em seguida, também quando não há resposta. Nada além do modo editor é enviado; os testes conferem.
 
+### 2026-12-06 (troca na pedaleira aparece logo depois de abrir; v0.3.1)
+- A primeira troca de patch depois de abrir demorava uns 4 s: a checagem do patch (a cada 1 s) esperava a leitura dos 99 nomes (~4,1 s medidos na GT-1 real). Agora ela entra na fila entre um nome e outro; só é pulada se a anterior ainda não voltou ou durante gravação/troca. Teste `pollsWhileReadingTheNames`.
+- Modo editor com contagem de uso (`editorModeOn/Off`): gravação, troca de patch e leitura do número pedem e devolvem; liga com o primeiro e desliga com o último, sem um desligar no meio do outro.
+- Versão 0.3.1 (splash, abertura mais rápida, cópia única, troca de patch nos dois sentidos, slot no cartão).
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

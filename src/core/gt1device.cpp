@@ -114,6 +114,8 @@ void Gt1Device::disconnectPort() {
     ++m_generation;
     m_writing = false;
     m_selecting = false;
+    m_pollPending = false;
+    m_editorUsers = 0;
     m_selectPending = false;
     m_patchNumber = -1;
     m_pollTimer.stop();
@@ -151,10 +153,18 @@ void Gt1Device::refreshPatch() {
 void Gt1Device::readPatchName(bool background) {
     if (!m_connection || m_state != QLatin1String("connected"))
         return;
-    // Skip a poll while another poll is still waiting, so they never pile up.
-    if (background && (m_current || !m_queue.empty()))
-        return;
+    // A poll waits for the request in progress only, not for long work such as
+    // the 99 names read at start, so a switch on the unit shows up within a
+    // second. Skipped while another poll is still waiting (they never pile
+    // up) and while writing or switching, which use the edit buffer.
+    if (background) {
+        if (m_pollPending || m_writing || m_selecting)
+            return;
+        m_pollPending = true;
+    }
     readData(gt1::TempPatchName, gt1::PatchNameSize, background, [this, background](bool ok, const QByteArray &data) {
+        if (background)
+            m_pollPending = false;
         if (!ok)
             return;
         const QString name = ascii(data).trimmed();
@@ -254,18 +264,30 @@ QString Gt1Device::patchSlot() const {
     return QStringLiteral("%1%2").arg(user ? u'U' : u'P').arg(m_patchNumber % gt1::UserPatchCount + 1, 2, 10, QChar('0'));
 }
 
+// Editor mode is shared: writing, switching patch and reading the patch
+// number each ask for it and give it back. It goes on with the first and off
+// when the last is done, so one never turns it off under another.
+void Gt1Device::editorModeOn() {
+    if (m_editorUsers++ == 0)
+        sendDT1(gt1::EditorMode, QByteArray(1, '\x01'));
+}
+
+void Gt1Device::editorModeOff() {
+    if (m_editorUsers > 0 && --m_editorUsers == 0)
+        sendDT1(gt1::EditorMode, QByteArray(1, '\0'));
+}
+
 // The unit answers the patch number only in editor mode (tried on the real
 // GT-1), so editor mode is on just for this read.
 void Gt1Device::readPatchNumber() {
     if (!isConnected() || m_writing || m_selecting)
         return;
     const int generation = m_generation;
-    sendDT1(gt1::EditorMode, QByteArray(1, '\x01'));
+    editorModeOn();
     readData(gt1::CurrentPatchNumber, 2, false, [this, generation](bool ok, const QByteArray &data) {
         if (generation != m_generation)
             return;
-        if (!m_writing && !m_selecting)
-            sendDT1(gt1::EditorMode, QByteArray(1, '\0'));
+        editorModeOff();
         const int number = ok && data.size() == 2 ? quint8(data[0]) * 128 + quint8(data[1]) : -1;
         if (number != m_patchNumber) {
             m_patchNumber = number;
@@ -288,13 +310,13 @@ void Gt1Device::selectUserPatch(int index, std::function<void(bool, const QStrin
     m_selecting = true;
     auto finish = [this, generation, done](bool ok, const QString &error) {
         if (generation == m_generation) {
-            sendDT1(gt1::EditorMode, QByteArray(1, '\0'));
+            editorModeOff();
             m_selecting = false;
         }
         done(ok, error);
     };
 
-    sendDT1(gt1::EditorMode, QByteArray(1, '\x01'));
+    editorModeOn();
     QByteArray number(2, '\0');
     number[0] = char(index >> 7);
     number[1] = char(index & 0x7f);
@@ -355,7 +377,7 @@ void Gt1Device::writeUserPatch(int index, const QByteArray &memory, std::functio
     };
 
     // 1. The patch into the edit buffer; nothing is stored yet.
-    sendDT1(gt1::EditorMode, QByteArray(1, '\x01'));
+    editorModeOn();
     for (const auto &[offset, size] : gt1::PatchWrites)
         sendDT1(addressAdd(gt1::TempPatch, offset), memory.mid(offset, size));
 
@@ -364,7 +386,7 @@ void Gt1Device::writeUserPatch(int index, const QByteArray &memory, std::functio
         if (lost())
             return;
         if (!ok) {
-            sendDT1(gt1::EditorMode, QByteArray(1, '\0'));
+            editorModeOff();
             fail(tr("Could not read back what the GT-1 accepted; nothing was stored"));
             return;
         }
@@ -383,7 +405,7 @@ void Gt1Device::writeUserPatch(int index, const QByteArray &memory, std::functio
                 readPatch(gt1::userPatch(index), false, [=, this](bool ok, const QByteArray &stored) {
                     if (lost())
                         return;
-                    sendDT1(gt1::EditorMode, QByteArray(1, '\0'));
+                    editorModeOff();
                     if (!ok) {
                         fail(tr("Could not read %1 back to check it").arg(slot), adjusted);
                         return;
