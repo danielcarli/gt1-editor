@@ -1,4 +1,4 @@
-# .deb and .rpm for gt1-editor (nfpm). STAGE and VERSION come from package.sh.
+# .deb and .rpm for gt1-editor (nfpm). package.sh fills in ${STAGE} and ${VERSION}.
 name: gt1-editor
 arch: amd64
 platform: linux

@@ -39,9 +39,10 @@ install -Dm644 "$ROOT/third_party/rtmidi/LICENSE" "$STAGE/usr/share/doc/gt1-edit
 
 # 3. .deb and .rpm.
 mkdir -p "$OUT"
-export STAGE VERSION
+# nfpm does not expand variables in file paths: fill them in first.
+sed -e "s|\${STAGE}|$STAGE|g" -e "s|\${VERSION}|$VERSION|g" "$ROOT/packaging/linux/nfpm.yaml" > "$WORK/nfpm.yaml"
 for format in deb rpm; do
-    nfpm package --config "$ROOT/packaging/linux/nfpm.yaml" --packager "$format" --target "$WORK/pkg.$format"
+    nfpm package --config "$WORK/nfpm.yaml" --packager "$format" --target "$WORK/pkg.$format"
 done
 # Fixed names, so README links to the latest release never change.
 mv "$WORK/pkg.deb" "$OUT/gt1-editor-linux-amd64.deb"
