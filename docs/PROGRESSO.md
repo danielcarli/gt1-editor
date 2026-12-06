@@ -163,6 +163,9 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - Modo editor com contagem de uso (`editorModeOn/Off`): gravação, troca de patch e leitura do número pedem e devolvem; liga com o primeiro e desliga com o último, sem um desligar no meio do outro.
 - Versão 0.3.1 (splash, abertura mais rápida, cópia única, troca de patch nos dois sentidos, slot no cartão).
 
+### 2026-12-06 (créditos)
+- Seção "Créditos" na aba Ajuda (e link no rodapé): idealizador Daniel Michelon De Carli (guitarrista, designer, arquiteto e cientista da computação), o texto da motivação do README, componentes usados (Qt, RtMidi, fontes, classes do Omacut/Monologue, FxFloorBoard como fonte de protocolo), licença e link para o código. Traduzida nos 6 idiomas.
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

@@ -286,5 +286,22 @@
   "The GT-1 did not switch to %1": "la GT-1 non è passata a %1",
   "The GT-1 is playing \"%1\", not %2": "la GT-1 sta suonando «%1», non %2",
   "The GT-1 was disconnected": "La GT-1 è stata scollegata",
-  "GT-1 Editor is loading…": "Caricamento di GT-1 Editor…"
+  "GT-1 Editor is loading…": "Caricamento di GT-1 Editor…",
+  "Credits": "Crediti",
+  "Created by": "Ideato da",
+  "Guitarist, designer, architect and computer scientist": "Chitarrista, designer, architetto e informatico",
+  "Why this editor exists": "Perché esiste questo editor",
+  "GT-1 Editor started as a personal need. The GT-1 is a great pedal: small, with real sound and plenty of features. The software that comes with it falls behind. In my experience it only ran on Windows, it was slow and its interface was confusing, so editing a tone became a chore.": "GT-1 Editor è nato da un'esigenza personale. La GT-1 è un'ottima pedaliera: piccola, con un suono vero e tante funzioni. Il software che l'accompagna non è all'altezza. Per mia esperienza funzionava solo su Windows, era lento e aveva un'interfaccia confusa, e modificare un suono diventava una fatica.",
+  "So I brought what I do together: design for a clear interface, guitar to know what matters when you play, and computer science to make it all work well on any system.": "Così ho messo insieme ciò che faccio: il design per un'interfaccia chiara, la chitarra per sapere cosa conta quando si suona e l'informatica per far funzionare tutto bene su qualsiasi sistema.",
+  "Something else was missing too: knowing how to build the tone of a song. That is why the editor comes with a song library that shows, block by block, how to set up the signal chain to get close to the original sound.": "Mancava anche un'altra cosa: sapere come costruire il suono di un brano. Per questo l'editor include una libreria di brani che mostra, blocco per blocco, come impostare la catena del segnale per avvicinarsi al suono originale.",
+  "The goal is to give guitarists a modern, good-looking and easy editor for BOSS pedals, on any system. The GT-1 is the first. Other BOSS models can follow, but each one has to be tested on the real hardware first.": "L'obiettivo è dare ai chitarristi un editor moderno, bello e semplice per le pedaliere BOSS, su qualsiasi sistema. La GT-1 è la prima. Altri modelli BOSS potranno seguire, ma ognuno va prima provato sull'apparecchio vero.",
+  "Built with": "Realizzato con",
+  "Qt (Qt Quick and C++), by The Qt Company and contributors": "Qt (Qt Quick e C++), di The Qt Company e collaboratori",
+  "RtMidi, by Gary P. Scavone (MIT license)": "RtMidi, di Gary P. Scavone (licenza MIT)",
+  "Space Grotesk, Barlow Condensed and IBM Plex Mono fonts (SIL Open Font License)": "Font Space Grotesk, Barlow Condensed e IBM Plex Mono (SIL Open Font License)",
+  "Theme and translation classes from Omacut and Monologue, by David Heinemeier Hansson (MIT license)": "Classi di tema e traduzione da Omacut e Monologue, di David Heinemeier Hansson (licenza MIT)",
+  "Protocol facts checked against FxFloorBoard and other open projects, cited in the source code": "Dati del protocollo verificati con FxFloorBoard e altri progetti aperti, citati nel codice",
+  "License": "Licenza",
+  "Free software under the GNU GPL 3.0 or later. An independent, unofficial project, not affiliated with BOSS or Roland. BOSS and GT-1 are trademarks of Roland Corporation.": "Software libero sotto la GNU GPL 3.0 o successiva. Progetto indipendente e non ufficiale, senza legami con BOSS o Roland. BOSS e GT-1 sono marchi di Roland Corporation.",
+  "Source code on GitHub": "Codice sorgente su GitHub"
 }

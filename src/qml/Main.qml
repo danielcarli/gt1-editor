@@ -360,6 +360,15 @@ ApplicationWindow {
                         ToolTip.delay: 500
                         ToolTip.text: qsTr("Check for updates")
                     }
+                    Text { visible: !win.narrow; text: "  ·  "; color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+                    Text {
+                        visible: !win.narrow
+                        text: qsTr("Credits")
+                        color: creditsHover.hovered ? Pal.text : Pal.muted
+                        font.family: Pal.ui; font.pixelSize: 12; font.underline: creditsHover.hovered
+                        HoverHandler { id: creditsHover; cursorShape: Qt.PointingHandCursor }
+                        TapHandler { onTapped: { win.tab = "help"; helpLoader.item.category = "credits" } }
+                    }
                     Text { visible: !win.narrow; text: qsTr("  ·  ? shortcuts"); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
                 }
             }
