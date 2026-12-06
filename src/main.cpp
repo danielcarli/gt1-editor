@@ -9,7 +9,9 @@
 #include <QQmlContext>
 #include <QQuickStyle>
 #include <QQuickWindow>
+#include <QTemporaryDir>
 #include <QTimer>
+#include <QFile>
 #include <QUrl>
 
 #include "app/library.h"
@@ -47,10 +49,11 @@ int main(int argc, char *argv[]) {
     QCommandLineOption sizeOption("size", "Window size for --screenshot, WIDTHxHEIGHT.", "size", "1342x714");
     QCommandLineOption selectOption("select", "Block to select for --screenshot.", "block");
     QCommandLineOption tabOption("tab", "Tab to show for --screenshot: editor, presets, setlist, help.", "tab");
+    QCommandLineOption languageOption("language", "Interface language (en, pt-BR, fr, de, es, it) instead of the system's.", "code");
     QCommandLineOption offlineOption("offline", "Do not look for the GT-1 (reproducible screenshots).");
     QCommandLineOption setListOption("setlist", "Set list for --screenshot: comma-separated preset ids (not saved).", "ids");
     QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, setlist, filter:<country>,<genre family>, help:<category>,<type>, restore:<backup.bin>.", "dialog");
-    cli.addOptions({shotOption, sizeOption, selectOption, tabOption, setListOption, dialogOption, offlineOption});
+    cli.addOptions({shotOption, sizeOption, selectOption, tabOption, setListOption, dialogOption, offlineOption, languageOption});
     cli.process(app);
 
     for (const char *font : {":/fonts/SpaceGrotesk.ttf", ":/fonts/BarlowCondensed-Medium.ttf",
@@ -61,7 +64,16 @@ int main(int argc, char *argv[]) {
 
     // Installed before anything is translated, and every qsTr() binding is
     // re-evaluated when the Omarchy language changes.
-    Translator translator;
+    // --language: a language file of our own, read like Omarchy's.
+    QTemporaryDir languageDir;
+    QString languageFile;
+    if (cli.isSet(languageOption) && languageDir.isValid()) {
+        languageFile = languageDir.filePath("language");
+        QFile f(languageFile);
+        if (f.open(QIODevice::WriteOnly))
+            f.write(cli.value(languageOption).toUtf8() + "\n");
+    }
+    Translator translator(languageFile);
     app.installTranslator(&translator);
 
     Theme theme;

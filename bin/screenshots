@@ -1,0 +1,23 @@
+#!/bin/bash
+# Renders the README screenshots in every language into docs/screenshots/<lang>/.
+set -u
+cd "$(dirname "$0")/.."
+export QT_QPA_PLATFORM=offscreen
+for lang in pt-BR en fr de es it; do
+  case $lang in pt-BR) r=br;; en) r=world;; *) r=$lang;; esac
+  ids=$(python3 -c "
+import json,sys
+p=json.load(open('src/data/presets.json'))['presets']
+w=[x['id'] for x in p if x.get('region')=='world'][:6]
+l=[x['id'] for x in p if x.get('region')=='$r' and x['id'] not in w][:6]
+out=[]
+for a,b in zip(w,l): out+= [a,b]
+print(','.join(out))")
+  d=docs/screenshots/$lang; mkdir -p $d
+  E="build/gt1-editor --offline --language $lang --setlist $ids"
+  for a in "01-editor.png --select preamp" "02-editor-delay.png --select delay" "03-presets.png --tab presets" "04-presets-filter.png --dialog filter:$r,rock" "05-setlist.png --tab setlist" "06-setlist-write.png --dialog setlist" "07-help.png --dialog help:accel_fx,Ring_Mod"; do
+    set -- $a; f=$1; shift
+    args=("$@"); args=("${args[@]//Ring_Mod/Ring Mod}")
+    timeout 60 $E --screenshot $d/$f "${args[@]}" >/dev/null 2>&1 || echo "fail $lang $f"
+  done
+done
