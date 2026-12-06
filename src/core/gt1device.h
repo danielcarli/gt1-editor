@@ -146,4 +146,7 @@ private:
     bool m_selecting = false;     // selectUserPatch: its own switch is not the player's
     bool m_pollPending = false;   // a background name read is queued
     int m_editorUsers = 0;        // operations using editor mode now
+    bool m_numberPending = false; // a patch number read is queued
+    int m_numberTries = 0;        // number reads with no answer since the last change
+    int m_numberEpoch = 0;        // bumped by selectUserPatch: older reads are stale
 };

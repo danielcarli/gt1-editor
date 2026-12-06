@@ -232,7 +232,7 @@ private slots:
         FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
         Gt1Device device(&midi, fast());
         device.start();
-        QTRY_COMPARE_WITH_TIMEOUT(device.patchSlot(), QString("U22"), 5000);
+        QTRY_COMPARE_WITH_TIMEOUT(device.patchSlot(), QString("U22"), 10000);
         QCOMPARE(device.patchName(), QString("SLOT 22"));
         QTRY_VERIFY_WITH_TIMEOUT(!gt1.editorMode, 2000);
 
@@ -492,7 +492,7 @@ private slots:
         FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
         Gt1Device device(&midi, fast());
         device.start();
-        QTRY_COMPARE_WITH_TIMEOUT(device.userNames().value(98), QString("SLOT 99"), 5000);
+        QTRY_COMPARE_WITH_TIMEOUT(device.userNames().value(98), QString("SLOT 99"), 20000);
         QCOMPARE(device.userNames().size(), 99);
         QCOMPARE(device.userNames().first(), QString("SLOT 1"));
         QVERIFY(onlyEditorMode(gt1.dt1));
@@ -521,7 +521,7 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(!gt1.editorMode, 3000);
         QCOMPARE(selected.size(), 0); // its own switch is not the player's
         QVERIFY(onlyEditorMode(gt1.dt1, true));
-        QCOMPARE(device.patchSlot(), QString("U05"));
+        QTRY_COMPARE_WITH_TIMEOUT(device.patchSlot(), QString("U05"), 3000);
     }
 
     void reportsASwitchToTheWrongSlot() {

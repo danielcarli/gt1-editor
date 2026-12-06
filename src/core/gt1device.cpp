@@ -115,6 +115,8 @@ void Gt1Device::disconnectPort() {
     m_writing = false;
     m_selecting = false;
     m_pollPending = false;
+    m_numberPending = false;
+    m_numberTries = 0;
     m_editorUsers = 0;
     m_selectPending = false;
     m_patchNumber = -1;
@@ -175,7 +177,10 @@ void Gt1Device::readPatchName(bool background) {
         }
         const bool selected = m_selectPending || (background && renamed);
         m_selectPending = false;
-        if ((selected || renamed) && !m_writing && !m_selecting)
+        if (selected || renamed)
+            m_numberTries = 0;
+        // Also when an earlier read got no answer, a few times.
+        if ((selected || renamed || (m_patchNumber < 0 && m_numberTries < 3)) && !m_writing && !m_selecting)
             readPatchNumber();
         if (selected && !m_writing && !m_selecting)
             emit patchSelected();
@@ -280,15 +285,25 @@ void Gt1Device::editorModeOff() {
 // The unit answers the patch number only in editor mode (tried on the real
 // GT-1), so editor mode is on just for this read.
 void Gt1Device::readPatchNumber() {
-    if (!isConnected() || m_writing || m_selecting)
+    if (!isConnected() || m_writing || m_selecting || m_numberPending)
         return;
     const int generation = m_generation;
+    const int epoch = m_numberEpoch;
+    m_numberPending = true;
     editorModeOn();
-    readData(gt1::CurrentPatchNumber, 2, false, [this, generation](bool ok, const QByteArray &data) {
+    readData(gt1::CurrentPatchNumber, 2, false, [this, generation, epoch](bool ok, const QByteArray &data) {
         if (generation != m_generation)
             return;
+        m_numberPending = false;
         editorModeOff();
+        // A switch made by the editor since this read began already set it.
+        if (epoch != m_numberEpoch)
+            return;
         const int number = ok && data.size() == 2 ? quint8(data[0]) * 128 + quint8(data[1]) : -1;
+        if (number >= 0)
+            m_numberTries = 0;
+        else
+            ++m_numberTries;
         if (number != m_patchNumber) {
             m_patchNumber = number;
             emit changed();
@@ -308,6 +323,7 @@ void Gt1Device::selectUserPatch(int index, std::function<void(bool, const QStrin
     const int generation = m_generation;
     const QString slot = QStringLiteral("U%1").arg(index + 1, 2, 10, QChar('0'));
     m_selecting = true;
+    ++m_numberEpoch;
     auto finish = [this, generation, done](bool ok, const QString &error) {
         if (generation == m_generation) {
             editorModeOff();
