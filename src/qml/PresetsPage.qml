@@ -14,7 +14,7 @@ Item {
     property string query: ""
     property string genre: ""
     property string collection: ""
-    readonly property var collections: [["", qsTr("All")], ["classic", qsTr("Classics")], ["world100", qsTr("World top 100")], ["br40", qsTr("Brazil top 40")]]
+    readonly property var collections: [["", qsTr("All")], ["classic", qsTr("Classics")], ["world100", qsTr("World top 100")], ["br40", qsTr("Brazil top 40")], ["fr10", qsTr("France top 10")], ["de10", qsTr("Germany top 10")], ["es10", qsTr("Spain top 10")], ["it10", qsTr("Italy top 10")]]
     property var selected: null
     readonly property var genres: {
         const set = []
@@ -33,7 +33,8 @@ Item {
         "alternative": qsTr("alternative"), "blues rock": qsTr("blues rock"), "psychedelic": qsTr("psychedelic"),
         "pop": qsTr("pop"), "pop rock": qsTr("pop rock"), "funk": qsTr("funk"), "soul": qsTr("soul"),
         "new wave": qsTr("new wave"), "soft rock": qsTr("soft rock"), "indie": qsTr("indie"),
-        "mpb": qsTr("MPB"), "brazilian rock": qsTr("Brazilian rock"), "punk": qsTr("punk"), "blues": qsTr("blues"), "latin rock": qsTr("latin rock"), "surf rock": qsTr("surf rock")
+        "mpb": qsTr("MPB"), "brazilian rock": qsTr("Brazilian rock"), "punk": qsTr("punk"), "blues": qsTr("blues"), "latin rock": qsTr("latin rock"), "surf rock": qsTr("surf rock"),
+        "film score": qsTr("film score"), "flamenco": qsTr("flamenco"), "folk metal": qsTr("folk metal"), "folk rock": qsTr("folk rock"), "gypsy jazz": qsTr("gypsy jazz"), "industrial metal": qsTr("industrial metal"), "krautrock": qsTr("krautrock"), "power metal": qsTr("power metal"), "progressive rock": qsTr("progressive rock")
     })
     readonly property var blockTitles: ({ comp: "COMP", od_ds: "OD/DS", preamp: "PREAMP", ns: "NS", fx1: "FX 1", fx2: "FX 2", eq: "EQ", delay: "DELAY", chorus: "CHORUS", reverb: "REVERB", pedal_fx: "WAH", fv: "VOLUME", accel_fx: "ACCEL" })
 

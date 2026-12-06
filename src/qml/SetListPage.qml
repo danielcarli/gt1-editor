@@ -17,7 +17,7 @@ Item {
         return map
     }
     readonly property var entries: setList.ids.map(id => page.byId[id]).filter(p => !!p)
-    readonly property var collections: [["", qsTr("All")], ["classic", qsTr("Classics")], ["world100", qsTr("World top 100")], ["br40", qsTr("Brazil top 40")]]
+    readonly property var collections: [["", qsTr("All")], ["classic", qsTr("Classics")], ["world100", qsTr("World top 100")], ["br40", qsTr("Brazil top 40")], ["fr10", qsTr("France top 10")], ["de10", qsTr("Germany top 10")], ["es10", qsTr("Spain top 10")], ["it10", qsTr("Italy top 10")]]
     readonly property var choices: library.presets.filter(p => {
         if (collection === "classic" && p.collection) return false
         if (collection && collection !== "classic" && p.collection !== collection) return false

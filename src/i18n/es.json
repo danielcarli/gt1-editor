@@ -222,5 +222,18 @@
   "punk": "punk",
   "latin rock": "rock latino",
   "surf rock": "surf rock",
-  "replaces %1": "reemplaza %1"
+  "replaces %1": "reemplaza %1",
+  "France top 10": "Top 10 Francia",
+  "Germany top 10": "Top 10 Alemania",
+  "Spain top 10": "Top 10 España",
+  "Italy top 10": "Top 10 Italia",
+  "film score": "banda sonora",
+  "flamenco": "flamenco",
+  "folk metal": "folk metal",
+  "folk rock": "folk rock",
+  "gypsy jazz": "jazz manouche",
+  "industrial metal": "metal industrial",
+  "krautrock": "krautrock",
+  "power metal": "power metal",
+  "progressive rock": "rock progresivo"
 }

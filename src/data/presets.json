@@ -1,5 +1,5 @@
 {
- "note": "Suggested starting points, not official BOSS patches. Gear facts marked 'reportedly' or 'unconfirmed' are not confirmed; the Brazilian recipes were set by ear. Collections: world100 (world top 100 guitar songs) and br40 (Brazil top 40), chosen by the project; presets without a collection are the original classics.",
+ "note": "Suggested starting points, not official BOSS patches. Gear facts marked 'reportedly' or 'unconfirmed' are not confirmed; the Brazilian recipes were set by ear. Collections: world100 (world top 100 guitar songs), br40 (Brazil top 40), and fr10, de10, es10, it10 (top 10 of France, Germany, Spain and Italy), chosen by the project; presets without a collection are the original classics.",
  "presets": [
   {
    "id": "satisfaction",
@@ -16193,6 +16193,3700 @@
    ],
    "region": "br",
    "collection": "br40"
+  },
+  {
+   "id": "django-reinhardt-minor-swing",
+   "song": "Minor Swing",
+   "artist": "Django Reinhardt and Stéphane Grappelli",
+   "year": 1937,
+   "guitarist": "Django Reinhardt",
+   "genre": "gypsy jazz",
+   "patchName": "MINOR SWING",
+   "gear": {
+    "guitar": "Selmer-Maccaferri style acoustic guitar (Reinhardt's well-known Selmer; the exact instrument on this 1937 session is unconfirmed)",
+    "amp": "None (acoustic, recorded with microphones)",
+    "effects": [
+     "None"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 35,
+      "attack": 65,
+      "tone": 10,
+      "level": 55
+     }
+    },
+    {
+     "block": "fx1",
+     "type": "AC GUITAR SIM",
+     "params": {
+      "high": 20,
+      "body": 40,
+      "low": -10,
+      "effect_level": 100,
+      "level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Full Range",
+     "params": {
+      "gain": 15,
+      "bass": 40,
+      "middle": 60,
+      "treble": 60,
+      "presence": 55,
+      "level": 60,
+      "sp_type": "Off"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.7,
+      "pre_delay": 5,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A dry, bright, mid-forward acoustic with a fast attack, in the spirit of a Selmer-style gypsy jazz guitar (recipe by ear).",
+     "tips": "The violin and the second rhythm guitars can't be reproduced; play the 'la pompe' rhythm with short, muted chords and pick the solo lines hard with rest strokes near the bridge."
+    },
+    "pt-BR": {
+     "tone": "Violão seco, brilhante e cheio de médios, com ataque rápido, no espírito de um Selmer de jazz manouche (receita de ouvido).",
+     "tips": "O violino e os violões de base extras não dá pra reproduzir; faça a levada 'la pompe' com acordes curtos e abafados e ataque os solos com força, em rest stroke, perto da ponte."
+    },
+    "fr": {
+     "tone": "Une acoustique sèche, brillante et médium, à l'attaque rapide, dans l'esprit d'une Selmer de jazz manouche (réglage à l'oreille).",
+     "tips": "Le violon et les guitares rythmiques en plus ne sont pas reproductibles ; jouez la pompe avec des accords courts et étouffés, et attaquez les chorus fort, en butée, près du chevalet."
+    },
+    "de": {
+     "tone": "Eine trockene, helle, mittige Akustik mit schnellem Anschlag, im Geist einer Selmer-Gypsy-Jazz-Gitarre (nach Gehör).",
+     "tips": "Geige und zusätzliche Rhythmusgitarren lassen sich nicht nachbilden; spiele die 'Pompe' mit kurzen, abgedämpften Akkorden und schlage die Soli kräftig mit Apoyando nahe am Steg an."
+    },
+    "es": {
+     "tone": "Una acústica seca, brillante y con medios, de ataque rápido, en el espíritu de una Selmer de jazz manouche (receta de oído).",
+     "tips": "El violín y las guitarras rítmicas extra no se pueden reproducir; toca 'la pompe' con acordes cortos y apagados y ataca los solos fuerte, con apoyando, cerca del puente."
+    },
+    "it": {
+     "tone": "Un'acustica secca, brillante e medio-centrica, dall'attacco rapido, nello spirito di una Selmer gypsy jazz (ricetta a orecchio).",
+     "tips": "Il violino e le chitarre ritmiche aggiuntive non si possono riprodurre; suona 'la pompe' con accordi brevi e stoppati e attacca forte gli assoli in appoggiato vicino al ponte."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Minor_Swing_(composition)",
+    "https://fr.wikipedia.org/wiki/Minor_Swing"
+   ],
+   "region": "fr",
+   "collection": "fr10"
+  },
+  {
+   "id": "johnny-hallyday-noir-c-est-noir",
+   "song": "Noir c'est noir",
+   "artist": "Johnny Hallyday",
+   "year": 1966,
+   "guitarist": "Unconfirmed (London session musicians at Olympic Studios)",
+   "genre": "pop rock",
+   "patchName": "NOIR C EST NOIR",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "None (amp tone, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "VO Drive",
+     "params": {
+      "gain": 35,
+      "bass": 50,
+      "middle": 55,
+      "treble": 60,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Spring",
+     "params": {
+      "time": 1.5,
+      "pre_delay": 0,
+      "effect_level": 18
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A chimey British combo just on the edge of breakup with a touch of spring reverb, for the stomping mid-'60s beat of this French version of \"Black Is Black\" (recipe by ear).",
+     "tips": "The organ, brass and stacked rhythm parts carry most of the record; on one guitar, play the riff with firm downstrokes and fill the gaps with short muted chord stabs."
+    },
+    "pt-BR": {
+     "tone": "Combo britânico brilhante no limite da saturação, com um toque de reverb de mola, para a batida marcada dos anos 60 desta versão francesa de \"Black Is Black\" (receita de ouvido).",
+     "tips": "O órgão, os metais e as bases sobrepostas carregam a gravação; com uma guitarra só, toque o riff com palhetadas firmes para baixo e preencha com acordes curtos e abafados."
+    },
+    "fr": {
+     "tone": "Un combo anglais brillant à la limite de la saturation, avec une pointe de reverb à ressort, pour le beat appuyé de cette adaptation de « Black Is Black » (réglage à l'oreille).",
+     "tips": "L'orgue, les cuivres et les rythmiques empilées portent le disque ; seul à la guitare, jouez le riff en aller franc vers le bas et comblez avec des accords courts étouffés."
+    },
+    "de": {
+     "tone": "Ein glasiger britischer Combo knapp vor dem Zerren mit etwas Federhall, für den stampfenden 60s-Beat dieser französischen Version von \"Black Is Black\" (nach Gehör).",
+     "tips": "Orgel, Bläser und geschichtete Rhythmusspuren tragen die Aufnahme; allein auf der Gitarre das Riff mit festen Abschlägen spielen und Lücken mit kurzen, gedämpften Akkorden füllen."
+    },
+    "es": {
+     "tone": "Un combo británico brillante al borde de la saturación con un toque de reverb de muelle, para el ritmo machacón sesentero de esta versión francesa de \"Black Is Black\" (receta de oído).",
+     "tips": "El órgano, los metales y las rítmicas superpuestas llevan el disco; con una sola guitarra, toca el riff con púa firme hacia abajo y rellena con acordes cortos y apagados."
+    },
+    "it": {
+     "tone": "Un combo britannico brillante al limite della saturazione con un tocco di riverbero a molla, per il beat pestato anni '60 di questa versione francese di \"Black Is Black\" (ricetta a orecchio).",
+     "tips": "Organo, fiati e ritmiche sovrapposte reggono il disco; con una sola chitarra suona il riff con plettrate decise verso il basso e riempi con accordi brevi e stoppati."
+    }
+   },
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Noir_c%27est_noir",
+    "https://en.wikipedia.org/wiki/Black_Is_Black"
+   ],
+   "region": "fr",
+   "collection": "fr10"
+  },
+  {
+   "id": "trust-antisocial",
+   "song": "Antisocial",
+   "artist": "Trust",
+   "year": 1980,
+   "guitarist": "Norbert \"Nono\" Krief",
+   "genre": "hard rock",
+   "patchName": "ANTISOCIAL",
+   "gear": {
+    "guitar": "Unconfirmed (Nono Krief is associated with Fender Stratocasters; his 'Nonocaster' signature came much later, in 2002)",
+    "amp": "Unconfirmed",
+    "effects": [
+     "None confirmed (amp distortion, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 20,
+      "tone": 5,
+      "level": 60,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 65,
+      "bass": 55,
+      "middle": 65,
+      "treble": 60,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 30,
+      "release": 35
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.9,
+      "pre_delay": 5,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A cranked British-style stack with a light boost: open, punchy hard rock crunch with plenty of mids, like the riff-driven sound of Répression (recipe by ear).",
+     "tips": "Nono has called the riff very simple, so the feel is everything: play it tight with downstrokes, let the chords ring between hits, and turn the guitar volume up for the solo."
+    },
+    "pt-BR": {
+     "tone": "Um stack britânico no talo com um leve boost: crunch de hard rock aberto e com pegada, cheio de médios, como o som de riffs de Répression (receita de ouvido).",
+     "tips": "O próprio Nono diz que o riff é muito simples, então a pegada é tudo: toque firme com palhetadas para baixo, deixe os acordes soarem entre os ataques e abra o volume da guitarra no solo."
+    },
+    "fr": {
+     "tone": "Une tête anglaise à fond avec un léger boost : un crunch hard rock ouvert et percutant, bien médium, dans l'esprit du son à riffs de Répression (réglage à l'oreille).",
+     "tips": "Nono lui-même dit que le riff est tout simple, donc tout est dans le jeu : serré, en aller vers le bas, laissez sonner les accords entre les attaques et remontez le volume de la guitare pour le solo."
+    },
+    "de": {
+     "tone": "Ein aufgerissenes britisches Stack mit leichtem Boost: offener, druckvoller Hardrock-Crunch mit viel Mitten, wie der Riff-Sound von Répression (nach Gehör).",
+     "tips": "Nono selbst nennt das Riff sehr simpel, also zählt das Feeling: tight mit Abschlägen spielen, die Akkorde zwischen den Schlägen klingen lassen und fürs Solo das Gitarrenvolume aufdrehen."
+    },
+    "es": {
+     "tone": "Un stack británico a tope con un ligero boost: crunch de hard rock abierto y con pegada, lleno de medios, como el sonido de riffs de Répression (receta de oído).",
+     "tips": "El propio Nono dice que el riff es muy simple, así que todo está en la mano: tócalo ajustado con púa hacia abajo, deja sonar los acordes entre golpes y sube el volumen de la guitarra para el solo."
+    },
+    "it": {
+     "tone": "Una testata britannica al massimo con un leggero boost: crunch hard rock aperto e incisivo, ricco di medi, come il suono a riff di Répression (ricetta a orecchio).",
+     "tips": "Nono stesso dice che il riff è semplicissimo, quindi conta il tiro: suonalo stretto con plettrate in giù, lascia suonare gli accordi tra un colpo e l'altro e alza il volume della chitarra per l'assolo."
+    }
+   },
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Antisocial_(chanson)",
+    "https://fr.wikipedia.org/wiki/Norbert_Krief"
+   ],
+   "region": "fr",
+   "collection": "fr10"
+  },
+  {
+   "id": "telephone-ca-c-est-vraiment-toi",
+   "song": "Ça (c'est vraiment toi)",
+   "artist": "Téléphone",
+   "year": 1982,
+   "guitarist": "Louis Bertignac (lead), Jean-Louis Aubert (rhythm)",
+   "genre": "rock",
+   "patchName": "CA VRAIMENT TOI",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "None confirmed (amp crunch, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "Combo Crunch",
+     "params": {
+      "gain": 50,
+      "bass": 50,
+      "middle": 60,
+      "treble": 60,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Analog",
+     "params": {
+      "time": 120,
+      "feedback": 10,
+      "effect_level": 15
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 5,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Stones-flavoured crunch, warm and open, that cleans up when you pick lightly, for the band's Bob Ezrin-produced Dure Limite sound (recipe by ear).",
+     "tips": "The record has two guitars, Aubert on rhythm and Bertignac on lead; on your own, keep the chord riff loose and swinging, and dig in harder for Bertignac's solo."
+    },
+    "pt-BR": {
+     "tone": "Um crunch com cara de Rolling Stones, quente e aberto, que limpa quando você palheta leve, para o som de Dure Limite, produzido por Bob Ezrin (receita de ouvido).",
+     "tips": "Na gravação são duas guitarras, Aubert na base e Bertignac no solo; sozinho, deixe o riff de acordes solto e balançado e ataque mais forte no solo do Bertignac."
+    },
+    "fr": {
+     "tone": "Un crunch à la Stones, chaud et ouvert, qui se nettoie quand on attaque doucement, pour le son de Dure Limite produit par Bob Ezrin (réglage à l'oreille).",
+     "tips": "Sur le disque il y a deux guitares, Aubert à la rythmique et Bertignac en lead ; seul, gardez le riff d'accords souple et chaloupé, et attaquez plus fort pour le solo de Bertignac."
+    },
+    "de": {
+     "tone": "Ein Stones-artiger Crunch, warm und offen, der bei leichtem Anschlag aufklart, für den von Bob Ezrin produzierten Sound von Dure Limite (nach Gehör).",
+     "tips": "Auf der Platte spielen zwei Gitarren, Aubert Rhythmus und Bertignac Lead; allein das Akkordriff locker und swingend halten und für Bertignacs Solo härter anschlagen."
+    },
+    "es": {
+     "tone": "Un crunch a lo Rolling Stones, cálido y abierto, que se limpia al tocar suave, para el sonido de Dure Limite producido por Bob Ezrin (receta de oído).",
+     "tips": "En el disco hay dos guitarras, Aubert a la rítmica y Bertignac a la solista; tú solo, mantén el riff de acordes suelto y con swing y ataca más fuerte en el solo de Bertignac."
+    },
+    "it": {
+     "tone": "Un crunch alla Rolling Stones, caldo e aperto, che si pulisce suonando leggero, per il suono di Dure Limite prodotto da Bob Ezrin (ricetta a orecchio).",
+     "tips": "Nel disco ci sono due chitarre, Aubert alla ritmica e Bertignac alla solista; da solo tieni il riff di accordi sciolto e dondolante e attacca più forte per l'assolo di Bertignac."
+    }
+   },
+   "sources": [
+    "https://fr.wikipedia.org/wiki/%C3%87a_(c%27est_vraiment_toi)",
+    "https://fr.wikipedia.org/wiki/Dure_Limite"
+   ],
+   "region": "fr",
+   "collection": "fr10"
+  },
+  {
+   "id": "indochine-l-aventurier",
+   "song": "L'Aventurier",
+   "artist": "Indochine",
+   "year": 1982,
+   "guitarist": "Dominique Nicolas",
+   "genre": "new wave",
+   "patchName": "L AVENTURIER",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed (chorus/echo-type sound, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 45,
+      "attack": 60,
+      "tone": 15,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "JC-120",
+     "params": {
+      "gain": 35,
+      "bass": 40,
+      "middle": 55,
+      "treble": 65,
+      "presence": 60,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo1",
+     "params": {
+      "rate": 35,
+      "depth": 40,
+      "pre_delay": 8.0,
+      "effect_level": 45
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 150,
+      "feedback": 15,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A bright, compressed clean with chorus and a short echo: the wiry, choppy new wave guitar that drives the riff (recipe by ear).",
+     "tips": "The synths and drum machine carry a big part of the arrangement; play the single-note riff with crisp alternate picking on the bridge pickup and keep the rhythm stiff and mechanical."
+    },
+    "pt-BR": {
+     "tone": "Limpo brilhante e comprimido, com chorus e um eco curto: a guitarra new wave seca e picotada que puxa o riff (receita de ouvido).",
+     "tips": "Sintetizadores e bateria eletrônica carregam boa parte do arranjo; toque o riff de notas soltas com palhetada alternada precisa no captador da ponte e mantenha o ritmo reto e mecânico."
+    },
+    "fr": {
+     "tone": "Un clair brillant et compressé avec chorus et un écho court : la guitare new wave sèche et hachée qui porte le riff (réglage à l'oreille).",
+     "tips": "Les synthés et la boîte à rythmes portent une bonne partie de l'arrangement ; jouez le riff en notes seules en aller-retour bien net sur le micro chevalet, avec un rythme raide et mécanique."
+    },
+    "de": {
+     "tone": "Ein heller, komprimierter Clean-Sound mit Chorus und kurzem Echo: die drahtige, abgehackte New-Wave-Gitarre, die das Riff trägt (nach Gehör).",
+     "tips": "Synths und Drumcomputer tragen einen Großteil des Arrangements; spiele das Einzelton-Riff mit sauberem Wechselschlag am Steg-Pickup und halte den Rhythmus steif und maschinell."
+    },
+    "es": {
+     "tone": "Un limpio brillante y comprimido con chorus y un eco corto: la guitarra new wave seca y cortante que lleva el riff (receta de oído).",
+     "tips": "Los sintetizadores y la caja de ritmos llevan buena parte del arreglo; toca el riff de notas sueltas con púa alterna precisa en la pastilla del puente y mantén el ritmo rígido y mecánico."
+    },
+    "it": {
+     "tone": "Un pulito brillante e compresso con chorus e un'eco corta: la chitarra new wave secca e spezzata che porta il riff (ricetta a orecchio).",
+     "tips": "Synth e drum machine reggono gran parte dell'arrangiamento; suona il riff a note singole con plettrata alternata precisa sul pickup al ponte e tieni il ritmo rigido e meccanico."
+    }
+   },
+   "sources": [
+    "https://fr.wikipedia.org/wiki/L%27Aventurier_(chanson)",
+    "https://en.wikipedia.org/wiki/L%27Aventurier"
+   ],
+   "region": "fr",
+   "collection": "fr10"
+  },
+  {
+   "id": "mano-negra-mala-vida",
+   "song": "Mala Vida",
+   "artist": "Mano Negra",
+   "year": 1988,
+   "guitarist": "Manu Chao and Daniel Jamet",
+   "genre": "latin rock",
+   "patchName": "MALA VIDA",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "None confirmed (amp crunch, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "Combo Crunch",
+     "params": {
+      "gain": 55,
+      "bass": 45,
+      "middle": 60,
+      "treble": 65,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 25,
+      "release": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.8,
+      "pre_delay": 5,
+      "effect_level": 10
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A raw, bright crunch with a short room: fast punk-rock rhythm guitar under Mano Negra's Spanish-language patchanka (recipe by ear).",
+     "tips": "The brass, the shouted backing vocals and the second guitar aren't on the GT-1; drive the song with tight, fast downstroked chords and short mutes between hits."
+    },
+    "pt-BR": {
+     "tone": "Crunch cru e brilhante com uma sala curta: base rápida de punk rock sob a patchanka em espanhol do Mano Negra (receita de ouvido).",
+     "tips": "Os metais, os coros gritados e a segunda guitarra não cabem na GT-1; segure a música com acordes rápidos e firmes palhetados para baixo e abafe entre os ataques."
+    },
+    "fr": {
+     "tone": "Un crunch brut et brillant avec une petite pièce : rythmique punk rock rapide sous la patchanka hispanophone de la Mano Negra (réglage à l'oreille).",
+     "tips": "Les cuivres, les chœurs braillés et la deuxième guitare ne passent pas sur le GT-1 ; tenez le morceau avec des accords rapides et serrés en aller vers le bas, en étouffant entre les coups."
+    },
+    "de": {
+     "tone": "Ein roher, heller Crunch mit kurzem Raum: schnelle Punkrock-Rhythmusgitarre unter Mano Negras spanischsprachiger Patchanka (nach Gehör).",
+     "tips": "Bläser, gebrüllte Backing-Vocals und die zweite Gitarre gibt das GT-1 nicht her; treibe den Song mit schnellen, straffen Abschlag-Akkorden und dämpfe zwischen den Schlägen ab."
+    },
+    "es": {
+     "tone": "Un crunch crudo y brillante con una sala corta: rítmica rápida de punk rock bajo la patchanka en castellano de Mano Negra (receta de oído).",
+     "tips": "Los metales, los coros a gritos y la segunda guitarra no caben en la GT-1; lleva la canción con acordes rápidos y apretados con púa hacia abajo y apaga entre golpes."
+    },
+    "it": {
+     "tone": "Un crunch grezzo e brillante con una stanza corta: ritmica punk rock veloce sotto la patchanka in spagnolo dei Mano Negra (ricetta a orecchio).",
+     "tips": "Fiati, cori urlati e seconda chitarra non sono possibili sul GT-1; spingi il brano con accordi veloci e serrati in pennata in giù e stoppa tra un colpo e l'altro."
+    }
+   },
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Mala_vida",
+    "https://en.wikipedia.org/wiki/Mala_Vida",
+    "https://fr.wikipedia.org/wiki/Mano_Negra"
+   ],
+   "region": "fr",
+   "collection": "fr10"
+  },
+  {
+   "id": "noir-desir-un-jour-en-france",
+   "song": "Un jour en France",
+   "artist": "Noir Désir",
+   "year": 1996,
+   "guitarist": "Serge Teyssot-Gay",
+   "genre": "alternative",
+   "patchName": "JOUR EN FRANCE",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed (overdriven amp sound, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "RAT",
+     "params": {
+      "drive": 45,
+      "tone": 0,
+      "level": 55,
+      "effect_level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Stack Crunch",
+     "params": {
+      "gain": 60,
+      "bass": 50,
+      "middle": 65,
+      "treble": 55,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 30,
+      "release": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 5,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A gritty, mid-heavy distortion with some bite and noise left in: the tense, abrasive rock guitar of 666.667 Club (recipe by ear).",
+     "tips": "Teyssot-Gay's parts are about attack and tension more than gain; hit the chord riff hard and let notes choke and feed back a little rather than adding more distortion."
+    },
+    "pt-BR": {
+     "tone": "Distorção suja e cheia de médios, com mordida e um pouco de ruído: a guitarra de rock tensa e áspera de 666.667 Club (receita de ouvido).",
+     "tips": "As partes do Teyssot-Gay vivem mais de ataque e tensão do que de ganho; bata forte no riff de acordes e deixe as notas engasgarem e microfonarem um pouco em vez de pôr mais distorção."
+    },
+    "fr": {
+     "tone": "Une disto granuleuse et médium, qui mord et garde un peu de crasse : la guitare rock tendue et rêche de 666.667 Club (réglage à l'oreille).",
+     "tips": "Le jeu de Teyssot-Gay tient plus à l'attaque et à la tension qu'au gain ; frappez fort le riff d'accords et laissez les notes s'étrangler et larsener un peu plutôt que d'ajouter de la disto."
+    },
+    "de": {
+     "tone": "Eine körnige, mittenlastige Verzerrung mit Biss und etwas Dreck: die angespannte, raue Rockgitarre von 666.667 Club (nach Gehör).",
+     "tips": "Teyssot-Gays Parts leben mehr von Anschlag und Spannung als von Gain; das Akkordriff hart anschlagen und Töne lieber etwas abwürgen und rückkoppeln lassen, statt mehr Zerre zu geben."
+    },
+    "es": {
+     "tone": "Una distorsión sucia y con medios, que muerde y guarda algo de ruido: la guitarra rock tensa y áspera de 666.667 Club (receta de oído).",
+     "tips": "Las partes de Teyssot-Gay viven más del ataque y la tensión que de la ganancia; golpea fuerte el riff de acordes y deja que las notas se ahoguen y acoplen un poco en vez de subir la distorsión."
+    },
+    "it": {
+     "tone": "Una distorsione granulosa e medio-centrica, che morde e conserva un po' di sporco: la chitarra rock tesa e ruvida di 666.667 Club (ricetta a orecchio).",
+     "tips": "Le parti di Teyssot-Gay vivono di attacco e tensione più che di gain; colpisci forte il riff di accordi e lascia che le note si strozzino e fischino un po' invece di aggiungere distorsione."
+    }
+   },
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Un_jour_en_France",
+    "https://en.wikipedia.org/wiki/666.667_Club"
+   ],
+   "region": "fr",
+   "collection": "fr10"
+  },
+  {
+   "id": "louise-attaque-je-t-emmene-au-vent",
+   "song": "J't'emmène au vent",
+   "artist": "Louise Attaque",
+   "year": 1997,
+   "guitarist": "Gaëtan Roussel",
+   "genre": "folk rock",
+   "patchName": "J T EMMENE VENT",
+   "gear": {
+    "guitar": "Acoustic guitar (model unconfirmed)",
+    "amp": "None (acoustic)",
+    "effects": [
+     "None"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 40,
+      "attack": 60,
+      "tone": 10,
+      "level": 55
+     }
+    },
+    {
+     "block": "fx1",
+     "type": "AC GUITAR SIM",
+     "params": {
+      "high": 15,
+      "body": 55,
+      "low": 0,
+      "effect_level": 100,
+      "level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Full Range",
+     "params": {
+      "gain": 20,
+      "bass": 45,
+      "middle": 50,
+      "treble": 60,
+      "presence": 55,
+      "level": 60,
+      "sp_type": "Off"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.8,
+      "pre_delay": 5,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A bright, punchy strummed acoustic: fast, nervous strumming that pushes the whole song forward (recipe by ear).",
+     "tips": "The record is a real acoustic with Arnaud Samuel's violin playing the hook; here an acoustic sim stands in, and you can pick the violin melody as single notes on the high strings between the strummed parts."
+    },
+    "pt-BR": {
+     "tone": "Violão brilhante e com pegada: uma batida rápida e nervosa que empurra a música inteira (receita de ouvido).",
+     "tips": "Na gravação é um violão de verdade, com o violino de Arnaud Samuel fazendo o tema; aqui um simulador de violão faz as vezes, e dá pra tocar a melodia do violino em notas soltas nas cordas agudas entre as batidas."
+    },
+    "fr": {
+     "tone": "Une acoustique brillante et percutante : un grattage rapide et nerveux qui pousse tout le morceau (réglage à l'oreille).",
+     "tips": "Sur le disque c'est une vraie acoustique, et le violon d'Arnaud Samuel joue le thème ; ici une simulation acoustique la remplace, et vous pouvez reprendre la mélodie du violon en notes seules sur les cordes aiguës entre deux grattages."
+    },
+    "de": {
+     "tone": "Eine helle, druckvolle geschlagene Akustik: schnelles, nervöses Strumming, das den ganzen Song antreibt (nach Gehör).",
+     "tips": "Auf der Platte ist es eine echte Akustik, und Arnaud Samuels Geige spielt das Thema; hier ersetzt eine Akustik-Simulation sie, die Geigenmelodie kannst du zwischen den Strumming-Parts als Einzeltöne auf den hohen Saiten spielen."
+    },
+    "es": {
+     "tone": "Una acústica brillante y con pegada: un rasgueo rápido y nervioso que empuja toda la canción (receta de oído).",
+     "tips": "En el disco es una acústica real, con el violín de Arnaud Samuel tocando el tema; aquí la sustituye un simulador acústico, y puedes tocar la melodía del violín en notas sueltas en las cuerdas agudas entre rasgueos."
+    },
+    "it": {
+     "tone": "Un'acustica brillante e incisiva: una strimpellata veloce e nervosa che spinge tutto il brano (ricetta a orecchio).",
+     "tips": "Nel disco è una vera acustica, con il violino di Arnaud Samuel che suona il tema; qui la sostituisce un AC sim, e puoi suonare la melodia del violino a note singole sulle corde acute tra una strimpellata e l'altra."
+    }
+   },
+   "sources": [
+    "https://fr.wikipedia.org/wiki/J%27t%27emm%C3%A8ne_au_vent",
+    "https://fr.wikipedia.org/wiki/Louise_Attaque_(album)"
+   ],
+   "region": "fr",
+   "collection": "fr10"
+  },
+  {
+   "id": "phoenix-1901",
+   "song": "1901",
+   "artist": "Phoenix",
+   "year": 2009,
+   "guitarist": "Laurent Brancowitz and Christian Mazzalai",
+   "genre": "indie",
+   "patchName": "PHOENIX 1901",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed (by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 55,
+      "attack": 55,
+      "tone": 10,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 40,
+      "bass": 45,
+      "middle": 55,
+      "treble": 60,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 120,
+      "feedback": 10,
+      "effect_level": 12
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.8,
+      "pre_delay": 5,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A tight, compressed clean with just a little edge: crisp, rhythmic indie guitar that sits under the synths (recipe by ear).",
+     "tips": "The pulsing synth part that defines the song can't be done on the GT-1; mimic it with steady palm-muted eighth notes, and open up the chords in the chorus."
+    },
+    "pt-BR": {
+     "tone": "Limpo firme e comprimido, com só um pouco de sujeira: guitarra indie seca e rítmica que fica por baixo dos sintetizadores (receita de ouvido).",
+     "tips": "O synth pulsante que define a música não dá pra fazer na GT-1; imite com colcheias constantes abafadas com a palma e abra os acordes no refrão."
+    },
+    "fr": {
+     "tone": "Un clair serré et compressé, avec juste un peu de grain : une guitare indie nette et rythmique qui se cale sous les synthés (réglage à l'oreille).",
+     "tips": "La pulsation de synthé qui fait le morceau n'est pas faisable sur le GT-1 ; imitez-la avec des croches régulières en palm mute, et ouvrez les accords sur le refrain."
+    },
+    "de": {
+     "tone": "Ein straffer, komprimierter Clean-Sound mit etwas Biss: knackige, rhythmische Indie-Gitarre unter den Synths (nach Gehör).",
+     "tips": "Der pulsierende Synth, der den Song prägt, geht auf dem GT-1 nicht; ahme ihn mit gleichmäßigen, palm-gemuteten Achteln nach und öffne die Akkorde im Refrain."
+    },
+    "es": {
+     "tone": "Un limpio firme y comprimido, con apenas algo de suciedad: guitarra indie nítida y rítmica bajo los sintetizadores (receta de oído).",
+     "tips": "El sinte pulsante que define la canción no se puede hacer en la GT-1; imítalo con corcheas constantes apagadas con la palma y abre los acordes en el estribillo."
+    },
+    "it": {
+     "tone": "Un pulito stretto e compresso, con appena un po' di grinta: chitarra indie nitida e ritmica sotto i synth (ricetta a orecchio).",
+     "tips": "Il synth pulsante che definisce il brano non si può fare sul GT-1; imitalo con ottavi costanti in palm mute e apri gli accordi nel ritornello."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/1901_(song)",
+    "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Phoenix"
+   ],
+   "region": "fr",
+   "collection": "fr10"
+  },
+  {
+   "id": "gojira-stranded",
+   "song": "Stranded",
+   "artist": "Gojira",
+   "year": 2016,
+   "guitarist": "Joe Duplantier and Christian Andreu",
+   "genre": "metal",
+   "patchName": "STRANDED",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Pitch-shifting pedal for the octave-jump riff (reportedly a DigiTech Whammy; unconfirmed)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "pedal_fx",
+     "type": "Pedal Bend",
+     "params": {}
+    },
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 10,
+      "tone": 10,
+      "level": 70,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "5150 Drive",
+     "params": {
+      "gain": 75,
+      "bass": 55,
+      "middle": 55,
+      "treble": 60,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 50,
+      "release": 25
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.8,
+      "pre_delay": 5,
+      "effect_level": 8
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A tight, boosted modern high-gain tone with a pitch-bend pedal for the riff's octave-jump squeals (recipe by ear).",
+     "tips": "The record is in a low tuning and uses layered guitars; tune down if you can, set the Pedal Bend to an octave up and rock the expression pedal in time with the riff."
+    },
+    "pt-BR": {
+     "tone": "Timbre moderno de alto ganho, firme e com boost, com pedal de pitch bend para os saltos de oitava do riff (receita de ouvido).",
+     "tips": "A gravação usa afinação baixa e guitarras dobradas; afine para baixo se puder, ajuste o Pedal Bend para uma oitava acima e mova o pedal de expressão no tempo do riff."
+    },
+    "fr": {
+     "tone": "Un son high-gain moderne, serré et boosté, avec un pitch bend à la pédale pour les sauts d'octave du riff (réglage à l'oreille).",
+     "tips": "Le disque est accordé bas avec des guitares doublées ; accordez plus grave si possible, réglez le Pedal Bend sur une octave au-dessus et balancez la pédale d'expression en rythme avec le riff."
+    },
+    "de": {
+     "tone": "Ein straffer, geboosteter moderner High-Gain-Sound mit Pitch-Bend-Pedal für die Oktavsprünge im Riff (nach Gehör).",
+     "tips": "Die Aufnahme ist tief gestimmt und mit gedoppelten Gitarren; stimme wenn möglich tiefer, stelle den Pedal Bend auf eine Oktave hoch und bewege das Expression-Pedal im Takt des Riffs."
+    },
+    "es": {
+     "tone": "Un tono moderno de alta ganancia, ajustado y con boost, con pedal de pitch bend para los saltos de octava del riff (receta de oído).",
+     "tips": "El disco está en afinación grave y con guitarras dobladas; afina más grave si puedes, pon el Pedal Bend a una octava arriba y mueve el pedal de expresión al ritmo del riff."
+    },
+    "it": {
+     "tone": "Un suono moderno ad alto gain, stretto e boostato, con pitch bend a pedale per i salti d'ottava del riff (ricetta a orecchio).",
+     "tips": "Il disco è in accordatura bassa con chitarre raddoppiate; accorda più basso se puoi, imposta il Pedal Bend un'ottava sopra e muovi il pedale d'espressione a tempo col riff."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Magma_(Gojira_album)",
+    "https://en.wikipedia.org/wiki/Gojira_(band)"
+   ],
+   "region": "fr",
+   "collection": "fr10"
+  },
+  {
+   "id": "neu-hallogallo",
+   "song": "Hallogallo",
+   "artist": "Neu!",
+   "year": 1972,
+   "guitarist": "Michael Rother",
+   "genre": "krautrock",
+   "patchName": "HALLOGALLO",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Echoplex tape echo and reverb (per German Wikipedia)",
+     "Reversed tape overdubs by producer Conny Plank (studio technique)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 45,
+      "attack": 50,
+      "tone": 5,
+      "level": 50
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 35,
+      "bass": 45,
+      "middle": 55,
+      "treble": 60,
+      "presence": 50,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Tape Echo",
+     "params": {
+      "time": 420,
+      "feedback": 40,
+      "effect_level": 35,
+      "high_cut": "4.00k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 3.0,
+      "pre_delay": 20,
+      "effect_level": 35
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A clean, compressed guitar washed in tape echo and long reverb, droning on one major chord over the motorik beat (recipe by ear).",
+     "tips": "The record layers guitar tracks that were played backwards in the studio; one guitar can't do that, so keep strumming the E chord steadily and let the echo blur it, or try the Reverse delay type for a hint of the backwards sound."
+    },
+    "pt-BR": {
+     "tone": "Guitarra limpa e comprimida, banhada em eco de fita e reverb longo, insistindo num acorde maior sobre a batida motorik (receita de ouvido).",
+     "tips": "Na gravação há camadas de guitarra tocadas ao contrário no estúdio; uma guitarra só não faz isso, então mantenha a levada constante no acorde de Mi e deixe o eco borrar tudo, ou teste o delay tipo Reverse para sugerir o som invertido."
+    },
+    "fr": {
+     "tone": "Une guitare claire et compressée, noyée dans l'écho à bande et une longue reverb, qui tourne sur un seul accord majeur au-dessus du beat motorik (réglage à l'oreille).",
+     "tips": "Le disque superpose des pistes de guitare passées à l'envers en studio ; une seule guitare ne peut pas le faire, alors grattez l'accord de mi régulièrement et laissez l'écho le brouiller, ou essayez le delay Reverse pour évoquer l'effet inversé."
+    },
+    "de": {
+     "tone": "Cleane, komprimierte Gitarre in Bandecho und langem Hall, die über dem Motorik-Beat auf einem Dur-Akkord kreist (nach Gehör).",
+     "tips": "Auf der Platte liegen mehrere im Studio rückwärts abgespielte Gitarrenspuren übereinander; das schafft eine Gitarre nicht, also den E-Dur-Akkord gleichmäßig durchschlagen und vom Echo verwischen lassen, oder den Reverse-Delay für einen Hauch Rückwärtssound probieren."
+    },
+    "es": {
+     "tone": "Guitarra limpia y comprimida, bañada en eco de cinta y reverb larga, girando sobre un solo acorde mayor encima del ritmo motorik (receta de oído).",
+     "tips": "El disco superpone pistas de guitarra reproducidas al revés en el estudio; una sola guitarra no puede hacerlo, así que rasguea el acorde de Mi de forma constante y deja que el eco lo difumine, o prueba el delay Reverse para sugerir el sonido invertido."
+    },
+    "it": {
+     "tone": "Chitarra pulita e compressa, immersa in eco a nastro e riverbero lungo, che gira su un solo accordo maggiore sopra il beat motorik (ricetta a orecchio).",
+     "tips": "Nel disco ci sono più tracce di chitarra riprodotte al contrario in studio; una chitarra sola non può farlo, quindi suona l'accordo di Mi in modo costante e lascia che l'eco lo sfumi, oppure prova il delay Reverse per evocare il suono al contrario."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Neu!_(album)",
+    "https://de.wikipedia.org/wiki/Neu!_(Album)",
+    "https://en.wikipedia.org/wiki/Michael_Rother"
+   ],
+   "region": "de",
+   "collection": "de10"
+  },
+  {
+   "id": "accept-balls-to-the-wall",
+   "song": "Balls to the Wall",
+   "artist": "Accept",
+   "year": 1983,
+   "guitarist": "Wolf Hoffmann (lead) and Herman Frank (rhythm)",
+   "genre": "metal",
+   "patchName": "BALLS TO WALL",
+   "gear": {
+    "guitar": "Unconfirmed (Wolf Hoffmann is often pictured with a Gibson Flying V in this era)",
+    "amp": "Unconfirmed (Marshall stacks, reportedly)",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 20,
+      "tone": 5,
+      "level": 70,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 75,
+      "bass": 55,
+      "middle": 65,
+      "treble": 55,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 35,
+      "release": 35
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A cranked British stack tightened by a low-drive overdrive: mid-heavy, not too saturated, so the slow, stomping riff stays punchy (recipe by ear).",
+     "tips": "Leave space between the palm-muted chords and keep the gain moderate; the record has two guitars, so on your own lock the riff in tightly and skip the harmony parts or pick the main line."
+    },
+    "pt-BR": {
+     "tone": "Um stack britânico no talo, apertado por um overdrive com pouco drive: médio forte, sem saturar demais, pra o riff lento e marcado continuar com pegada (receita de ouvido).",
+     "tips": "Deixe espaço entre os acordes abafados e não exagere no ganho; na gravação são duas guitarras, então sozinho segure o riff bem preciso e fique com a linha principal."
+    },
+    "fr": {
+     "tone": "Un stack britannique à fond, resserré par un overdrive peu poussé : beaucoup de médiums, sans trop saturer, pour que le riff lent et martelé garde du punch (réglage à l'oreille).",
+     "tips": "Laissez de l'espace entre les accords étouffés et gardez un gain modéré ; le disque a deux guitares, donc seul, verrouillez bien le riff et gardez la ligne principale."
+    },
+    "de": {
+     "tone": "Ein aufgerissener britischer Stack, von einem dezent eingestellten Overdrive gestrafft: mittig und nicht zu verzerrt, damit das langsame, stampfende Riff knackig bleibt (nach Gehör).",
+     "tips": "Lass Luft zwischen den abgedämpften Akkorden und bleib beim Gain moderat; auf der Platte spielen zwei Gitarren, also allein das Riff tight durchziehen und bei der Hauptlinie bleiben."
+    },
+    "es": {
+     "tone": "Un stack británico a tope, apretado con un overdrive de poca ganancia: muchos medios, sin saturar de más, para que el riff lento y machacón siga con pegada (receta de oído).",
+     "tips": "Deja espacio entre los acordes apagados y no te pases de ganancia; el disco tiene dos guitarras, así que solo, toca el riff bien preciso y quédate con la línea principal."
+    },
+    "it": {
+     "tone": "Uno stack britannico al massimo, stretto da un overdrive con poco drive: molti medi, senza saturare troppo, perché il riff lento e martellante resti incisivo (ricetta a orecchio).",
+     "tips": "Lascia spazio tra gli accordi stoppati e tieni il gain moderato; nel disco ci sono due chitarre, quindi da solo suona il riff molto preciso e resta sulla linea principale."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Balls_to_the_Wall_(song)",
+    "https://en.wikipedia.org/wiki/Balls_to_the_Wall"
+   ],
+   "region": "de",
+   "collection": "de10"
+  },
+  {
+   "id": "scorpions-rock-you-like-a-hurricane",
+   "song": "Rock You Like a Hurricane",
+   "artist": "Scorpions",
+   "year": 1984,
+   "guitarist": "Rudolf Schenker (rhythm) and Matthias Jabs (lead)",
+   "genre": "hard rock",
+   "patchName": "HURRICANE",
+   "gear": {
+    "guitar": "Gibson Flying V (Rudolf Schenker's signature guitar); Matthias Jabs's guitar on the record unconfirmed",
+    "amp": "Unconfirmed (Marshall stacks, reportedly)",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "OD-1",
+     "params": {
+      "drive": 25,
+      "tone": 5,
+      "level": 65,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 70,
+      "bass": 55,
+      "middle": 60,
+      "treble": 60,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 30,
+      "release": 35
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 350,
+      "feedback": 20,
+      "effect_level": 15
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Plate",
+     "params": {
+      "time": 1.5,
+      "pre_delay": 10,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A boosted Marshall-style crunch, bright and tight, with a touch of delay and plate for '80s arena polish (recipe by ear).",
+     "tips": "Schenker's rhythm and Jabs's lead are two separate guitars; play the main riff with firm palm mutes on the bridge pickup and raise the delay level a little for the solo."
+    },
+    "pt-BR": {
+     "tone": "Crunch estilo Marshall com boost, brilhante e firme, com um toque de delay e plate pro acabamento de arena dos anos 80 (receita de ouvido).",
+     "tips": "A base do Schenker e o solo do Jabs são duas guitarras diferentes; toque o riff principal com palm mute firme no captador da ponte e aumente um pouco o delay no solo."
+    },
+    "fr": {
+     "tone": "Un crunch façon Marshall boosté, brillant et serré, avec une touche de delay et de plate pour le vernis stade des années 80 (réglage à l'oreille).",
+     "tips": "La rythmique de Schenker et le solo de Jabs sont deux guitares distinctes ; jouez le riff principal en palm mute ferme au micro chevalet et montez un peu le delay pour le solo."
+    },
+    "de": {
+     "tone": "Geboosteter Marshall-Crunch, hell und straff, mit etwas Delay und Plate für den 80er-Stadionglanz (nach Gehör).",
+     "tips": "Schenkers Rhythmus und Jabs' Lead sind zwei getrennte Gitarren; das Hauptriff mit festem Palm Muting am Steg-Pickup spielen und fürs Solo das Delay etwas lauter machen."
+    },
+    "es": {
+     "tone": "Un crunch tipo Marshall con boost, brillante y firme, con un toque de delay y plate para el brillo de estadio ochentero (receta de oído).",
+     "tips": "La rítmica de Schenker y el solo de Jabs son dos guitarras distintas; toca el riff principal con palm mute firme en la pastilla del puente y sube un poco el delay para el solo."
+    },
+    "it": {
+     "tone": "Un crunch stile Marshall con boost, brillante e compatto, con un tocco di delay e plate per la patina da stadio anni '80 (ricetta a orecchio).",
+     "tips": "La ritmica di Schenker e l'assolo di Jabs sono due chitarre diverse; suona il riff principale con palm mute deciso sul pickup al ponte e alza un po' il delay per l'assolo."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rock_You_Like_a_Hurricane",
+    "https://en.wikipedia.org/wiki/Rudolf_Schenker"
+   ],
+   "region": "de",
+   "collection": "de10"
+  },
+  {
+   "id": "helloween-i-want-out",
+   "song": "I Want Out",
+   "artist": "Helloween",
+   "year": 1988,
+   "guitarist": "Kai Hansen and Michael Weikath",
+   "genre": "power metal",
+   "patchName": "I WANT OUT",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 15,
+      "tone": 10,
+      "level": 70,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "HiGain Stack",
+     "params": {
+      "gain": 65,
+      "bass": 50,
+      "middle": 60,
+      "treble": 60,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 35,
+      "release": 30
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 380,
+      "feedback": 20,
+      "effect_level": 15
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 1.8,
+      "pre_delay": 15,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A bright, mid-focused high-gain stack with a screamer in front: '80s European metal crunch that stays clear on fast chords (recipe by ear).",
+     "tips": "The twin-guitar harmony leads need a second player; alone, play the upper melody line, or try a HARMONIST in FX2 set to the song's key, and keep the right hand light and even on the up-tempo chords."
+    },
+    "pt-BR": {
+     "tone": "Um stack de alto ganho brilhante e com médios na frente, com um screamer antes: crunch de metal europeu dos anos 80 que continua definido nos acordes rápidos (receita de ouvido).",
+     "tips": "Os solos em harmonia pedem duas guitarras; sozinho, toque a voz de cima, ou teste um HARMONIST no FX2 ajustado no tom da música, e mantenha a mão direita leve e regular nos acordes acelerados."
+    },
+    "fr": {
+     "tone": "Un stack high gain brillant et centré sur les médiums, précédé d'un screamer : crunch de metal européen des années 80, qui reste net sur les accords rapides (réglage à l'oreille).",
+     "tips": "Les leads harmonisés demandent deux guitaristes ; seul, jouez la voix du haut, ou essayez un HARMONIST en FX2 réglé sur la tonalité, et gardez une main droite légère et régulière sur les accords rapides."
+    },
+    "de": {
+     "tone": "Heller, mittiger High-Gain-Stack mit Screamer davor: europäischer 80er-Metal-Crunch, der auch bei schnellen Akkorden klar bleibt (nach Gehör).",
+     "tips": "Die zweistimmigen Leads brauchen eigentlich zwei Gitarristen; allein die obere Stimme spielen oder einen HARMONIST in FX2 auf die Tonart des Songs einstellen, und die Anschlagshand bei den schnellen Akkorden locker und gleichmäßig halten."
+    },
+    "es": {
+     "tone": "Un stack de alta ganancia brillante y con medios, con un screamer delante: crunch de metal europeo ochentero que sigue claro en los acordes rápidos (receta de oído).",
+     "tips": "Los solos armonizados piden dos guitarras; solo, toca la voz superior, o prueba un HARMONIST en FX2 ajustado a la tonalidad, y mantén la mano derecha ligera y pareja en los acordes rápidos."
+    },
+    "it": {
+     "tone": "Uno stack high gain brillante e ricco di medi, con uno screamer davanti: crunch metal europeo anni '80 che resta chiaro sugli accordi veloci (ricetta a orecchio).",
+     "tips": "Gli assoli armonizzati richiedono due chitarre; da solo, suona la voce superiore, oppure prova un HARMONIST in FX2 impostato sulla tonalità, e tieni la mano destra leggera e regolare sugli accordi veloci."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/I_Want_Out_(Helloween_song)",
+    "https://en.wikipedia.org/wiki/Keeper_of_the_Seven_Keys:_Part_II"
+   ],
+   "region": "de",
+   "collection": "de10"
+  },
+  {
+   "id": "die-toten-hosen-hier-kommt-alex",
+   "song": "Hier kommt Alex",
+   "artist": "Die Toten Hosen",
+   "year": 1988,
+   "guitarist": "Andreas von Holst and Michael Breitkopf",
+   "genre": "punk",
+   "patchName": "HIER KOMMT ALEX",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Distortion",
+     "params": {
+      "drive": 50,
+      "tone": 10,
+      "level": 60,
+      "effect_level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Stack Crunch",
+     "params": {
+      "gain": 55,
+      "bass": 55,
+      "middle": 60,
+      "treble": 60,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 30,
+      "release": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.9,
+      "pre_delay": 5,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A loud, straightforward punk-rock distortion into a crunchy stack, with enough bite for both the anthemic melody line and the driving chords (recipe by ear).",
+     "tips": "The orchestral Beethoven intro and the second guitar are not in this patch; play the melody hook on the higher strings and switch to downstroke power chords for the verses."
+    },
+    "pt-BR": {
+     "tone": "Distorção punk rock alta e direta num stack crunch, com mordida suficiente pra melodia de hino e pros acordes acelerados (receita de ouvido).",
+     "tips": "A introdução orquestral de Beethoven e a segunda guitarra não cabem neste patch; toque o tema melódico nas cordas agudas e passe pra power chords em palhetada para baixo nas estrofes."
+    },
+    "fr": {
+     "tone": "Une distorsion punk rock forte et directe dans un stack crunchy, avec assez de mordant pour la mélodie d'hymne et les accords qui foncent (réglage à l'oreille).",
+     "tips": "L'intro orchestrale de Beethoven et la deuxième guitare ne sont pas dans ce patch ; jouez le thème mélodique sur les cordes aiguës et passez aux power chords en aller simple pour les couplets."
+    },
+    "de": {
+     "tone": "Laute, geradlinige Punkrock-Verzerrung in einen crunchigen Stack, mit genug Biss für die Hymnen-Melodie und die treibenden Akkorde (nach Gehör).",
+     "tips": "Das Beethoven-Orchesterintro und die zweite Gitarre fehlen hier; die Melodielinie auf den hohen Saiten spielen und in den Strophen auf Powerchords mit Abschlägen wechseln."
+    },
+    "es": {
+     "tone": "Distorsión punk rock fuerte y directa en un stack crunch, con mordida suficiente para la melodía de himno y los acordes que empujan (receta de oído).",
+     "tips": "La intro orquestal de Beethoven y la segunda guitarra no están en este patch; toca el tema melódico en las cuerdas agudas y pasa a power chords con púa hacia abajo en las estrofas."
+    },
+    "it": {
+     "tone": "Distorsione punk rock forte e diretta in uno stack crunch, con abbastanza mordente per la melodia da inno e per gli accordi incalzanti (ricetta a orecchio).",
+     "tips": "L'intro orchestrale di Beethoven e la seconda chitarra non sono in questo patch; suona il tema melodico sulle corde acute e passa ai power chord in pennata in giù nelle strofe."
+    }
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Hier_kommt_Alex",
+    "https://en.wikipedia.org/wiki/Ein_kleines_bisschen_Horrorschau"
+   ],
+   "region": "de",
+   "collection": "de10"
+  },
+  {
+   "id": "scorpions-wind-of-change",
+   "song": "Wind of Change",
+   "artist": "Scorpions",
+   "year": 1990,
+   "guitarist": "Matthias Jabs (clean intro) and Rudolf Schenker",
+   "genre": "rock",
+   "patchName": "WIND OF CHANGE",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 40,
+      "attack": 55,
+      "tone": 5,
+      "level": 50
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "JC-120",
+     "params": {
+      "gain": 30,
+      "bass": 50,
+      "middle": 55,
+      "treble": 60,
+      "presence": 50,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo1",
+     "params": {
+      "rate": 30,
+      "depth": 40,
+      "pre_delay": 5.0,
+      "effect_level": 35
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 400,
+      "feedback": 20,
+      "effect_level": 18
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 2.2,
+      "pre_delay": 20,
+      "effect_level": 25
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A glassy, compressed clean tone with light chorus, delay and hall reverb for the ringing intro and verse arpeggios (recipe by ear).",
+     "tips": "The famous whistled melody can't come from the GT-1, so you can pick it as single notes on the high strings; for the overdriven solo, copy this patch and add a Natural OD or raise the preamp gain."
+    },
+    "pt-BR": {
+     "tone": "Timbre limpo cristalino e comprimido, com chorus leve, delay e reverb hall pra intro e os arpejos das estrofes (receita de ouvido).",
+     "tips": "O famoso assobio não sai da GT-1; dá pra tocar a melodia em notas soltas nas cordas agudas. Para o solo com drive, copie o patch e acrescente um Natural OD ou suba o ganho do preamp."
+    },
+    "fr": {
+     "tone": "Un son clair cristallin et compressé, avec un léger chorus, du delay et une reverb hall pour l'intro et les arpèges des couplets (réglage à l'oreille).",
+     "tips": "La célèbre mélodie sifflée ne peut pas venir du GT-1 ; jouez-la en notes seules sur les cordes aiguës. Pour le solo saturé, copiez ce patch et ajoutez un Natural OD ou montez le gain du préampli."
+    },
+    "de": {
+     "tone": "Gläserner, komprimierter Cleansound mit leichtem Chorus, Delay und Hall-Reverb für das klingende Intro und die Strophen-Arpeggios (nach Gehör).",
+     "tips": "Die berühmte gepfiffene Melodie kann das GT-1 nicht liefern; man kann sie als Einzeltöne auf den hohen Saiten spielen. Fürs verzerrte Solo den Patch kopieren und einen Natural OD dazunehmen oder das Preamp-Gain hochdrehen."
+    },
+    "es": {
+     "tone": "Un limpio cristalino y comprimido, con chorus suave, delay y reverb hall para la intro y los arpegios de las estrofas (receta de oído).",
+     "tips": "La famosa melodía silbada no puede salir de la GT-1; tócala en notas sueltas en las cuerdas agudas. Para el solo con saturación, copia este patch y añade un Natural OD o sube la ganancia del previo."
+    },
+    "it": {
+     "tone": "Un pulito cristallino e compresso, con chorus leggero, delay e riverbero hall per l'intro e gli arpeggi delle strofe (ricetta a orecchio).",
+     "tips": "La famosa melodia fischiata non può venire dal GT-1; suonala a note singole sulle corde acute. Per l'assolo distorto, copia questo patch e aggiungi un Natural OD o alza il gain del preamp."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Wind_of_Change_(Scorpions_song)"
+   ],
+   "region": "de",
+   "collection": "de10"
+  },
+  {
+   "id": "die-aerzte-schrei-nach-liebe",
+   "song": "Schrei nach Liebe",
+   "artist": "Die Ärzte",
+   "year": 1993,
+   "guitarist": "Farin Urlaub",
+   "genre": "punk",
+   "patchName": "SCHREI N LIEBE",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Blues OD",
+     "params": {
+      "drive": 40,
+      "tone": 10,
+      "level": 60,
+      "effect_level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Stack Crunch",
+     "params": {
+      "gain": 60,
+      "bass": 50,
+      "middle": 60,
+      "treble": 60,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 25,
+      "release": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 14
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A bright, mid-rich punk-rock crunch with an overdrive in front, so the catchy lead-guitar riff cuts through the chords (recipe by ear).",
+     "tips": "The strings in the chorus and the acoustic outro are left out; play the lead riff with a firm pick near the bridge and roll the guitar volume back for the quieter acoustic ending."
+    },
+    "pt-BR": {
+     "tone": "Crunch punk rock brilhante e com médios, com um overdrive na frente, pra o riff de guitarra solo grudento cortar os acordes (receita de ouvido).",
+     "tips": "As cordas do refrão e o final acústico ficam de fora; toque o riff com palheta firme perto da ponte e baixe o volume da guitarra no final mais calmo."
+    },
+    "fr": {
+     "tone": "Un crunch punk rock brillant et riche en médiums, avec un overdrive devant, pour que le riff de guitare lead accrocheur perce les accords (réglage à l'oreille).",
+     "tips": "Les cordes du refrain et l'outro acoustique sont laissées de côté ; jouez le riff avec un médiator ferme près du chevalet et baissez le volume de la guitare pour la fin plus calme."
+    },
+    "de": {
+     "tone": "Heller, mittiger Punkrock-Crunch mit Overdrive davor, damit das eingängige Leadgitarren-Riff sich gegen die Akkorde durchsetzt (nach Gehör).",
+     "tips": "Die Streicher im Refrain und das Akustik-Outro fehlen; das Riff kräftig nahe am Steg anschlagen und für das ruhige Ende das Gitarrenvolume zurückdrehen."
+    },
+    "es": {
+     "tone": "Un crunch punk rock brillante y con medios, con un overdrive delante, para que el pegadizo riff de guitarra solista corte entre los acordes (receta de oído).",
+     "tips": "Las cuerdas del estribillo y el final acústico quedan fuera; toca el riff con púa firme cerca del puente y baja el volumen de la guitarra para el final más tranquilo."
+    },
+    "it": {
+     "tone": "Un crunch punk rock brillante e ricco di medi, con un overdrive davanti, perché l'orecchiabile riff di chitarra solista tagli tra gli accordi (ricetta a orecchio).",
+     "tips": "Gli archi del ritornello e il finale acustico restano fuori; suona il riff con plettro deciso vicino al ponte e abbassa il volume della chitarra per il finale più calmo."
+    }
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Schrei_nach_Liebe",
+    "https://en.wikipedia.org/wiki/Die_Bestie_in_Menschengestalt"
+   ],
+   "region": "de",
+   "collection": "de10"
+  },
+  {
+   "id": "rammstein-du-hast",
+   "song": "Du hast",
+   "artist": "Rammstein",
+   "year": 1997,
+   "guitarist": "Richard Kruspe and Paul Landers",
+   "genre": "industrial metal",
+   "patchName": "DU HAST",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed (Mesa/Boogie Rectifier amps are often linked to the band's sound)",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 10,
+      "tone": 5,
+      "level": 75,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "R-Fier Modern",
+     "params": {
+      "gain": 75,
+      "bass": 65,
+      "middle": 45,
+      "treble": 55,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 45,
+      "release": 25
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.8,
+      "pre_delay": 5,
+      "effect_level": 8
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A tight, heavy rectifier-style rhythm tone, boosted and gated hard so the staccato chugs stop dead between hits (recipe by ear).",
+     "tips": "The record uses a dropped low tuning (exact tuning unconfirmed) and Flake's keyboards; retune the guitar rather than use the pitch shifter, which tracks poorly at this gain, and keep the palm mutes short and exactly on the beat."
+    },
+    "pt-BR": {
+     "tone": "Timbre de base pesado e apertado, estilo rectifier, com boost e gate forte pra os golpes em staccato pararem seco entre as notas (receita de ouvido).",
+     "tips": "A gravação usa afinação grave rebaixada (afinação exata não confirmada) e os teclados do Flake; afine a guitarra em vez de usar o pitch shifter, que rastreia mal com esse ganho, e faça os palm mutes curtos e bem no tempo."
+    },
+    "fr": {
+     "tone": "Un son rythmique lourd et serré, façon Rectifier, boosté et gaté fort pour que les attaques staccato s'arrêtent net (réglage à l'oreille).",
+     "tips": "Le disque utilise un accordage grave abaissé (accordage exact non confirmé) et les claviers de Flake ; réaccordez la guitare plutôt que d'utiliser le pitch shifter, qui suit mal à ce gain, et gardez des palm mutes courts et pile en place."
+    },
+    "de": {
+     "tone": "Fetter, straffer Rectifier-artiger Rhythmussound, geboostet und hart gegatet, damit die Staccato-Schläge sofort abreißen (nach Gehör).",
+     "tips": "Auf der Platte wird tiefer gestimmt (genaue Stimmung unbestätigt), dazu kommen Flakes Keyboards; lieber die Gitarre umstimmen als den Pitch Shifter nehmen, der bei so viel Gain schlecht trackt, und die Palm Mutes kurz und genau auf den Schlag spielen."
+    },
+    "es": {
+     "tone": "Un tono rítmico pesado y apretado, tipo Rectifier, con boost y puerta fuerte para que los golpes en staccato se corten en seco (receta de oído).",
+     "tips": "El disco usa una afinación grave bajada (afinación exacta no confirmada) y los teclados de Flake; reafina la guitarra en lugar de usar el pitch shifter, que sigue mal con esta ganancia, y haz los palm mutes cortos y justo a tempo."
+    },
+    "it": {
+     "tone": "Un suono ritmico pesante e compatto, stile Rectifier, con boost e gate deciso perché i colpi in staccato si fermino di netto (ricetta a orecchio).",
+     "tips": "Il disco usa un'accordatura ribassata (accordatura esatta non confermata) e le tastiere di Flake; riaccorda la chitarra invece di usare il pitch shifter, che traccia male con questo gain, e suona palm mute brevi e precisi sul tempo."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Du_hast",
+    "https://de.wikipedia.org/wiki/Du_hast"
+   ],
+   "region": "de",
+   "collection": "de10"
+  },
+  {
+   "id": "guano-apes-lords-of-the-boards",
+   "song": "Lords of the Boards",
+   "artist": "Guano Apes",
+   "year": 1998,
+   "guitarist": "Henning Rümenapp",
+   "genre": "alternative",
+   "patchName": "LORDS OF BOARDS",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "R-Fier Vintage",
+     "params": {
+      "gain": 70,
+      "bass": 60,
+      "middle": 50,
+      "treble": 60,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 35,
+      "release": 30
+     }
+    },
+    {
+     "block": "eq",
+     "type": null,
+     "params": {
+      "low_gain": 2,
+      "low_mid_gain": -2,
+      "high_mid_gain": 2,
+      "high_gain": 0,
+      "level": 0
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.9,
+      "pre_delay": 5,
+      "effect_level": 10
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A thick, modern late-'90s high-gain rhythm tone with a slight mid scoop for the crunchy riffs and big choruses (recipe by ear).",
+     "tips": "The verses are quieter than the choruses; roll the guitar volume back to clean up the verses and turn it full up for the chorus riffs. If your tuning doesn't match the record, check it by ear."
+    },
+    "pt-BR": {
+     "tone": "Timbre de base de alto ganho do fim dos anos 90, encorpado, com médios levemente cavados pros riffs pesados e refrões grandes (receita de ouvido).",
+     "tips": "As estrofes são mais calmas que os refrões; baixe o volume da guitarra pra limpar as estrofes e abra tudo nos riffs do refrão. Se a afinação não bater com a gravação, confira de ouvido."
+    },
+    "fr": {
+     "tone": "Un son rythmique high gain fin des années 90, épais, avec des médiums un peu creusés pour les riffs costauds et les gros refrains (réglage à l'oreille).",
+     "tips": "Les couplets sont plus calmes que les refrains ; baissez le volume de la guitare pour éclaircir les couplets et ouvrez-le à fond pour les riffs du refrain. Si votre accordage ne colle pas au disque, vérifiez à l'oreille."
+    },
+    "de": {
+     "tone": "Fetter High-Gain-Rhythmussound der späten 90er mit leicht abgesenkten Mitten für die bratenden Riffs und großen Refrains (nach Gehör).",
+     "tips": "Die Strophen sind leiser als die Refrains; dort das Gitarrenvolume zurücknehmen und für die Refrain-Riffs voll aufdrehen. Falls die Stimmung nicht zur Platte passt, nach Gehör prüfen."
+    },
+    "es": {
+     "tone": "Un tono rítmico de alta ganancia de finales de los 90, grueso, con los medios algo recortados para los riffs potentes y los estribillos grandes (receta de oído).",
+     "tips": "Las estrofas son más tranquilas que los estribillos; baja el volumen de la guitarra para limpiarlas y súbelo a tope en los riffs del estribillo. Si tu afinación no coincide con el disco, compruébala de oído."
+    },
+    "it": {
+     "tone": "Un suono ritmico high gain di fine anni '90, corposo, con i medi un po' scavati per i riff potenti e i ritornelli grandi (ricetta a orecchio).",
+     "tips": "Le strofe sono più tranquille dei ritornelli; abbassa il volume della chitarra per pulirle e alzalo al massimo nei riff del ritornello. Se l'accordatura non coincide con il disco, controllala a orecchio."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lords_of_the_Boards",
+    "https://en.wikipedia.org/wiki/Proud_Like_a_God"
+   ],
+   "region": "de",
+   "collection": "de10"
+  },
+  {
+   "id": "rammstein-sonne",
+   "song": "Sonne",
+   "artist": "Rammstein",
+   "year": 2001,
+   "guitarist": "Richard Kruspe and Paul Landers",
+   "genre": "industrial metal",
+   "patchName": "SONNE",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed (Mesa/Boogie Rectifier amps are often linked to the band's sound)",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 10,
+      "tone": 0,
+      "level": 75,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "R-Fier Modern",
+     "params": {
+      "gain": 80,
+      "bass": 70,
+      "middle": 40,
+      "treble": 55,
+      "presence": 45,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 45,
+      "release": 25
+     }
+    },
+    {
+     "block": "eq",
+     "type": null,
+     "params": {
+      "low_gain": 3,
+      "low_mid_gain": -3,
+      "high_mid_gain": 1,
+      "high_gain": -2,
+      "level": 0
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 5,
+      "effect_level": 10
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A massive, dark rectifier-style wall of rhythm guitar, boosted and gated, built for the slow, crushing chord hits (recipe by ear).",
+     "tips": "The record uses a dropped low tuning (exact tuning unconfirmed), layered guitars and Flake's keyboard and string parts; retune the guitar, hit each chord hard and let it ring before muting exactly on the count."
+    },
+    "pt-BR": {
+     "tone": "Uma muralha de guitarra base pesada e escura, estilo rectifier, com boost e gate, feita pros golpes de acorde lentos e esmagadores (receita de ouvido).",
+     "tips": "A gravação usa afinação grave rebaixada (afinação exata não confirmada), guitarras em camadas e os teclados e cordas do Flake; reafine a guitarra, ataque cada acorde com força e deixe soar antes de abafar exatamente no tempo."
+    },
+    "fr": {
+     "tone": "Un mur de guitare rythmique énorme et sombre, façon Rectifier, boosté et gaté, taillé pour les accords lents et écrasants (réglage à l'oreille).",
+     "tips": "Le disque utilise un accordage grave abaissé (accordage exact non confirmé), des guitares superposées et les claviers et cordes de Flake ; réaccordez la guitare, frappez chaque accord fort et laissez-le sonner avant d'étouffer pile sur le temps."
+    },
+    "de": {
+     "tone": "Eine massive, dunkle Rectifier-artige Rhythmuswand, geboostet und gegatet, gemacht für die langsamen, erdrückenden Akkordschläge (nach Gehör).",
+     "tips": "Auf der Platte wird tiefer gestimmt (genaue Stimmung unbestätigt), dazu kommen gedoppelte Gitarren sowie Flakes Keyboards und Streicher; Gitarre umstimmen, jeden Akkord hart anschlagen und klingen lassen, dann exakt auf der Zählzeit abdämpfen."
+    },
+    "es": {
+     "tone": "Un muro de guitarra rítmica enorme y oscuro, tipo Rectifier, con boost y puerta, hecho para los golpes de acorde lentos y aplastantes (receta de oído).",
+     "tips": "El disco usa una afinación grave bajada (afinación exacta no confirmada), guitarras superpuestas y los teclados y cuerdas de Flake; reafina la guitarra, golpea cada acorde fuerte y déjalo sonar antes de apagarlo justo a tempo."
+    },
+    "it": {
+     "tone": "Un muro di chitarra ritmica enorme e scuro, stile Rectifier, con boost e gate, fatto per i colpi d'accordo lenti e schiaccianti (ricetta a orecchio).",
+     "tips": "Il disco usa un'accordatura ribassata (accordatura esatta non confermata), chitarre sovrapposte e le tastiere e gli archi di Flake; riaccorda la chitarra, colpisci ogni accordo forte e lascialo suonare prima di stopparlo esattamente sul tempo."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sonne_(Rammstein_song)",
+    "https://de.wikipedia.org/wiki/Sonne_(Rammstein-Lied)"
+   ],
+   "region": "de",
+   "collection": "de10"
+  },
+  {
+   "id": "paco-de-lucia-entre-dos-aguas",
+   "song": "Entre dos aguas",
+   "artist": "Paco de Lucía",
+   "year": 1973,
+   "guitarist": "Paco de Lucía (second guitar by Ramón de Algeciras)",
+   "genre": "flamenco",
+   "patchName": "ENTRE DOS AGUAS",
+   "gear": {
+    "guitar": "Flamenco nylon-string guitar (maker unconfirmed)",
+    "amp": "None (acoustic)",
+    "effects": [
+     "None"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 35,
+      "attack": 65,
+      "tone": 5,
+      "level": 55
+     }
+    },
+    {
+     "block": "fx1",
+     "type": "AC GUITAR SIM",
+     "params": {
+      "high": 15,
+      "body": 55,
+      "low": -5,
+      "effect_level": 100,
+      "level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Full Range",
+     "params": {
+      "gain": 15,
+      "bass": 40,
+      "middle": 55,
+      "treble": 60,
+      "presence": 55,
+      "level": 60,
+      "sp_type": "Off"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.9,
+      "pre_delay": 10,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A dry, crisp acoustic flamenco tone: fast, articulate picado runs over a rumba groove.",
+     "tips": "The original is two nylon-string flamenco guitars with bass and bongos; the acoustic sim only approximates a steel-string, so play with a light touch, use the neck pickup and keep runs clean rather than loud."
+    },
+    "pt-BR": {
+     "tone": "Um timbre de violão flamenco seco e definido: escalas picado rápidas e articuladas sobre uma levada de rumba.",
+     "tips": "O original são dois violões flamencos de nylon com baixo e bongô; o simulador acústico só se aproxima de um violão de aço, então toque leve, use o captador do braço e priorize a limpeza das escalas, não o volume."
+    },
+    "fr": {
+     "tone": "Un son de guitare flamenca sec et précis : des traits picado rapides et articulés sur un groove de rumba.",
+     "tips": "L'original, ce sont deux guitares flamencas à cordes nylon avec basse et bongos ; la simulation acoustique évoque plutôt une folk à cordes acier, alors jouez léger, micro manche, et visez la netteté plus que le volume."
+    },
+    "de": {
+     "tone": "Ein trockener, klarer Flamenco-Akustiksound: schnelle, saubere Picado-Läufe über einem Rumba-Groove.",
+     "tips": "Im Original spielen zwei Flamenco-Nylongitarren mit Bass und Bongos; die Akustik-Simulation klingt eher nach Stahlsaiten, also leicht anschlagen, Hals-Pickup und lieber sauber als laut spielen."
+    },
+    "es": {
+     "tone": "Un sonido de guitarra flamenca seco y definido: picados rápidos y articulados sobre un compás de rumba.",
+     "tips": "El original son dos guitarras flamencas de nailon con bajo y bongó; el simulador acústico se acerca más a una de acero, así que toca suave, con la pastilla del mástil, y busca limpieza en los picados más que volumen."
+    },
+    "it": {
+     "tone": "Un suono di chitarra flamenca secco e definito: scale picado veloci e articolate su un groove di rumba.",
+     "tips": "L'originale sono due chitarre flamenche in nylon con basso e bongo; il simulatore acustico ricorda più una corda in acciaio, quindi suona leggero, pickup al manico, e punta alla pulizia più che al volume."
+    }
+   },
+   "sources": [
+    "https://es.wikipedia.org/wiki/Entre_dos_aguas_(rumba)",
+    "https://en.wikipedia.org/wiki/Entre_dos_aguas_(song)"
+   ],
+   "region": "es",
+   "collection": "es10"
+  },
+  {
+   "id": "leno-maneras-de-vivir",
+   "song": "Maneras de vivir",
+   "artist": "Leño",
+   "year": 1981,
+   "guitarist": "Rosendo Mercado",
+   "genre": "rock",
+   "patchName": "MANERAS DE VIVIR",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 55,
+      "bass": 55,
+      "middle": 60,
+      "treble": 60,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "params": {
+      "threshold": 25,
+      "release": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.8,
+      "pre_delay": 5,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A raw, mid-heavy crunch from a cranked British-style amp, the classic Madrid rock urbano sound (by ear).",
+     "tips": "Rosendo's riffs are played loose with lots of open-string ringing; roll the guitar volume back slightly for the verses and dig in for the chorus."
+    },
+    "pt-BR": {
+     "tone": "Um crunch cru e médio de amp britânico no talo, o clássico som do rock urbano madrilenho (de ouvido).",
+     "tips": "Os riffs do Rosendo são tocados soltos, com muitas cordas soltas soando; baixe um pouco o volume da guitarra nas estrofes e ataque forte no refrão."
+    },
+    "fr": {
+     "tone": "Un crunch brut et médium d'ampli britannique poussé, le son classique du rock urbano madrilène (à l'oreille).",
+     "tips": "Les riffs de Rosendo se jouent relâchés, avec beaucoup de cordes à vide ; baissez un peu le volume de la guitare sur les couplets et attaquez au refrain."
+    },
+    "de": {
+     "tone": "Ein roher, mittiger Crunch aus einem aufgerissenen britischen Amp, der klassische Madrider Rock-urbano-Sound (nach Gehör).",
+     "tips": "Rosendos Riffs locker spielen und Leersaiten klingen lassen; in den Strophen das Gitarrenvolumen etwas zurücknehmen, im Refrain kräftig anschlagen."
+    },
+    "es": {
+     "tone": "Un crunch crudo y con mucho medio de ampli británico a tope, el sonido clásico del rock urbano madrileño (a oído).",
+     "tips": "Los riffs de Rosendo van sueltos, dejando sonar las cuerdas al aire; baja un poco el volumen de la guitarra en las estrofas y apriétale en el estribillo."
+    },
+    "it": {
+     "tone": "Un crunch crudo e medioso da ampli britannico tirato, il classico suono del rock urbano madrileno (a orecchio).",
+     "tips": "I riff di Rosendo vanno suonati sciolti, lasciando suonare le corde a vuoto; abbassa un po' il volume della chitarra nelle strofe e attacca forte nel ritornello."
+    }
+   },
+   "sources": [
+    "https://es.wikipedia.org/wiki/Maneras_de_vivir",
+    "https://es.wikipedia.org/wiki/Le%C3%B1o"
+   ],
+   "region": "es",
+   "collection": "es10"
+  },
+  {
+   "id": "baron-rojo-los-rockeros-van-al-infierno",
+   "song": "Los rockeros van al infierno",
+   "artist": "Barón Rojo",
+   "year": 1982,
+   "guitarist": "Armando de Castro and Carlos de Castro",
+   "genre": "metal",
+   "patchName": "ROCKEROS INFIERN",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 25,
+      "bottom": 0,
+      "tone": 10,
+      "effect_level": 75
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 75,
+      "bass": 55,
+      "middle": 65,
+      "treble": 60,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "params": {
+      "threshold": 35,
+      "release": 30
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Analog",
+     "params": {
+      "time": 380,
+      "feedback": 15,
+      "effect_level": 12
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "Early-'80s heavy metal: a boosted British stack with thick mids for galloping riffs and singing leads (by ear).",
+     "tips": "The record has two guitars trading riffs and harmonised leads; one guitar covers the riff, and the delay is mainly there to lift the solos."
+    },
+    "pt-BR": {
+     "tone": "Heavy metal do começo dos anos 80: um stack britânico com boost e médios gordos para riffs galopantes e solos cantados (de ouvido).",
+     "tips": "Na gravação são duas guitarras alternando riffs e solos harmonizados; com uma só, fique no riff, e o delay serve sobretudo para levantar os solos."
+    },
+    "fr": {
+     "tone": "Heavy metal du début des années 80 : un stack britannique boosté aux médiums épais pour les riffs au galop et les solos chantants (à l'oreille).",
+     "tips": "Le disque a deux guitares qui se partagent riffs et solos harmonisés ; une seule tient le riff, et le delay sert surtout à porter les solos."
+    },
+    "de": {
+     "tone": "Heavy Metal der frühen 80er: ein geboosteter britischer Stack mit dicken Mitten für galoppierende Riffs und singende Leads (nach Gehör).",
+     "tips": "Auf der Platte teilen sich zwei Gitarren Riffs und harmonisierte Soli; eine Gitarre übernimmt das Riff, das Delay ist vor allem für die Soli da."
+    },
+    "es": {
+     "tone": "Heavy de principios de los 80: un stack británico empujado por un booster, con medios gordos para riffs galopantes y solos que cantan (a oído).",
+     "tips": "En el disco son dos guitarras repartiéndose riffs y solos armonizados; con una sola, quédate con el riff, y el delay está sobre todo para levantar los solos."
+    },
+    "it": {
+     "tone": "Heavy metal dei primi anni '80: uno stack britannico spinto da un boost, con medi corposi per riff galoppanti e assoli che cantano (a orecchio).",
+     "tips": "Nel disco due chitarre si dividono riff e assoli armonizzati; con una sola tieni il riff, e il delay serve soprattutto a far emergere gli assoli."
+    }
+   },
+   "sources": [
+    "https://es.wikipedia.org/wiki/Los_rockeros_van_al_infierno",
+    "https://es.wikipedia.org/wiki/Volumen_brutal"
+   ],
+   "region": "es",
+   "collection": "es10"
+  },
+  {
+   "id": "los-suaves-dolores-se-llamaba-lola",
+   "song": "Dolores se llamaba Lola",
+   "artist": "Los Suaves",
+   "year": 1988,
+   "guitarist": "Hermes Alogo (lead) and Ramón \"Moncho\" Costoya",
+   "genre": "hard rock",
+   "patchName": "DOLORES LOLA",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "Stack Crunch",
+     "params": {
+      "gain": 65,
+      "bass": 55,
+      "middle": 65,
+      "treble": 55,
+      "presence": 45,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "params": {
+      "threshold": 30,
+      "release": 30
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Analog",
+     "params": {
+      "time": 420,
+      "feedback": 20,
+      "effect_level": 15
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 1.8,
+      "pre_delay": 20,
+      "effect_level": 18
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "Warm, mid-rich hard-rock crunch in the Thin Lizzy mould, with a touch of echo for the long melodic lead lines (by ear).",
+     "tips": "The record pairs a rhythm and a lead guitar; play the melodic lines with the neck pickup and let the delay carry the long notes, then switch to the bridge pickup for the chords."
+    },
+    "pt-BR": {
+     "tone": "Crunch de hard rock quente e cheio de médios, na linha do Thin Lizzy, com um toque de eco para as longas frases melódicas (de ouvido).",
+     "tips": "Na gravação há uma guitarra base e uma solo; toque as melodias no captador do braço deixando o delay sustentar as notas longas, e passe para o da ponte nos acordes."
+    },
+    "fr": {
+     "tone": "Un crunch hard rock chaud et riche en médiums, dans l'esprit de Thin Lizzy, avec un peu d'écho pour les longues phrases mélodiques (à l'oreille).",
+     "tips": "Le disque associe une rythmique et une guitare lead ; jouez les mélodies au micro manche en laissant le delay porter les notes longues, puis micro chevalet pour les accords."
+    },
+    "de": {
+     "tone": "Warmer, mittenreicher Hardrock-Crunch im Stil von Thin Lizzy, mit etwas Echo für die langen melodischen Leadlinien (nach Gehör).",
+     "tips": "Auf der Platte spielen Rhythmus- und Leadgitarre; die Melodien mit dem Hals-Pickup spielen und das Delay die langen Töne tragen lassen, für Akkorde auf den Steg-Pickup wechseln."
+    },
+    "es": {
+     "tone": "Un crunch de hard rock cálido y con mucho medio, en la onda de Thin Lizzy, con un poco de eco para las largas frases melódicas (a oído).",
+     "tips": "En el disco hay una rítmica y una solista; toca las melodías con la pastilla del mástil dejando que el delay sostenga las notas largas, y pasa a la del puente para los acordes."
+    },
+    "it": {
+     "tone": "Un crunch hard rock caldo e ricco di medi, nello stile dei Thin Lizzy, con un filo d'eco per le lunghe frasi melodiche (a orecchio).",
+     "tips": "Nel disco ci sono una ritmica e una solista; suona le melodie col pickup al manico lasciando che il delay sostenga le note lunghe, e passa al ponte per gli accordi."
+    }
+   },
+   "sources": [
+    "https://es.wikipedia.org/wiki/Ese_d%C3%ADa_piensa_en_m%C3%AD",
+    "https://es.wikipedia.org/wiki/Los_Suaves"
+   ],
+   "region": "es",
+   "collection": "es10"
+  },
+  {
+   "id": "hombres-g-devuelveme-a-mi-chica",
+   "song": "Devuélveme a mi chica",
+   "artist": "Hombres G",
+   "year": 1985,
+   "guitarist": "Rafa Gutiérrez and Dani Mezquita",
+   "genre": "pop rock",
+   "patchName": "DEVUELVEME CHICA",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 40,
+      "attack": 55,
+      "tone": 5,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Combo Crunch",
+     "params": {
+      "gain": 30,
+      "bass": 45,
+      "middle": 55,
+      "treble": 65,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo1",
+     "params": {
+      "mode": "Stereo1",
+      "rate": 20,
+      "depth": 25,
+      "effect_level": 20
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.9,
+      "pre_delay": 10,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "Bright, lightly crunchy mid-'80s pop-rock guitar with a hint of chorus: bouncy, punchy chords (by ear).",
+     "tips": "Keep the strumming tight and slightly palm-muted in the verses and open up in the chorus; the record layers two guitars, so one guitar should stay on the chords."
+    },
+    "pt-BR": {
+     "tone": "Guitarra pop rock de meados dos anos 80, brilhante e levemente saturada, com um toque de chorus: acordes saltitantes e com pegada (de ouvido).",
+     "tips": "Mantenha a batida firme e meio abafada nas estrofes e abra no refrão; a gravação tem duas guitarras, então com uma só fique nos acordes."
+    },
+    "fr": {
+     "tone": "Une guitare pop rock du milieu des années 80, brillante et légèrement crunchy, avec une touche de chorus : des accords sautillants et percutants (à l'oreille).",
+     "tips": "Grattez serré et un peu étouffé sur les couplets, ouvrez au refrain ; le disque superpose deux guitares, donc une seule reste sur les accords."
+    },
+    "de": {
+     "tone": "Heller, leicht angezerrter Poprock-Sound der Mitte 80er mit etwas Chorus: federnde, knackige Akkorde (nach Gehör).",
+     "tips": "In den Strophen straff und leicht abgedämpft schlagen, im Refrain aufmachen; auf der Platte sind zwei Gitarren, eine allein bleibt bei den Akkorden."
+    },
+    "es": {
+     "tone": "Guitarra pop rock de mediados de los 80, brillante y con un crunch ligero, con un toque de chorus: acordes saltarines y con pegada (a oído).",
+     "tips": "Rasguea apretado y algo apagado con la palma en las estrofas y abre en el estribillo; en el disco hay dos guitarras, así que con una sola quédate con los acordes."
+    },
+    "it": {
+     "tone": "Chitarra pop rock di metà anni '80, brillante e appena crunchy, con un tocco di chorus: accordi saltellanti e incisivi (a orecchio).",
+     "tips": "Plettrata stretta e un po' stoppata nelle strofe, apri nel ritornello; nel disco ci sono due chitarre, quindi con una sola resta sugli accordi."
+    }
+   },
+   "sources": [
+    "https://es.wikipedia.org/wiki/Devu%C3%A9lveme_a_mi_chica",
+    "https://es.wikipedia.org/wiki/Hombres_G"
+   ],
+   "region": "es",
+   "collection": "es10"
+  },
+  {
+   "id": "heroes-del-silencio-entre-dos-tierras",
+   "song": "Entre dos tierras",
+   "artist": "Héroes del Silencio",
+   "year": 1990,
+   "guitarist": "Juan Valdivia",
+   "genre": "rock",
+   "patchName": "ENTRE DOS TIERRA",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Delay",
+     "Chorus",
+     "Distortion (types unconfirmed)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "Stack Crunch",
+     "params": {
+      "gain": 55,
+      "bass": 50,
+      "middle": 55,
+      "treble": 60,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "params": {
+      "threshold": 25,
+      "release": 30
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo1",
+     "params": {
+      "mode": "Stereo1",
+      "rate": 20,
+      "depth": 35,
+      "effect_level": 30
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 430,
+      "feedback": 30,
+      "effect_level": 25,
+      "high_cut": "6.30k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 2.5,
+      "pre_delay": 20,
+      "effect_level": 25
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A spacious crunch wrapped in chorus and delay, the hallmark of Valdivia's guitar sound on Senderos de traición; the effects are documented, the settings are by ear.",
+     "tips": "Play the intro arpeggios with a lighter touch and the guitar volume rolled back, then turn it up for the heavier chorus sections; set the delay time to the song tempo."
+    },
+    "pt-BR": {
+     "tone": "Um crunch amplo envolto em chorus e delay, a marca do som de Valdivia em Senderos de traición; os efeitos são documentados, os ajustes são de ouvido.",
+     "tips": "Toque os arpejos da intro com mão leve e o volume da guitarra reduzido, e abra o volume nas partes mais pesadas; acerte o tempo do delay pelo andamento."
+    },
+    "fr": {
+     "tone": "Un crunch spacieux enveloppé de chorus et de delay, la signature de Valdivia sur Senderos de traición ; les effets sont documentés, les réglages à l'oreille.",
+     "tips": "Jouez les arpèges de l'intro en douceur avec le volume guitare baissé, puis remontez-le pour les parties plus lourdes ; calez le delay sur le tempo."
+    },
+    "de": {
+     "tone": "Ein weiter Crunch mit Chorus und Delay, das Markenzeichen von Valdivias Sound auf Senderos de traición; die Effekte sind belegt, die Einstellungen nach Gehör.",
+     "tips": "Die Intro-Arpeggios mit leichtem Anschlag und zurückgedrehtem Volume spielen, für die härteren Teile aufdrehen; Delay-Zeit ans Tempo anpassen."
+    },
+    "es": {
+     "tone": "Un crunch amplio envuelto en chorus y delay, la seña de identidad de Valdivia en Senderos de traición; los efectos están documentados, los ajustes son a oído.",
+     "tips": "Toca los arpegios de la intro con mano ligera y el volumen de la guitarra bajado, y súbelo en las partes más cañeras; ajusta el delay al tempo del tema."
+    },
+    "it": {
+     "tone": "Un crunch ampio avvolto da chorus e delay, il marchio del suono di Valdivia in Senderos de traición; gli effetti sono documentati, le regolazioni a orecchio.",
+     "tips": "Suona gli arpeggi dell'intro con tocco leggero e il volume della chitarra abbassato, poi alzalo nelle parti più pesanti; regola il delay sul tempo del brano."
+    }
+   },
+   "sources": [
+    "https://es.wikipedia.org/wiki/Entre_dos_tierras",
+    "https://es.wikipedia.org/wiki/Senderos_de_traici%C3%B3n"
+   ],
+   "region": "es",
+   "collection": "es10"
+  },
+  {
+   "id": "extremoduro-so-payaso",
+   "song": "So payaso",
+   "artist": "Extremoduro",
+   "year": 1996,
+   "guitarist": "Robe Iniesta and Iñaki \"Uoho\" Antón",
+   "genre": "rock",
+   "patchName": "SO PAYASO",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Blues OD",
+     "params": {
+      "drive": 30,
+      "bottom": 0,
+      "tone": 5,
+      "effect_level": 65
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 60,
+      "bass": 55,
+      "middle": 60,
+      "treble": 55,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "params": {
+      "threshold": 25,
+      "release": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.9,
+      "pre_delay": 10,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A gritty, organic rock crunch with plenty of midrange, pushed by a mild overdrive (by ear).",
+     "tips": "The recording adds horns and a jazzy piano that a single guitar cannot cover; focus on the chord riffs and kick the overdrive off for the quieter passages."
+    },
+    "pt-BR": {
+     "tone": "Um crunch de rock sujo e orgânico, com bastante médio, empurrado por um overdrive suave (de ouvido).",
+     "tips": "A gravação tem metais e um piano jazzístico que uma guitarra sozinha não cobre; foque nos riffs de acordes e desligue o overdrive nas partes mais calmas."
+    },
+    "fr": {
+     "tone": "Un crunch rock granuleux et organique, riche en médiums, poussé par un overdrive léger (à l'oreille).",
+     "tips": "L'enregistrement ajoute des cuivres et un piano jazzy qu'une guitare seule ne peut pas couvrir ; concentrez-vous sur les riffs d'accords et coupez l'overdrive dans les passages calmes."
+    },
+    "de": {
+     "tone": "Ein rauer, organischer Rock-Crunch mit vielen Mitten, angeschoben von einem milden Overdrive (nach Gehör).",
+     "tips": "Die Aufnahme hat Bläser und ein jazziges Klavier, die eine Gitarre nicht ersetzen kann; auf die Akkordriffs konzentrieren und den Overdrive in ruhigen Passagen ausschalten."
+    },
+    "es": {
+     "tone": "Un crunch rockero sucio y orgánico, con mucho medio, empujado por un overdrive suave (a oído).",
+     "tips": "La grabación lleva vientos y un piano jazzero que una guitarra sola no cubre; céntrate en los riffs de acordes y quita el overdrive en los pasajes tranquilos."
+    },
+    "it": {
+     "tone": "Un crunch rock sporco e organico, ricco di medi, spinto da un overdrive leggero (a orecchio).",
+     "tips": "La registrazione ha fiati e un piano jazzato che una sola chitarra non copre; concentrati sui riff di accordi e spegni l'overdrive nei passaggi più calmi."
+    }
+   },
+   "sources": [
+    "https://es.wikipedia.org/wiki/So_payaso",
+    "https://es.wikipedia.org/wiki/Agila_(%C3%A1lbum)"
+   ],
+   "region": "es",
+   "collection": "es10"
+  },
+  {
+   "id": "m-clan-carolina",
+   "song": "Carolina",
+   "artist": "M Clan",
+   "year": 2001,
+   "guitarist": "Santiago Campillo and Ricardo Ruipérez",
+   "genre": "rock",
+   "patchName": "CAROLINA",
+   "gear": {
+    "guitar": "Acoustic guitars (models unconfirmed)",
+    "amp": "None (acoustic)",
+    "effects": [
+     "None"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 40,
+      "attack": 60,
+      "tone": 5,
+      "level": 55
+     }
+    },
+    {
+     "block": "fx1",
+     "type": "AC GUITAR SIM",
+     "params": {
+      "high": 10,
+      "body": 60,
+      "low": 0,
+      "effect_level": 100,
+      "level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Full Range",
+     "params": {
+      "gain": 20,
+      "bass": 45,
+      "middle": 50,
+      "treble": 60,
+      "presence": 55,
+      "level": 60,
+      "sp_type": "Off"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 1.8,
+      "pre_delay": 15,
+      "effect_level": 18
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A warm, full strummed acoustic sound with a little room, after the unplugged live version that made the song a hit.",
+     "tips": "Year and tone follow the best-known release, the 2001 live acoustic album Sin enchufe, where the song first appeared; the band's keyboards and percussion are not covered, so strum with a steady, relaxed groove."
+    },
+    "pt-BR": {
+     "tone": "Um som de violão quente e encorpado, batido, com um pouco de ambiência, baseado na versão acústica ao vivo que fez da música um sucesso.",
+     "tips": "Ano e timbre seguem a versão mais conhecida, a do disco acústico ao vivo Sin enchufe (2001), onde a música saiu pela primeira vez; teclados e percussão da banda ficam de fora, então mantenha uma batida firme e relaxada."
+    },
+    "fr": {
+     "tone": "Un son acoustique chaud et plein, gratté, avec un peu d'ambiance, d'après la version unplugged en public qui a fait le succès du titre.",
+     "tips": "L'année et le son suivent la version la plus connue, celle de l'album acoustique live Sin enchufe (2001), où le morceau est paru pour la première fois ; claviers et percussions ne sont pas couverts, grattez avec un groove régulier et détendu."
+    },
+    "de": {
+     "tone": "Ein warmer, voller geschlagener Akustiksound mit etwas Raum, nach der Unplugged-Liveversion, mit der der Song zum Hit wurde.",
+     "tips": "Jahr und Sound folgen der bekanntesten Fassung auf dem akustischen Livealbum Sin enchufe (2001), wo der Song zuerst erschien; Keyboards und Percussion fehlen hier, also gleichmäßig und locker schlagen."
+    },
+    "es": {
+     "tone": "Un sonido acústico cálido y lleno, rasgueado, con un poco de ambiente, tomando como referencia la versión desenchufada en directo que convirtió el tema en un éxito.",
+     "tips": "El año y el sonido siguen la versión más conocida, la del disco acústico en directo Sin enchufe (2001), donde se publicó por primera vez; los teclados y la percusión de la banda se quedan fuera, así que rasguea con un groove firme y relajado."
+    },
+    "it": {
+     "tone": "Un suono acustico caldo e pieno, strimpellato, con un po' di ambiente, sulla versione unplugged dal vivo che ha reso famoso il brano.",
+     "tips": "Anno e suono seguono la versione più nota, quella dell'album acustico dal vivo Sin enchufe (2001), dove il brano è uscito per la prima volta; tastiere e percussioni restano fuori, quindi strimpella con un groove costante e rilassato."
+    }
+   },
+   "sources": [
+    "https://es.wikipedia.org/wiki/Carolina_(canci%C3%B3n_de_M-Clan)",
+    "https://es.wikipedia.org/wiki/Sin_enchufe"
+   ],
+   "region": "es",
+   "collection": "es10"
+  },
+  {
+   "id": "mago-de-oz-fiesta-pagana",
+   "song": "Fiesta pagana",
+   "artist": "Mägo de Oz",
+   "year": 2000,
+   "guitarist": "Carlitos (lead) and Frank (rhythm)",
+   "genre": "folk metal",
+   "patchName": "FIESTA PAGANA",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 20,
+      "bottom": 0,
+      "tone": 10,
+      "effect_level": 75
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "HiGain Stack",
+     "params": {
+      "gain": 75,
+      "bass": 60,
+      "middle": 55,
+      "treble": 65,
+      "presence": 60,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "params": {
+      "threshold": 40,
+      "release": 30
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 350,
+      "feedback": 15,
+      "effect_level": 12,
+      "high_cut": "6.30k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A tight, boosted high-gain metal rhythm tone with enough mids to keep the folk melodies clear (by ear).",
+     "tips": "The famous main melody is played on violin and flute, which the GT-1 cannot reproduce; play it on the guitar's neck pickup with the delay, and use the bridge pickup for the chugging riff."
+    },
+    "pt-BR": {
+     "tone": "Um timbre de base metal high-gain, apertado e com boost, com médios suficientes para manter claras as melodias folk (de ouvido).",
+     "tips": "A melodia principal famosa é tocada por violino e flauta, que a GT-1 não reproduz; toque-a no captador do braço com o delay e use o da ponte no riff abafado."
+    },
+    "fr": {
+     "tone": "Un son rythmique metal high-gain serré et boosté, avec assez de médiums pour garder lisibles les mélodies folk (à l'oreille).",
+     "tips": "La célèbre mélodie principale est jouée au violon et à la flûte, que la GT-1 ne peut pas reproduire ; jouez-la au micro manche avec le delay, et micro chevalet pour le riff en palm mute."
+    },
+    "de": {
+     "tone": "Ein straffer, geboosteter High-Gain-Metal-Rhythmussound mit genug Mitten, damit die Folk-Melodien klar bleiben (nach Gehör).",
+     "tips": "Die berühmte Hauptmelodie spielen Geige und Flöte, das kann das GT-1 nicht nachbilden; sie auf dem Hals-Pickup mit Delay spielen und für das abgedämpfte Riff den Steg-Pickup nehmen."
+    },
+    "es": {
+     "tone": "Un sonido de rítmica metalera de alta ganancia, prieto y con booster, con medios suficientes para que se entiendan las melodías folk (a oído).",
+     "tips": "La famosa melodía principal la llevan violín y flauta, que la GT-1 no puede reproducir; tócala con la pastilla del mástil y el delay, y usa la del puente para el riff en palm mute."
+    },
+    "it": {
+     "tone": "Un suono ritmico metal high-gain, compatto e spinto da un boost, con medi sufficienti a tenere chiare le melodie folk (a orecchio).",
+     "tips": "La celebre melodia principale è suonata da violino e flauto, che la GT-1 non può riprodurre; suonala col pickup al manico e il delay, e usa il ponte per il riff stoppato."
+    }
+   },
+   "sources": [
+    "https://es.wikipedia.org/wiki/Fiesta_pagana",
+    "https://es.wikipedia.org/wiki/Finisterra_(%C3%A1lbum)"
+   ],
+   "region": "es",
+   "collection": "es10"
+  },
+  {
+   "id": "fito-y-fitipaldis-soldadito-marinero",
+   "song": "Soldadito marinero",
+   "artist": "Fito & Fitipaldis",
+   "year": 2003,
+   "guitarist": "Fito Cabrales and J. Alberto Batiz",
+   "genre": "rock",
+   "patchName": "SOLDADITO MARINE",
+   "gear": {
+    "guitar": "Electric and acoustic guitars, plus slide (models unconfirmed)",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 35,
+      "attack": 60,
+      "tone": 5,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Deluxe Crunch",
+     "params": {
+      "gain": 35,
+      "bass": 50,
+      "middle": 55,
+      "treble": 55,
+      "presence": 50,
+      "level": 55,
+      "sp_type": "1x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Analog",
+     "params": {
+      "time": 120,
+      "feedback": 10,
+      "effect_level": 15
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Spring",
+     "params": {
+      "time": 1.5,
+      "pre_delay": 0,
+      "effect_level": 18
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A warm, round, barely breaking-up electric tone with a short slapback and spring reverb for a slow, roots-rock feel (by ear).",
+     "tips": "The record also has acoustic guitar, slide, saxophone and piano; a single guitar should stick to the main riff, played gently with the neck pickup, and let the notes ring."
+    },
+    "pt-BR": {
+     "tone": "Um timbre de guitarra quente e redondo, quase saturando, com slapback curto e reverb de mola para um clima lento de rock de raiz (de ouvido).",
+     "tips": "A gravação também tem violão, slide, saxofone e piano; com uma guitarra só, fique no riff principal, tocado suave no captador do braço, deixando as notas soarem."
+    },
+    "fr": {
+     "tone": "Un son électrique chaud et rond, à la limite de la saturation, avec un slapback court et une réverb à ressort pour une ambiance roots lente (à l'oreille).",
+     "tips": "Le disque comporte aussi guitare acoustique, slide, saxophone et piano ; une seule guitare reste sur le riff principal, joué doucement au micro manche en laissant sonner les notes."
+    },
+    "de": {
+     "tone": "Ein warmer, runder, gerade eben anzerrender E-Gitarrensound mit kurzem Slapback und Federhall für ein langsames Roots-Rock-Feeling (nach Gehör).",
+     "tips": "Auf der Platte sind auch Akustikgitarre, Slide, Saxofon und Klavier; eine Gitarre bleibt beim Hauptriff, sanft mit dem Hals-Pickup gespielt, und lässt die Töne klingen."
+    },
+    "es": {
+     "tone": "Un sonido eléctrico cálido y redondo, justo al borde de la saturación, con un slapback corto y reverb de muelles para un aire lento de rock de raíces (a oído).",
+     "tips": "En el disco hay también acústica, slide, saxo y piano; con una sola guitarra quédate con el riff principal, tocado suave con la pastilla del mástil y dejando sonar las notas."
+    },
+    "it": {
+     "tone": "Un suono elettrico caldo e rotondo, appena al limite della saturazione, con uno slapback corto e riverbero a molla per un'atmosfera roots lenta (a orecchio).",
+     "tips": "Nel disco ci sono anche acustica, slide, sax e pianoforte; con una sola chitarra resta sul riff principale, suonato dolce col pickup al manico lasciando suonare le note."
+    }
+   },
+   "sources": [
+    "https://es.wikipedia.org/wiki/Soldadito_marinero",
+    "https://es.wikipedia.org/wiki/Lo_m%C3%A1s_lejos_a_tu_lado"
+   ],
+   "region": "es",
+   "collection": "es10"
+  },
+  {
+   "id": "ennio-morricone-il-buono-il-brutto-il-cattivo",
+   "song": "Il buono, il brutto, il cattivo",
+   "artist": "Ennio Morricone",
+   "year": 1966,
+   "guitarist": "Pino Rucher (electric guitar, as credited on Italian Wikipedia); Bruno Battisti D'Amario on classical guitar",
+   "genre": "film score",
+   "patchName": "GOOD BAD UGLY",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Studio reverb (by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 25,
+      "attack": 60,
+      "tone": 5,
+      "level": 50
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 40,
+      "bass": 45,
+      "middle": 50,
+      "treble": 65,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 120,
+      "feedback": 10,
+      "effect_level": 18,
+      "high_cut": "5.00k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 2.2,
+      "pre_delay": 20,
+      "effect_level": 30
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A clean, twangy electric with a big hall around it, for the stabbing low-string guitar line of Morricone's theme (recipe by ear).",
+     "tips": "The orchestra, Alessandro Alessandroni's whistling and the choir are beyond the GT-1; play the guitar part on the bridge pickup, picking hard near the bridge, and let the reverb tails ring."
+    },
+    "pt-BR": {
+     "tone": "Guitarra limpa e estalada com um hall grande em volta, para a frase marcante nas cordas graves do tema de Morricone (receita de ouvido).",
+     "tips": "A orquestra, o assobio de Alessandro Alessandroni e o coro não cabem na GT-1; toque a parte de guitarra no captador da ponte, palhetando forte perto da ponte, e deixe a cauda do reverb soar."
+    },
+    "fr": {
+     "tone": "Une électrique claire et twang dans une grande salle, pour la phrase tranchante sur les cordes graves du thème de Morricone (réglage à l'oreille).",
+     "tips": "L'orchestre, le sifflement d'Alessandro Alessandroni et le chœur sont hors de portée du GT-1 ; jouez la partie de guitare au micro chevalet, en attaquant fort près du chevalet, et laissez traîner la reverb."
+    },
+    "de": {
+     "tone": "Eine cleane, twangige E-Gitarre mit großem Hall, für die markante Linie auf den tiefen Saiten in Morricones Thema (nach Gehör).",
+     "tips": "Orchester, Alessandro Alessandronis Pfeifen und der Chor sind mit dem GT-1 nicht machbar; spiele die Gitarrenstimme mit dem Steg-Pickup, kräftig nahe am Steg angeschlagen, und lass die Hallfahnen stehen."
+    },
+    "es": {
+     "tone": "Una eléctrica limpia y con twang dentro de un hall grande, para la frase cortante en cuerdas graves del tema de Morricone (receta de oído).",
+     "tips": "La orquesta, el silbido de Alessandro Alessandroni y el coro no caben en la GT-1; toca la parte de guitarra con la pastilla del puente, atacando fuerte cerca del puente, y deja sonar la cola del reverb."
+    },
+    "it": {
+     "tone": "Un'elettrica pulita e twangy immersa in un hall ampio, per la frase secca sulle corde basse del tema di Morricone (ricetta a orecchio).",
+     "tips": "Orchestra, fischio di Alessandro Alessandroni e coro non si possono fare col GT-1; suona la parte di chitarra col pickup al ponte, pennata decisa vicino al ponte, e lascia sfumare il riverbero."
+    }
+   },
+   "sources": [
+    "https://it.wikipedia.org/wiki/Il_buono,_il_brutto,_il_cattivo",
+    "https://en.wikipedia.org/wiki/The_Good,_the_Bad_and_the_Ugly_(soundtrack)"
+   ],
+   "region": "it",
+   "collection": "it10"
+  },
+  {
+   "id": "pfm-impressioni-di-settembre",
+   "song": "Impressioni di settembre",
+   "artist": "Premiata Forneria Marconi",
+   "year": 1971,
+   "guitarist": "Franco Mussida",
+   "genre": "progressive rock",
+   "patchName": "IMPRESSIONI SETT",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed (overdriven amp tone, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Blues OD",
+     "params": {
+      "drive": 35,
+      "bottom": 0,
+      "tone": 0,
+      "effect_level": 65
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "MS-1959 I",
+     "params": {
+      "gain": 50,
+      "bass": 50,
+      "middle": 60,
+      "treble": 55,
+      "presence": 45,
+      "level": 55,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Analog",
+     "params": {
+      "time": 420,
+      "feedback": 20,
+      "effect_level": 18
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 2.0,
+      "pre_delay": 15,
+      "effect_level": 25
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A warm, vintage British crunch with a soft echo, for the electric chords and lines around PFM's famous theme (recipe by ear).",
+     "tips": "The verses rest on acoustic and 12-string guitars and the chorus melody is Flavio Premoli's Moog, none of which the GT-1 recreates; roll the guitar volume back for the quiet parts and play the Moog line on the neck pickup if you want it on guitar."
+    },
+    "pt-BR": {
+     "tone": "Crunch britânico vintage e quente com um eco suave, para os acordes e frases elétricas em volta do famoso tema da PFM (receita de ouvido).",
+     "tips": "As estrofes se apoiam em violões e 12 cordas, e a melodia do refrão é o Moog de Flavio Premoli, coisas que a GT-1 não recria; baixe o volume da guitarra nas partes calmas e toque a linha do Moog no captador do braço se quiser na guitarra."
+    },
+    "fr": {
+     "tone": "Un crunch britannique vintage et chaud avec un écho doux, pour les accords et phrases électriques autour du célèbre thème de PFM (réglage à l'oreille).",
+     "tips": "Les couplets reposent sur des guitares acoustiques et 12 cordes, et la mélodie du refrain est le Moog de Flavio Premoli, ce que le GT-1 ne recrée pas ; baissez le volume de la guitare pour les passages calmes et jouez la ligne de Moog au micro manche si vous la voulez à la guitare."
+    },
+    "de": {
+     "tone": "Warmer Vintage-Crunch britischer Art mit sanftem Echo, für die E-Gitarren-Akkorde und -Linien rund um das berühmte PFM-Thema (nach Gehör).",
+     "tips": "Die Strophen tragen Akustik- und Zwölfsaiter, die Refrainmelodie ist Flavio Premolis Moog; beides bildet das GT-1 nicht nach. Für leise Teile das Gitarrenvolume zurückdrehen und die Moog-Linie bei Bedarf mit dem Hals-Pickup spielen."
+    },
+    "es": {
+     "tone": "Un crunch británico vintage y cálido con un eco suave, para los acordes y frases eléctricas alrededor del famoso tema de PFM (receta de oído).",
+     "tips": "Las estrofas se apoyan en acústicas y 12 cuerdas, y la melodía del estribillo es el Moog de Flavio Premoli, cosas que la GT-1 no recrea; baja el volumen de la guitarra en las partes tranquilas y toca la línea del Moog con la pastilla del mástil si la quieres en guitarra."
+    },
+    "it": {
+     "tone": "Un crunch britannico vintage e caldo con un'eco morbida, per gli accordi e le frasi elettriche attorno al celebre tema della PFM (ricetta a orecchio).",
+     "tips": "Le strofe poggiano su acustiche e dodici corde, e la melodia del ritornello è il Moog di Flavio Premoli: il GT-1 non può ricrearli. Abbassa il volume della chitarra nelle parti tranquille e, se vuoi il tema sulla chitarra, suonalo col pickup al manico."
+    }
+   },
+   "sources": [
+    "https://it.wikipedia.org/wiki/Impressioni_di_settembre",
+    "https://it.wikipedia.org/wiki/Storia_di_un_minuto"
+   ],
+   "region": "it",
+   "collection": "it10"
+  },
+  {
+   "id": "vasco-rossi-albachiara",
+   "song": "Albachiara",
+   "artist": "Vasco Rossi",
+   "year": 1979,
+   "guitarist": "Maurizio Solieri",
+   "genre": "pop rock",
+   "patchName": "ALBACHIARA",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed (overdriven lead, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 30,
+      "attack": 50,
+      "tone": 0,
+      "level": 50
+     }
+    },
+    {
+     "block": "od_ds",
+     "type": "Natural OD",
+     "params": {
+      "drive": 40,
+      "bottom": 0,
+      "tone": 5,
+      "effect_level": 65
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Combo Crunch",
+     "params": {
+      "gain": 45,
+      "bass": 50,
+      "middle": 60,
+      "treble": 55,
+      "presence": 50,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 400,
+      "feedback": 20,
+      "effect_level": 20,
+      "high_cut": "5.00k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Plate",
+     "params": {
+      "time": 1.8,
+      "pre_delay": 10,
+      "effect_level": 22
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A warm, singing late-'70s overdrive with a touch of echo, built for Maurizio Solieri's famous solo (recipe by ear).",
+     "tips": "The intro is Gaetano Curreri's piano, which the GT-1 can't cover; use the neck pickup for the solo, let the notes sustain and lighten your touch on the verses."
+    },
+    "pt-BR": {
+     "tone": "Overdrive quente e cantado do fim dos anos 70 com um pouco de eco, pensado para o famoso solo de Maurizio Solieri (receita de ouvido).",
+     "tips": "A introdução é o piano de Gaetano Curreri, que a GT-1 não cobre; use o captador do braço no solo, deixe as notas sustentarem e alivie a mão nas estrofes."
+    },
+    "fr": {
+     "tone": "Un overdrive chaud et chantant de la fin des années 70 avec un peu d'écho, pensé pour le célèbre solo de Maurizio Solieri (réglage à l'oreille).",
+     "tips": "L'intro est le piano de Gaetano Curreri, que le GT-1 ne peut pas couvrir ; micro manche pour le solo, laissez tenir les notes et allégez l'attaque sur les couplets."
+    },
+    "de": {
+     "tone": "Warmer, singender Overdrive der späten 70er mit etwas Echo, gemacht für Maurizio Solieris berühmtes Solo (nach Gehör).",
+     "tips": "Das Intro ist Gaetano Curreris Klavier, das kann das GT-1 nicht; fürs Solo den Hals-Pickup nehmen, Töne ausklingen lassen und in den Strophen leichter anschlagen."
+    },
+    "es": {
+     "tone": "Un overdrive cálido y cantarín de finales de los 70 con algo de eco, pensado para el famoso solo de Maurizio Solieri (receta de oído).",
+     "tips": "La intro es el piano de Gaetano Curreri, que la GT-1 no cubre; usa la pastilla del mástil en el solo, deja sostener las notas y suaviza el ataque en las estrofas."
+    },
+    "it": {
+     "tone": "Un overdrive caldo e cantato da fine anni '70 con un filo d'eco, pensato per il celebre assolo di Maurizio Solieri (ricetta a orecchio).",
+     "tips": "L'intro è il pianoforte di Gaetano Curreri e col GT-1 non si fa; per l'assolo usa il pickup al manico, lascia cantare le note e alleggerisci la mano nelle strofe."
+    }
+   },
+   "sources": [
+    "https://it.wikipedia.org/wiki/Albachiara/Fegato,_fegato_spappolato",
+    "https://it.wikipedia.org/wiki/Non_siamo_mica_gli_americani!"
+   ],
+   "region": "it",
+   "collection": "it10"
+  },
+  {
+   "id": "vasco-rossi-siamo-solo-noi",
+   "song": "Siamo solo noi",
+   "artist": "Vasco Rossi",
+   "year": 1981,
+   "guitarist": "Maurizio Solieri and Massimo Riva (album credits also list Vasco Rossi and Romano Trevisani on guitar)",
+   "genre": "rock",
+   "patchName": "SIAMO SOLO NOI",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed (driven amp tone, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "OD-1",
+     "params": {
+      "drive": 40,
+      "bottom": 0,
+      "tone": 5,
+      "effect_level": 65
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 60,
+      "bass": 55,
+      "middle": 60,
+      "treble": 55,
+      "presence": 50,
+      "level": 55,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 25,
+      "release": 30
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 320,
+      "feedback": 15,
+      "effect_level": 15,
+      "high_cut": "4.00k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 5,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A punchy, open early-'80s Italian rock crunch for the driving chords and the lead lines (recipe by ear).",
+     "tips": "The record stacks several guitars; with one, play full open chords with a firm right hand and switch to the neck pickup for the leads."
+    },
+    "pt-BR": {
+     "tone": "Crunch de rock italiano do começo dos anos 80, encorpado e aberto, para os acordes que empurram a música e as frases solo (receita de ouvido).",
+     "tips": "O disco empilha várias guitarras; com uma só, toque acordes abertos cheios com a mão direita firme e passe para o captador do braço nos solos."
+    },
+    "fr": {
+     "tone": "Un crunch de rock italien du début des années 80, punchy et ouvert, pour les accords moteurs et les phrases solo (réglage à l'oreille).",
+     "tips": "Le disque empile plusieurs guitares ; seul, jouez des accords ouverts pleins avec une main droite ferme et passez au micro manche pour les solos."
+    },
+    "de": {
+     "tone": "Druckvoller, offener italienischer Rock-Crunch der frühen 80er für die treibenden Akkorde und die Leadlinien (nach Gehör).",
+     "tips": "Auf der Platte liegen mehrere Gitarren übereinander; allein volle offene Akkorde mit fester Anschlagshand spielen und für die Leads auf den Hals-Pickup wechseln."
+    },
+    "es": {
+     "tone": "Un crunch de rock italiano de principios de los 80, contundente y abierto, para los acordes que empujan y las frases solistas (receta de oído).",
+     "tips": "El disco apila varias guitarras; con una sola, toca acordes abiertos completos con la mano derecha firme y pasa a la pastilla del mástil en los solos."
+    },
+    "it": {
+     "tone": "Un crunch da rock italiano primi anni '80, pieno e aperto, per gli accordi che spingono e le frasi soliste (ricetta a orecchio).",
+     "tips": "Sul disco ci sono più chitarre sovrapposte; da solo suona accordi aperti pieni con la destra ben ferma e passa al pickup al manico per le parti soliste."
+    }
+   },
+   "sources": [
+    "https://it.wikipedia.org/wiki/Siamo_solo_noi"
+   ],
+   "region": "it",
+   "collection": "it10"
+  },
+  {
+   "id": "gianna-nannini-bello-e-impossibile",
+   "song": "Bello e impossibile",
+   "artist": "Gianna Nannini",
+   "year": 1986,
+   "guitarist": "Fabio Pianigiani (credited on guitar on the album Profumo)",
+   "genre": "pop rock",
+   "patchName": "BELLO IMPOSSIBLE",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed (chorus and delay typical of the era, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 35,
+      "attack": 50,
+      "tone": 5,
+      "level": 50
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Stack Crunch",
+     "params": {
+      "gain": 55,
+      "bass": 50,
+      "middle": 55,
+      "treble": 60,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo1",
+     "params": {
+      "mode": "Stereo1",
+      "rate": 25,
+      "depth": 35,
+      "effect_level": 30
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 380,
+      "feedback": 20,
+      "effect_level": 20,
+      "high_cut": "6.30k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 1.8,
+      "pre_delay": 15,
+      "effect_level": 22
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A mid-'80s rock crunch widened with chorus and echo, for the tense, insistent guitar under Gianna Nannini's voice (recipe by ear).",
+     "tips": "Keyboards and synths carry much of the arrangement and aren't recreated here; keep the rhythm tight and muted between hits so the voice stays on top."
+    },
+    "pt-BR": {
+     "tone": "Crunch de rock de meados dos anos 80 alargado com chorus e eco, para a guitarra tensa e insistente sob a voz de Gianna Nannini (receita de ouvido).",
+     "tips": "Teclados e sintetizadores carregam boa parte do arranjo e não estão aqui; mantenha a base justa e abafada entre as batidas para a voz ficar na frente."
+    },
+    "fr": {
+     "tone": "Un crunch rock du milieu des années 80 élargi par chorus et écho, pour la guitare tendue et insistante sous la voix de Gianna Nannini (réglage à l'oreille).",
+     "tips": "Claviers et synthés portent une bonne partie de l'arrangement et ne sont pas recréés ici ; gardez la rythmique serrée et étouffée entre les coups pour laisser la voix devant."
+    },
+    "de": {
+     "tone": "Rock-Crunch der Mitte der 80er, mit Chorus und Echo verbreitert, für die angespannte, drängende Gitarre unter Gianna Nanninis Stimme (nach Gehör).",
+     "tips": "Keyboards und Synthesizer tragen viel vom Arrangement und fehlen hier; die Rhythmusgitarre knapp und zwischen den Schlägen abgedämpft halten, damit die Stimme vorne bleibt."
+    },
+    "es": {
+     "tone": "Un crunch rockero de mediados de los 80 ensanchado con chorus y eco, para la guitarra tensa e insistente bajo la voz de Gianna Nannini (receta de oído).",
+     "tips": "Teclados y sintetizadores llevan buena parte del arreglo y no se recrean aquí; mantén la rítmica ajustada y apagada entre golpes para que la voz quede delante."
+    },
+    "it": {
+     "tone": "Un crunch rock di metà anni '80 allargato da chorus ed eco, per la chitarra tesa e insistente sotto la voce di Gianna Nannini (ricetta a orecchio).",
+     "tips": "Tastiere e synth reggono buona parte dell'arrangiamento e qui non ci sono; tieni la ritmica asciutta e stoppata tra un colpo e l'altro, così la voce resta davanti."
+    }
+   },
+   "sources": [
+    "https://it.wikipedia.org/wiki/Bello_e_impossibile",
+    "https://it.wikipedia.org/wiki/Profumo_(album)"
+   ],
+   "region": "it",
+   "collection": "it10"
+  },
+  {
+   "id": "zucchero-diavolo-in-me",
+   "song": "Diavolo in me",
+   "artist": "Zucchero",
+   "year": 1989,
+   "guitarist": "Corrado Rustici (credited on guitar on the album Oro, incenso e birra)",
+   "genre": "blues rock",
+   "patchName": "DIAVOLO IN ME",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed (light crunch, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 40,
+      "attack": 55,
+      "tone": 5,
+      "level": 50
+     }
+    },
+    {
+     "block": "od_ds",
+     "type": "Blues OD",
+     "params": {
+      "drive": 30,
+      "bottom": 0,
+      "tone": 5,
+      "effect_level": 65
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Deluxe Crunch",
+     "params": {
+      "gain": 40,
+      "bass": 50,
+      "middle": 60,
+      "treble": 60,
+      "presence": 50,
+      "level": 55,
+      "sp_type": "1x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 5,
+      "effect_level": 18
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A tight, lightly broken-up blues-soul tone for the gospel-rock groove of Zucchero's hit (recipe by ear).",
+     "tips": "Horns, organ and the backing choir carry much of the record and can't be done on the GT-1; play short, funky chord stabs and leave space for the voice."
+    },
+    "pt-BR": {
+     "tone": "Timbre blues-soul justo, levemente saturado, para o groove gospel-rock do sucesso de Zucchero (receita de ouvido).",
+     "tips": "Metais, órgão e o coro de apoio carregam boa parte do disco e não cabem na GT-1; toque acordes curtos e funkeados e deixe espaço para a voz."
+    },
+    "fr": {
+     "tone": "Un son blues-soul serré, légèrement saturé, pour le groove gospel-rock du tube de Zucchero (réglage à l'oreille).",
+     "tips": "Cuivres, orgue et chœurs portent une grande partie du disque et sont hors de portée du GT-1 ; jouez des accords courts et funky et laissez de la place à la voix."
+    },
+    "de": {
+     "tone": "Knackiger, leicht angezerrter Blues-Soul-Sound für den Gospel-Rock-Groove von Zuccheros Hit (nach Gehör).",
+     "tips": "Bläser, Orgel und Backgroundchor tragen viel von der Aufnahme und sind mit dem GT-1 nicht machbar; kurze, funkige Akkordstöße spielen und der Stimme Raum lassen."
+    },
+    "es": {
+     "tone": "Un tono blues-soul ajustado y apenas saturado para el groove gospel-rock del éxito de Zucchero (receta de oído).",
+     "tips": "Vientos, órgano y coros llevan gran parte del disco y no caben en la GT-1; toca acordes cortos y funky y deja espacio a la voz."
+    },
+    "it": {
+     "tone": "Un suono blues-soul asciutto e appena sporco per il groove gospel-rock del successo di Zucchero (ricetta a orecchio).",
+     "tips": "Fiati, organo e coro reggono buona parte del disco e col GT-1 non si possono fare; suona accordi brevi e funky e lascia spazio alla voce."
+    }
+   },
+   "sources": [
+    "https://it.wikipedia.org/wiki/Diavolo_in_me",
+    "https://it.wikipedia.org/wiki/Oro,_incenso_e_birra"
+   ],
+   "region": "it",
+   "collection": "it10"
+  },
+  {
+   "id": "litfiba-el-diablo",
+   "song": "El diablo",
+   "artist": "Litfiba",
+   "year": 1990,
+   "guitarist": "Ghigo Renzulli",
+   "genre": "hard rock",
+   "patchName": "EL DIABLO",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed (high-gain amp tone, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 25,
+      "bottom": 0,
+      "tone": 10,
+      "effect_level": 75
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 75,
+      "bass": 55,
+      "middle": 60,
+      "treble": 60,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 35,
+      "release": 30
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 360,
+      "feedback": 15,
+      "effect_level": 12,
+      "high_cut": "4.00k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.2,
+      "pre_delay": 5,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A boosted, Marshall-style hard rock tone with bite, for Ghigo Renzulli's riff on Litfiba's turn to harder rock (recipe by ear).",
+     "tips": "Palm-mute the riff tightly on the bridge pickup and open up the chords in the chorus; the noise suppressor keeps the stops clean."
+    },
+    "pt-BR": {
+     "tone": "Timbre hard rock estilo Marshall com boost e mordida, para o riff de Ghigo Renzulli na virada dos Litfiba para um rock mais pesado (receita de ouvido).",
+     "tips": "Abafe o riff com a palma, bem justo, no captador da ponte e abra os acordes no refrão; o noise suppressor deixa as paradas limpas."
+    },
+    "fr": {
+     "tone": "Un son hard rock façon Marshall boosté et mordant, pour le riff de Ghigo Renzulli au tournant plus dur de Litfiba (réglage à l'oreille).",
+     "tips": "Étouffez le riff serré au micro chevalet et ouvrez les accords au refrain ; le noise suppressor garde les arrêts propres."
+    },
+    "de": {
+     "tone": "Geboosteter Hardrock-Sound im Marshall-Stil mit Biss, für Ghigo Renzullis Riff aus Litfibas härterer Phase (nach Gehör).",
+     "tips": "Das Riff mit dem Steg-Pickup eng palm-muten und im Refrain die Akkorde öffnen; der Noise Suppressor hält die Breaks sauber."
+    },
+    "es": {
+     "tone": "Un tono hard rock tipo Marshall con boost y mordida, para el riff de Ghigo Renzulli en el giro más duro de Litfiba (receta de oído).",
+     "tips": "Apaga el riff con la palma, bien ajustado, con la pastilla del puente y abre los acordes en el estribillo; el noise suppressor deja limpios los cortes."
+    },
+    "it": {
+     "tone": "Un suono hard rock stile Marshall con boost e mordente, per il riff di Ghigo Renzulli nella svolta più dura dei Litfiba (ricetta a orecchio).",
+     "tips": "Stoppa il riff col palmo, ben stretto, sul pickup al ponte e apri gli accordi nel ritornello; il noise suppressor tiene puliti gli stacchi."
+    }
+   },
+   "sources": [
+    "https://it.wikipedia.org/wiki/El_diablo_(singolo_Litfiba)",
+    "https://it.wikipedia.org/wiki/El_Diablo"
+   ],
+   "region": "it",
+   "collection": "it10"
+  },
+  {
+   "id": "ligabue-certe-notti",
+   "song": "Certe notti",
+   "artist": "Ligabue",
+   "year": 1995,
+   "guitarist": "Federico Poggipollini (electric arpeggio), with Mel Previte; Ligabue on acoustic guitar",
+   "genre": "rock",
+   "patchName": "CERTE NOTTI",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed (clean-to-crunch amp tone, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 35,
+      "attack": 55,
+      "tone": 5,
+      "level": 50
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Deluxe Crunch",
+     "params": {
+      "gain": 35,
+      "bass": 50,
+      "middle": 55,
+      "treble": 60,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 380,
+      "feedback": 20,
+      "effect_level": 18,
+      "high_cut": "5.00k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.4,
+      "pre_delay": 10,
+      "effect_level": 20
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "An edge-of-breakup, chiming amp tone for Federico Poggipollini's electric arpeggio over the triplet feel of Ligabue's ballad (recipe by ear).",
+     "tips": "The strummed acoustic guitar under the arpeggio isn't recreated here; let the arpeggio notes ring into each other and dig in harder in the chorus for more crunch."
+    },
+    "pt-BR": {
+     "tone": "Timbre brilhante no limite da saturação para o arpejo elétrico de Federico Poggipollini sobre o ritmo em tercinas da balada de Ligabue (receita de ouvido).",
+     "tips": "O violão em base sob o arpejo não é recriado aqui; deixe as notas do arpejo soarem juntas e ataque mais forte no refrão para ganhar crunch."
+    },
+    "fr": {
+     "tone": "Un son brillant à la limite de la saturation pour l'arpège électrique de Federico Poggipollini sur le rythme ternaire de la ballade de Ligabue (réglage à l'oreille).",
+     "tips": "La guitare acoustique grattée sous l'arpège n'est pas recréée ici ; laissez les notes de l'arpège se mêler et attaquez plus fort au refrain pour plus de crunch."
+    },
+    "de": {
+     "tone": "Glockiger Amp-Sound an der Zerrgrenze für Federico Poggipollinis E-Gitarren-Arpeggio über dem Triolen-Feel von Ligabues Ballade (nach Gehör).",
+     "tips": "Die geschlagene Akustikgitarre unter dem Arpeggio fehlt hier; die Arpeggio-Töne ineinander klingen lassen und im Refrain härter anschlagen für mehr Crunch."
+    },
+    "es": {
+     "tone": "Un tono brillante al borde de la saturación para el arpegio eléctrico de Federico Poggipollini sobre el ritmo de tresillos de la balada de Ligabue (receta de oído).",
+     "tips": "La acústica rasgueada bajo el arpegio no se recrea aquí; deja que las notas del arpegio suenen juntas y ataca más fuerte en el estribillo para más crunch."
+    },
+    "it": {
+     "tone": "Un suono brillante al limite della saturazione per l'arpeggio elettrico di Federico Poggipollini sul tempo terzinato della ballata di Ligabue (ricetta a orecchio).",
+     "tips": "L'acustica in strumming sotto l'arpeggio qui non c'è; lascia che le note dell'arpeggio si sovrappongano e nel ritornello pesta di più per avere più crunch."
+    }
+   },
+   "sources": [
+    "https://it.wikipedia.org/wiki/Certe_notti",
+    "https://it.wikipedia.org/wiki/Buon_compleanno_Elvis"
+   ],
+   "region": "it",
+   "collection": "it10"
+  },
+  {
+   "id": "lacuna-coil-our-truth",
+   "song": "Our Truth",
+   "artist": "Lacuna Coil",
+   "year": 2006,
+   "guitarist": "Cristiano Migliore and Marco Biazzi",
+   "genre": "metal",
+   "patchName": "OUR TRUTH",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed (high-gain, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 20,
+      "bottom": -5,
+      "tone": 10,
+      "effect_level": 80
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "R-Fier Modern",
+     "params": {
+      "gain": 70,
+      "bass": 60,
+      "middle": 45,
+      "treble": 55,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 45,
+      "release": 25
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 5,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A tight, modern high-gain tone with a scooped but solid mid, for the chugging riffs of the Karmacode single (recipe by ear).",
+     "tips": "The record uses a lower tuning, double-tracked guitars and keyboard and electronic layers the GT-1 can't add; tune down to match the recording and keep palm mutes tight so the gate cuts cleanly."
+    },
+    "pt-BR": {
+     "tone": "Timbre high-gain moderno e justo, com médios cavados mas firmes, para os riffs pesados do single de Karmacode (receita de ouvido).",
+     "tips": "A gravação usa afinação mais baixa, guitarras dobradas e camadas de teclado e eletrônica que a GT-1 não acrescenta; afine para baixo como no disco e mantenha o abafamento justo para o gate cortar limpo."
+    },
+    "fr": {
+     "tone": "Un son high-gain moderne et serré, médiums creusés mais solides, pour les riffs martelés du single de Karmacode (réglage à l'oreille).",
+     "tips": "Le disque utilise un accordage plus bas, des guitares doublées et des couches de claviers et d'électronique que le GT-1 n'ajoute pas ; accordez plus bas comme sur l'enregistrement et gardez des palm mutes serrés pour que le gate coupe net."
+    },
+    "de": {
+     "tone": "Straffer, moderner High-Gain-Sound mit ausgehöhlten, aber festen Mitten für die stampfenden Riffs der Karmacode-Single (nach Gehör).",
+     "tips": "Die Aufnahme nutzt eine tiefere Stimmung, gedoppelte Gitarren sowie Keyboard- und Elektronikschichten, die das GT-1 nicht liefert; tiefer stimmen wie auf der Platte und eng palm-muten, damit das Gate sauber schließt."
+    },
+    "es": {
+     "tone": "Un tono high-gain moderno y ajustado, con medios recortados pero firmes, para los riffs machacones del single de Karmacode (receta de oído).",
+     "tips": "El disco usa una afinación más baja, guitarras dobladas y capas de teclados y electrónica que la GT-1 no añade; afina más grave como en la grabación y mantén el palm mute ajustado para que el gate corte limpio."
+    },
+    "it": {
+     "tone": "Un suono high-gain moderno e compatto, medi scavati ma solidi, per i riff martellanti del singolo di Karmacode (ricetta a orecchio).",
+     "tips": "Il disco usa un'accordatura più bassa, chitarre doppiate e strati di tastiere ed elettronica che il GT-1 non aggiunge; accorda più basso come nella registrazione e tieni i palm mute ben stretti, così il gate taglia pulito."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Our_Truth",
+    "https://en.wikipedia.org/wiki/Karmacode"
+   ],
+   "region": "it",
+   "collection": "it10"
+  },
+  {
+   "id": "maneskin-zitti-e-buoni",
+   "song": "Zitti e buoni",
+   "artist": "Måneskin",
+   "year": 2021,
+   "guitarist": "Thomas Raggi",
+   "genre": "hard rock",
+   "patchName": "ZITTI E BUONI",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Unconfirmed (overdriven amp tone, by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 30,
+      "bottom": 0,
+      "tone": 10,
+      "effect_level": 70
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 70,
+      "bass": 55,
+      "middle": 65,
+      "treble": 60,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 30,
+      "release": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.9,
+      "pre_delay": 5,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A raw, mid-heavy '70s-style hard rock crunch for Thomas Raggi's riff on the Sanremo 2021 winner (recipe by ear).",
+     "tips": "Keep it dry and play the riff with attitude on the bridge pickup; for the solo, step on a little more drive or simply dig in harder."
+    },
+    "pt-BR": {
+     "tone": "Crunch hard rock cru, cheio de médios, estilo anos 70, para o riff de Thomas Raggi na música vencedora de Sanremo 2021 (receita de ouvido).",
+     "tips": "Mantenha seco e toque o riff com atitude no captador da ponte; no solo, acrescente um pouco mais de drive ou simplesmente ataque mais forte."
+    },
+    "fr": {
+     "tone": "Un crunch hard rock brut, chargé en médiums, façon années 70, pour le riff de Thomas Raggi sur le gagnant de Sanremo 2021 (réglage à l'oreille).",
+     "tips": "Restez sec et jouez le riff avec attitude au micro chevalet ; pour le solo, ajoutez un peu de drive ou attaquez simplement plus fort."
+    },
+    "de": {
+     "tone": "Roher, mittenbetonter Hardrock-Crunch im 70er-Stil für Thomas Raggis Riff im Sanremo-Siegertitel 2021 (nach Gehör).",
+     "tips": "Trocken halten und das Riff mit Attitüde am Steg-Pickup spielen; fürs Solo etwas mehr Drive geben oder einfach härter anschlagen."
+    },
+    "es": {
+     "tone": "Un crunch hard rock crudo, cargado de medios y al estilo de los 70, para el riff de Thomas Raggi en la ganadora de Sanremo 2021 (receta de oído).",
+     "tips": "Mantenlo seco y toca el riff con actitud en la pastilla del puente; en el solo, añade algo más de drive o simplemente ataca más fuerte."
+    },
+    "it": {
+     "tone": "Un crunch hard rock crudo, carico di medi, in stile anni '70, per il riff di Thomas Raggi nel brano vincitore di Sanremo 2021 (ricetta a orecchio).",
+     "tips": "Tienilo asciutto e suona il riff con grinta sul pickup al ponte; per l'assolo aggiungi un po' di drive o semplicemente pesta più forte."
+    }
+   },
+   "sources": [
+    "https://it.wikipedia.org/wiki/Zitti_e_buoni"
+   ],
+   "region": "it",
+   "collection": "it10"
   }
  ]
 }
