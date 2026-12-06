@@ -107,7 +107,8 @@ ApplicationWindow {
         if (dialog === "write") writeDialog.begin()
         if (dialog === "confirm") writeDialog.begin(1, "confirm")
         if (dialog === "setlist") { win.tab = "setlist"; setListPage.openWrite() }
-        if (dialog.startsWith("collection:")) { win.tab = "presets"; presetsPage.collection = dialog.slice(11) }
+        // filter:<country>,<genre family>, e.g. filter:br,rock or filter:,metal
+        if (dialog.startsWith("filter:")) { const f = dialog.slice(7).split(","); win.tab = "presets"; presetsPage.region = f[0] || ""; presetsPage.family = f[1] || "" }
         if (dialog === "names") { win.tab = "help"; helpPage.category = "names" }
         if (dialog.startsWith("restore:")) writeDialog.beginRestore("file://" + dialog.slice(8))
     }

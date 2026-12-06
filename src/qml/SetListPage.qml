@@ -10,17 +10,18 @@ Item {
     id: page
 
     property string query: ""
-    property string collection: ""
+    property string region: ""
+    // library.presets converts every preset from C++ on each read: read it once.
+    readonly property var all: library.presets
     readonly property var byId: {
         const map = {}
-        for (const p of library.presets) map[p.id] = p
+        for (const p of all) map[p.id] = p
         return map
     }
     readonly property var entries: setList.ids.map(id => page.byId[id]).filter(p => !!p)
-    readonly property var collections: [["", qsTr("All")], ["classic", qsTr("Classics")], ["world100", qsTr("World top 100")], ["br40", qsTr("Brazil top 40")], ["fr10", qsTr("France top 10")], ["de10", qsTr("Germany top 10")], ["es10", qsTr("Spain top 10")], ["it10", qsTr("Italy top 10")]]
-    readonly property var choices: library.presets.filter(p => {
-        if (collection === "classic" && p.collection) return false
-        if (collection && collection !== "classic" && p.collection !== collection) return false
+    readonly property var regions: [["", qsTr("All")], ["world", qsTr("International")], ["br", qsTr("Brazil")], ["fr", qsTr("France")], ["de", qsTr("Germany")], ["es", qsTr("Spain")], ["it", qsTr("Italy")]]
+    readonly property var choices: all.filter(p => {
+        if (region && p.region !== region) return false
         const q = query.trim().toLowerCase()
         return !q || [p.song, p.artist, p.guitarist, p.patchName].join(" ").toLowerCase().indexOf(q) >= 0
     })
@@ -219,8 +220,8 @@ Item {
                     Layout.fillWidth: true
                     spacing: 6
                     Repeater {
-                        model: page.collections
-                        Pill { implicitHeight: 28; label: modelData[1]; current: page.collection === modelData[0]; onClicked: page.collection = modelData[0] }
+                        model: page.regions
+                        Pill { implicitHeight: 28; label: modelData[1]; current: page.region === modelData[0]; onClicked: page.region = modelData[0] }
                     }
                 }
                 ListView {

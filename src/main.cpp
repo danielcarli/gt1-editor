@@ -45,9 +45,10 @@ int main(int argc, char *argv[]) {
     QCommandLineOption sizeOption("size", "Window size for --screenshot, WIDTHxHEIGHT.", "size", "1342x714");
     QCommandLineOption selectOption("select", "Block to select for --screenshot.", "block");
     QCommandLineOption tabOption("tab", "Tab to show for --screenshot: editor, presets, setlist, help.", "tab");
+    QCommandLineOption offlineOption("offline", "Do not look for the GT-1 (reproducible screenshots).");
     QCommandLineOption setListOption("setlist", "Set list for --screenshot: comma-separated preset ids (not saved).", "ids");
-    QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, setlist, collection:<br40|world100|classic>, restore:<backup.bin>.", "dialog");
-    cli.addOptions({shotOption, sizeOption, selectOption, tabOption, setListOption, dialogOption});
+    QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, setlist, filter:<country>,<genre family>, restore:<backup.bin>.", "dialog");
+    cli.addOptions({shotOption, sizeOption, selectOption, tabOption, setListOption, dialogOption, offlineOption});
     cli.process(app);
 
     for (const char *font : {":/fonts/SpaceGrotesk.ttf", ":/fonts/BarlowCondensed-Medium.ttf",
@@ -86,7 +87,8 @@ int main(int argc, char *argv[]) {
     engine.load(QUrl("qrc:/qml/Main.qml"));
     if (engine.rootObjects().isEmpty())
         return 1;
-    device.start();
+    if (!cli.isSet(offlineOption))
+        device.start();
 
     if (cli.isSet(shotOption)) {
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());

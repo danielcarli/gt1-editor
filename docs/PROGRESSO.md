@@ -117,6 +117,12 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - Filtros por país nas abas de presets e de repertório; 9 gêneros novos traduzidos.
 - Pacotes Linux corrigidos no CI: o nfpm não expande variáveis nos caminhos (o `package.sh` preenche antes) e o `.rpm` depende das bibliotecas que o linuxdeploy deixa ao sistema, por soname. CI verde com instalação testada nas 5 distros (run 47692636115).
 
+### 2026-12-06 (filtros e cartão do patch)
+- Filtros dos presets reorganizados em duas linhas com rótulo: **País** (Internacional, Brasil, França, Alemanha, Espanha, Itália) e **Gênero** em 6 famílias; a família escolhida abre uma linha com os gêneros dela. Cada chip mostra quantos presets tem, levando em conta os outros filtros, e há "Limpar filtros". Os clássicos ganharam `region` (os 4 brasileiros em `br`). O repertório filtra por país.
+- Desempenho: `library.presets` converte todos os presets do C++ a cada leitura; as páginas guardam a lista uma vez (`all`). Sem isso, as contagens travavam a interface.
+- Cartão "Na GT-1 agora": o nome grande continua igual e ganhou uma linha embaixo com o nome inteiro (até 16 caracteres).
+- `--offline`: o modo de screenshot não procura a GT-1, para as imagens do README não mostrarem os patches do dono.
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

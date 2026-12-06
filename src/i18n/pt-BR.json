@@ -196,8 +196,6 @@
   "Add songs": "Incluir músicas",
   "Add to set list": "Pôr no repertório",
   "Backups go to %1. Restore any slot with \"Restore a backup…\" in the editor.": "Os backups ficam em %1. Para voltar um slot, use \"Restaurar um backup…\" no editor.",
-  "Brazil top 40": "Top 40 Brasil",
-  "Classics": "Clássicos",
   "Connect the GT-1 to write the set list. You can build and order it now.": "Conecte a GT-1 para gravar o repertório. Você já pode montar e ordenar.",
   "Empty. Add songs from the list on the right: they go into the GT-1 in this order, one per user slot.": "Vazio. Inclua músicas da lista à direita: elas vão para a GT-1 nesta ordem, uma por slot de usuário.",
   "I understand that these slots will be replaced.": "Entendo que esses slots serão substituídos.",
@@ -211,7 +209,6 @@
   "The GT-1 adjusted: %1": "A GT-1 ajustou: %1",
   "The GT-1 is not ready; %1 was not written": "A GT-1 não está pronta; %1 não foi gravado",
   "The list is full: the GT-1 has %1 user slots from %2 to U99.": "O repertório está cheio: a GT-1 tem %1 slots de usuário de %2 a U99.",
-  "World top 100": "Top 100 mundo",
   "Write %n slots": {
     "one": "Gravar %n slot",
     "other": "Gravar %n slots"
@@ -223,10 +220,6 @@
   "latin rock": "rock latino",
   "surf rock": "surf rock",
   "replaces %1": "substitui %1",
-  "France top 10": "Top 10 França",
-  "Germany top 10": "Top 10 Alemanha",
-  "Spain top 10": "Top 10 Espanha",
-  "Italy top 10": "Top 10 Itália",
   "film score": "trilha sonora",
   "flamenco": "flamenco",
   "folk metal": "folk metal",
@@ -235,5 +228,24 @@
   "industrial metal": "metal industrial",
   "krautrock": "krautrock",
   "power metal": "power metal",
-  "progressive rock": "rock progressivo"
+  "progressive rock": "rock progressivo",
+  "International": "Internacional",
+  "Brazil": "Brasil",
+  "France": "França",
+  "Germany": "Alemanha",
+  "Spain": "Espanha",
+  "Italy": "Itália",
+  "Rock": "Rock",
+  "Metal": "Metal",
+  "Alternative & punk": "Alternativo e punk",
+  "Pop, soul & MPB": "Pop, soul e MPB",
+  "Blues & jazz": "Blues e jazz",
+  "Acoustic & other": "Acústico e outros",
+  "Country": "País",
+  "Genre": "Gênero",
+  "Clear filters": "Limpar filtros",
+  "%n presets": {
+    "one": "%n preset",
+    "other": "%n presets"
+  }
 }

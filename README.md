@@ -43,14 +43,14 @@ O painel da direita mostra o valor grande do knob em foco e todos os parâmetros
 
 ### 2. Escolher um timbre pronto
 
-Na aba **Presets sugeridos**, filtre por coleção (Clássicos, Top 100 mundo, Top 40 Brasil, Top 10 França, Alemanha, Espanha e Itália), gênero ou busca.
+Na aba **Presets sugeridos**, filtre por país (Internacional, Brasil, França, Alemanha, Espanha, Itália) e por gênero. Os gêneros ficam agrupados em famílias (Rock, Metal, Alternativo e punk…), e cada família abre os gêneros dela. Cada filtro mostra quantos presets tem.
 Cada preset traz o equipamento original, a cadeia montada na GT-1, uma dica de como tocar e as fontes. "Abrir no editor" carrega o timbre para você ajustar.
 
 ![Presets sugeridos](docs/screenshots/03-presets.png)
 
 Quando a pedaleira não tem o recurso do original (violão, teclado, duas guitarras, Leslie, talk box, afinação diferente), o preset simplifica e a dica explica o que mudou.
 
-![Top 40 Brasil](docs/screenshots/04-presets-brasil.png)
+![Filtro: Brasil e Rock](docs/screenshots/04-presets-brasil.png)
 
 ### 3. Montar o repertório e gravar na pedaleira
 
@@ -81,7 +81,7 @@ bin/test             # testes, offscreen
 bin/install          # Arch/Omarchy: pacote com makepkg a partir desta árvore
 ```
 
-`build/gt1-editor --screenshot out.png [--size 1342x714] [--select delay] [--tab editor|presets|setlist|help] [--setlist id1,id2…] [--dialog …]` renderiza sem abrir janela (é assim que as imagens acima são geradas).
+`build/gt1-editor --screenshot out.png [--size 1342x714] [--select delay] [--tab editor|presets|setlist|help] [--setlist id1,id2…] [--dialog …] [--offline]` renderiza sem abrir janela (é assim que as imagens acima são geradas).
 
 Os pacotes são feitos no CI (`.github/workflows/build.yml`): `packaging/linux` (`.deb`/`.rpm` com nfpm), `packaging/windows` (Inno Setup) e `packaging/aur`.
 Uma tag `v*` publica tudo numa Release do GitHub.

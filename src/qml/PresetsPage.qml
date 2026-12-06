@@ -4,30 +4,49 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import "visuals"
 
-// Suggested presets: classic rock and pop tones, the world top 100 and Brazil
-// top 40 guitar songs, the gear each guitarist used, and a GT-1 signal chain
-// to start from (src/data/presets.json). Songs can go into the set list.
+// Suggested presets: classic tones and the best-known guitar songs of the world,
+// Brazil, France, Germany, Spain and Italy, the gear each guitarist used, and a
+// GT-1 signal chain to start from (src/data/presets.json). Filtered by country
+// and genre; songs can go into the set list.
 Item {
     id: page
     signal loadRequested(var recipe)
 
     property string query: ""
+    // Two filters: the country a song comes from, and its genre, picked by
+    // family first (then, optionally, one genre of the family).
+    property string region: ""
+    property string family: ""
     property string genre: ""
-    property string collection: ""
-    readonly property var collections: [["", qsTr("All")], ["classic", qsTr("Classics")], ["world100", qsTr("World top 100")], ["br40", qsTr("Brazil top 40")], ["fr10", qsTr("France top 10")], ["de10", qsTr("Germany top 10")], ["es10", qsTr("Spain top 10")], ["it10", qsTr("Italy top 10")]]
+    readonly property var regions: [["", qsTr("All")], ["world", qsTr("International")], ["br", qsTr("Brazil")], ["fr", qsTr("France")], ["de", qsTr("Germany")], ["es", qsTr("Spain")], ["it", qsTr("Italy")]]
+    readonly property var families: [
+        { id: "", label: qsTr("All"), genres: [] },
+        { id: "rock", label: qsTr("Rock"), genres: ["rock", "hard rock", "brazilian rock", "soft rock", "psychedelic", "progressive rock", "folk rock", "latin rock", "surf rock", "krautrock"] },
+        { id: "metal", label: qsTr("Metal"), genres: ["metal", "power metal", "folk metal", "industrial metal"] },
+        { id: "alt", label: qsTr("Alternative & punk"), genres: ["alternative", "grunge", "indie", "punk", "new wave"] },
+        { id: "pop", label: qsTr("Pop, soul & MPB"), genres: ["pop rock", "pop", "mpb", "funk", "soul"] },
+        { id: "blues", label: qsTr("Blues & jazz"), genres: ["blues rock", "blues", "gypsy jazz"] },
+        { id: "other", label: qsTr("Acoustic & other"), genres: ["flamenco", "film score"] }
+    ]
+    readonly property var familyGenres: (families.find(f => f.id === family) || families[0]).genres
     property var selected: null
-    readonly property var genres: {
-        const set = []
-        for (const p of library.presets) if (set.indexOf(p.genre) < 0) set.push(p.genre)
-        return set.sort()
-    }
-    readonly property var shown: library.presets.filter(p => {
-        if (genre && p.genre !== genre) return false
-        if (collection === "classic" && p.collection) return false
-        if (collection && collection !== "classic" && p.collection !== collection) return false
+    // library.presets converts every preset from C++ on each read: read it once.
+    readonly property var all: library.presets
+    function matches(p, r, f, g) {
+        if (r && p.region !== r) return false
+        if (f) {
+            const fam = families.find(x => x.id === f)
+            if (!fam || fam.genres.indexOf(p.genre) < 0) return false
+        }
+        if (g && p.genre !== g) return false
         const q = query.trim().toLowerCase()
         return !q || [p.song, p.artist, p.guitarist, String(p.year)].join(" ").toLowerCase().indexOf(q) >= 0
-    })
+    }
+    readonly property var shown: all.filter(p => matches(p, region, family, genre))
+    // How many a chip would show, keeping the other filters.
+    function regionCount(r) { return all.filter(p => matches(p, r, family, genre)).length }
+    function familyCount(f) { return all.filter(p => matches(p, region, f, "")).length }
+    function genreCount(g) { return all.filter(p => matches(p, region, family, g)).length }
     readonly property var genreNames: ({
         "rock": qsTr("rock"), "hard rock": qsTr("hard rock"), "metal": qsTr("metal"), "grunge": qsTr("grunge"),
         "alternative": qsTr("alternative"), "blues rock": qsTr("blues rock"), "psychedelic": qsTr("psychedelic"),
@@ -43,7 +62,7 @@ Item {
     Component.onCompleted: selected = shown.length ? shown[0] : null
     Connections {
         target: library
-        function onChanged() { if (page.selected) page.selected = library.presets.find(p => p.id === page.selected.id) || null }
+        function onChanged() { if (page.selected) page.selected = page.all.find(p => p.id === page.selected.id) || null }
     }
 
     RowLayout {
@@ -67,38 +86,77 @@ Item {
                     Text { Layout.fillWidth: true; Layout.minimumWidth: 0; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight; text: qsTr("Classic tones, the gear behind them and a GT-1 chain to start from."); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 13 }
                 }
                 Field {
+                    id: search
                     Layout.preferredWidth: Math.min(260, page.width * 0.25)
                     placeholder: qsTr("Search song, artist, guitarist")
                     onTextChanged: page.query = text
                 }
             }
-            Flow {
+            component Chip: Rectangle {
+                id: chip
+                property string label
+                property int count: -1
+                property bool current: false
+                property bool small: false
+                signal picked()
+                width: chipRow.implicitWidth + (small ? 18 : 24); height: small ? 26 : 30; radius: height / 2
+                opacity: count === 0 && !current ? 0.4 : 1
+                color: current ? (small ? theme.accent : Pal.cream) : (chipHover.hovered ? "#2e2b28" : "transparent")
+                border.color: current ? (small ? theme.accent : Pal.cream) : Pal.line
+                Row {
+                    id: chipRow; anchors.centerIn: parent; spacing: 6
+                    Text { text: chip.label; color: chip.current ? (chip.small ? theme.accentForeground : Pal.ink) : Pal.text; font.family: Pal.ui; font.pixelSize: chip.small ? 12 : 13; font.weight: chip.current ? Font.DemiBold : Font.Normal; font.capitalization: chip.small ? Font.Capitalize : Font.MixedCase }
+                    Text { visible: chip.count >= 0; anchors.verticalCenter: parent.verticalCenter; text: chip.count; color: chip.current ? (chip.small ? theme.accentForeground : Pal.inkMuted) : Pal.faint; font.family: Pal.mono; font.pixelSize: 11 }
+                }
+                HoverHandler { id: chipHover; cursorShape: Qt.PointingHandCursor }
+                TapHandler { onTapped: chip.picked() }
+            }
+
+            // Label on the left, chips wrapping on the right. Plain items: a
+            // Flow inside a GridLayout keeps re-laying itself out.
+            component FilterRow: Item {
+                id: filterRow
+                property string label
+                default property alias chips: rowFlow.data
                 Layout.fillWidth: true
-                spacing: 6
+                implicitHeight: rowFlow.height
+                SectionLabel { y: 8; width: 70; text: filterRow.label }
+                Flow { id: rowFlow; x: 78; width: filterRow.width - 78; spacing: 6 }
+            }
+
+            FilterRow {
+                label: qsTr("Country")
                 Repeater {
-                    model: page.collections
-                    Rectangle {
-                        readonly property bool current: page.collection === modelData[0]
-                        width: colText.implicitWidth + 22; height: 28; radius: 14
-                        color: current ? theme.accent : "transparent"; border.color: current ? theme.accent : Pal.line
-                        Text { id: colText; anchors.centerIn: parent; text: modelData[1]; color: parent.current ? theme.accentForeground : Pal.text; font.family: Pal.ui; font.pixelSize: 12; font.weight: Font.DemiBold }
-                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.collection = modelData[0] }
-                    }
+                    model: page.regions
+                    Chip { label: modelData[1]; count: page.regionCount(modelData[0]); current: page.region === modelData[0]; onPicked: page.region = modelData[0] }
                 }
             }
-            Flow {
-                Layout.fillWidth: true
-                spacing: 6
+            FilterRow {
+                label: qsTr("Genre")
                 Repeater {
-                    model: [""].concat(page.genres)
-                    Rectangle {
-                        readonly property bool current: page.genre === modelData
-                        width: chipText.implicitWidth + 22; height: 28; radius: 14
-                        color: current ? Pal.cream : "transparent"; border.color: current ? Pal.cream : Pal.line
-                        Text { id: chipText; anchors.centerIn: parent; text: modelData === "" ? qsTr("All") : (page.genreNames[modelData] || modelData); color: parent.current ? Pal.ink : Pal.text; font.family: Pal.ui; font.pixelSize: 12; font.capitalization: Font.Capitalize }
-                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.genre = modelData }
-                    }
+                    model: page.families
+                    Chip { label: modelData.label; count: page.familyCount(modelData.id); current: page.family === modelData.id; onPicked: { page.family = modelData.id; page.genre = "" } }
                 }
+            }
+            // The genres of the chosen family.
+            FilterRow {
+                visible: page.familyGenres.length > 1
+                Repeater {
+                    model: [""].concat(page.familyGenres.filter(g => page.genreCount(g) > 0 || page.genre === g))
+                    Chip { small: true; label: modelData === "" ? qsTr("All") : (page.genreNames[modelData] || modelData); count: page.genreCount(modelData); current: page.genre === modelData; onPicked: page.genre = modelData }
+                }
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Text { text: qsTr("%n presets", "", page.shown.length); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+                Text {
+                    visible: page.region !== "" || page.family !== "" || page.query.trim() !== ""
+                    text: qsTr("Clear filters"); color: theme.accent; font.family: Pal.ui; font.pixelSize: 12; font.underline: clearHover.hovered
+                    HoverHandler { id: clearHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: { page.region = ""; page.family = ""; page.genre = ""; search.text = "" } }
+                }
+                Item { Layout.fillWidth: true }
             }
 
             GridView {

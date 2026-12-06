@@ -79,7 +79,8 @@
    "sources": [
     "https://en.wikipedia.org/wiki/(I_Can%27t_Get_No)_Satisfaction",
     "https://en.wikipedia.org/wiki/Maestro_FZ-1_Fuzz-Tone"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "beatles-day-tripper",
@@ -150,7 +151,8 @@
     "https://www.guitarworld.com/features/the-beatles-guitar-bass-tones-legacy",
     "https://www.rickresource.com/forum/viewtopic.php?p=51124",
     "https://www.musicradar.com/news/guitars/the-beatles-fab-gear-25-key-pieces-of-kit-594134"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "purple-haze",
@@ -231,7 +233,8 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Purple_Haze",
     "https://equipboard.com/pros/jimi-hendrix"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "sunshine-of-your-love",
@@ -312,7 +315,8 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Sunshine_of_Your_Love",
     "https://en.wikipedia.org/wiki/The_Fool_(guitar)"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "whole-lotta-love",
@@ -382,7 +386,8 @@
    "sources": [
     "https://www.guitarworld.com/news/jimmy-page-reveals-the-amp-he-really-used-to-record-whole-lotta-love",
     "https://en.wikipedia.org/wiki/Whole_Lotta_Love"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "paranoid",
@@ -470,7 +475,8 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Paranoid_(Black_Sabbath_song)",
     "https://equipboard.com/pros/tony-iommi"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "smoke-on-the-water",
@@ -550,7 +556,8 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Smoke_on_the_Water",
     "https://equipboard.com/pros/ritchie-blackmore"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "bohemian-rhapsody",
@@ -631,7 +638,8 @@
     "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
     "https://en.wikipedia.org/wiki/Red_Special",
     "https://equipboard.com/pros/brian-may"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "eagles-hotel-california-solo",
@@ -713,7 +721,8 @@
     "https://www.guitarworld.com/artists/guitarists/the-eagles-hotel-california-guitar-gear",
     "https://reverb.com/news/the-gear-of-the-eagles",
     "https://www.guitarworld.com/news/joe-walsh-hotel-california-leads"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "fleetwood-mac-go-your-own-way",
@@ -794,7 +803,8 @@
     "https://www.guitarplayer.com/guitarists/lindsey-buckingham-on-joining-fleetwood-mac-with-stevie-nicks-and-cutting-their-breakthrough-hit-album-ive-never-felt-any-need-to-try-to-fit-into-anyone-elses-shoes-i-just-do-what-i-do",
     "https://equipboard.com/albums/fleetwood-mac-rumours",
     "https://en.wikipedia.org/wiki/Go_Your_Own_Way"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "bee-gees-stayin-alive",
@@ -886,7 +896,8 @@
     "https://www.soundonsound.com/techniques/classic-tracks-bee-gees-stayin-alive",
     "https://en.wikipedia.org/wiki/Alan_Kendall",
     "https://www.mixonline.com/recording/classic-tracks/classic-tracks-bee-gees-stayin-alive-375614"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "eruption",
@@ -978,7 +989,8 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Eruption_(instrumental)",
     "https://equipboard.com/pros/eddie-van-halen"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "sultans-of-swing",
@@ -1059,7 +1071,8 @@
     "https://guitarworld.com/artists/mark-knopfler-discusses-his-61-strat-and-sultans-swing",
     "https://mk-guitar.com/?p=860",
     "https://en.wikipedia.org/wiki/Sultans_of_Swing"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "earth-wind-and-fire-september",
@@ -1140,7 +1153,8 @@
     "https://en.wikipedia.org/wiki/Al_McKay",
     "https://www.vintageguitar.com/40025/earth-wind-fires-thats-the-way-of-the-world",
     "https://equipboard.com/pros/al-mckay"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "comfortably-numb",
@@ -1260,7 +1274,8 @@
     "https://guitarworld.com/features/the-secrets-behind-david-gilmours-tone-on-pink-floyds-comfortably-numb",
     "https://reverb.com/news/how-to-nail-gilmours-comfortably-numb-solo",
     "https://en.wikipedia.org/wiki/Comfortably_Numb"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "police-message-in-a-bottle",
@@ -1364,7 +1379,8 @@
     "https://www.guitarplayer.com/gear/andy-summers-message-in-a-bottle",
     "https://www.guitarworld.com/gear/tonal-recall-the-police-andy-summers",
     "https://line6.com/tone-templates-diagrams/andy-summers--message-in-a-bottle.html"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "back-in-black",
@@ -1434,7 +1450,8 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Back_in_Black_(song)",
     "https://equipboard.com/pros/angus-young"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "michael-jackson-billie-jean",
@@ -1515,7 +1532,8 @@
     "https://en.wikipedia.org/wiki/David_Williams_(guitarist)",
     "https://www.musicradar.com/tuition/guitars/michael-jacksons-guitarist-how-to-play-funk-guitar-video-lesson-212178",
     "https://mixdownmag.com.au/features/in-focus-james-tyler-guitars/"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "toto-rosanna",
@@ -1616,7 +1634,8 @@
     "https://www.bonedo.de/artikel/die-besten-gitarren-soli-toto-rosanna-workshop",
     "https://forum.kemper-amps.com/forum/thread/62246-steve-lukather-rosanna",
     "https://www.musicradar.com/news/i-guess-im-a-rock-guy-trying-to-play-jazz-steve-lukather-talks-rosanna-eddie-van-halen-and-his-new-solo-album"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "pride-and-joy",
@@ -1696,7 +1715,8 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Pride_and_Joy_(Stevie_Ray_Vaughan_song)",
     "https://equipboard.com/pros/stevie-ray-vaughan"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "prince-purple-rain",
@@ -1789,7 +1809,8 @@
     "https://www.guitarworld.com/news/wendy-melvoin-greatest-riffs-vertex",
     "https://reverb.com/news/dreaming-in-paisley-the-royal-gear-of-prince-rogers-nelson",
     "https://equipboard.com/pros/prince-guitar"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "smiths-how-soon-is-now",
@@ -1870,7 +1891,8 @@
     "https://www.guitarworld.com/features/the-secrets-behind-johnny-marrs-tone-on-the-smiths-how-soon-is-now",
     "https://reverb.com/news/johnny-marr-on-the-most-important-guitars-of-his-career",
     "https://www.groundguitar.com/johnny-marr/johnny-marrs-fender-twin-reverb/"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "paralamas-oculos",
@@ -1962,7 +1984,8 @@
     "https://en.wikipedia.org/wiki/Herbert_Vianna",
     "https://www.metropoles.com/metropoles-music/de-reggae-a-hard-rock-o-legado-de-herbert-vianna-na-guitarra",
     "https://equipboard.com/pros/herbert-vianna"
-   ]
+   ],
+   "region": "br"
   },
   {
    "id": "titas-sonifera-ilha",
@@ -2043,7 +2066,8 @@
     "https://en.wikipedia.org/wiki/Son%C3%ADfera_Ilha",
     "https://en.wikipedia.org/wiki/Tony_Bellotto",
     "https://www.endino.com/titas/self-titled.html"
-   ]
+   ],
+   "region": "br"
   },
   {
    "id": "tears-for-fears-everybody-wants-to-rule-the-world",
@@ -2134,7 +2158,8 @@
     "https://www.guitarplayer.com/guitarists/how-a-simple-guitar-hook-inspired-tears-for-fears-biggest-hit-i-tuned-the-e-string-down-to-d-and-came-up-with-this-riff",
     "https://guitarplayer.com/players/behind-everybody-wants-to-rule-the-world",
     "https://www.mixonline.com/recording/classic-tracks/classic-tracks-tears-fears-everybody-wants-rule-world-365857"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "bon-jovi-livin-on-a-prayer",
@@ -2245,7 +2270,8 @@
     "https://www.musicradar.com/artists/when-i-brought-up-the-talk-box-everybody-in-the-band-started-laughing-at-me-but-when-it-actually-worked-it-became-an-integral-part-of-that-hit-song-how-bon-jovi-created-their-signature-rock-anthem-with-a-hit-doctor-and-a-goofy-guitar-effect",
     "https://equipboard.com/pros/richie-sambora",
     "https://en.wikipedia.org/wiki/Richie_Sambora"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "legiao-urbana-tempo-perdido",
@@ -2335,7 +2361,8 @@
     "https://en.wikipedia.org/wiki/Tempo_Perdido_(Legi%C3%A3o_Urbana_song)",
     "https://en.wikipedia.org/wiki/Dado_Villa-Lobos",
     "https://en.wikipedia.org/wiki/Dois_(album)"
-   ]
+   ],
+   "region": "br"
   },
   {
    "id": "sweet-child-o-mine",
@@ -2423,7 +2450,8 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Sweet_Child_o%27_Mine",
     "https://equipboard.com/pros/slash"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "u2-where-the-streets-have-no-name",
@@ -2516,7 +2544,8 @@
     "https://line6.com/tone-templates-diagrams/the-edge--where-the-streets-have-no-name.html",
     "https://www.musicradar.com/news/u2-edge-interview-rig-tour-guitars",
     "https://www.guitarworld.com/gw-archive/u2s-edge-discusses-gear-and-joshua-tree-1987-guitar-world-interview"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "cure-just-like-heaven",
@@ -2610,7 +2639,8 @@
     "https://equipboard.com/albums/the-cure-kiss-me-kiss-me-kiss-me",
     "https://reverb.com/news/how-to-sound-like-the-cure-potent-pairings",
     "https://equipboard.com/robert-smith"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "enter-sandman",
@@ -2701,7 +2731,8 @@
     "https://www.groundguitar.com/james-hetfield-guitars-and-gear/james-hetfields-mesa-boogie-mark-iic/",
     "https://reverb.com/news/producer-bob-rock-looks-back-on-recording-metallicas-black-album",
     "https://en.wikipedia.org/wiki/Enter_Sandman"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "smells-like-teen-spirit",
@@ -2790,7 +2821,8 @@
    "sources": [
     "https://guitarworld.com/features/the-secrets-behind-kurt-cobains-guitar-tone-on-nirvanas-smells-like-teen-spirit",
     "https://en.wikipedia.org/wiki/Smells_Like_Teen_Spirit"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "under-the-bridge",
@@ -2881,7 +2913,8 @@
     "https://mixdownmag.com.au/features/gear-rundown-red-hot-chili-peppers-blood-sugar-sex-magik/",
     "https://www.groundguitar.com/john-frusciante-gear",
     "https://en.wikipedia.org/wiki/Under_the_Bridge"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "alive",
@@ -2971,7 +3004,8 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Alive_(Pearl_Jam_song)",
     "https://www.guitarworld.com/features/mike-mccready-pearl-jam-15-tracks"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "killing-in-the-name",
@@ -3048,7 +3082,8 @@
     "https://gearnews.com/the-guitar-tone-of-killing-in-the-name-guitar/",
     "https://mixdownmag.com.au/features/gear-rundown-tom-morello/",
     "https://en.wikipedia.org/wiki/Killing_in_the_Name"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "creep",
@@ -3137,7 +3172,8 @@
     "https://mixdownmag.com.au/features/columns/gear-rundown-jonny-greenwood/",
     "https://reverb.com/news/potent-pairings-the-sound-of-radiohead",
     "https://en.wikipedia.org/wiki/Creep_(Radiohead_song)"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "black-hole-sun",
@@ -3216,7 +3252,8 @@
    "sources": [
     "https://guitarworld.com/gear/the-secrets-behind-chris-cornells-tone-on-soundgardens-black-hole-sun",
     "https://en.wikipedia.org/wiki/Black_Hole_Sun"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "skank-garota-nacional",
@@ -3296,7 +3333,8 @@
    "sources": [
     "https://en.wikipedia.org/wiki/Skank_(band)",
     "https://en.wikipedia.org/wiki/Samuel_Rosa_(musician)"
-   ]
+   ],
+   "region": "br"
   },
   {
    "id": "everlong",
@@ -3374,7 +3412,8 @@
    "sources": [
     "https://guitar.com/features/artist-rigs/the-guitar-gear-used-on-the-foo-fighters-the-colour-and-the-shape",
     "https://en.wikipedia.org/wiki/Everlong"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "coldplay-yellow",
@@ -3456,7 +3495,8 @@
     "https://www.pmtonline.co.uk/blog/the-sound-of-coldplay/",
     "https://equipboard.com/jonny-buckland-coldplay",
     "https://en.wikipedia.org/wiki/Jonny_Buckland"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "seven-nation-army",
@@ -3537,7 +3577,8 @@
     "https://www.guitarworld.com/gear/secrets-behind-jack-white-guitar-sound-white-stripes-seven-nation-army",
     "https://guitar.com/features/artist-rigs/the-gear-used-by-jack-white-on-the-white-stripes-elephant",
     "https://en.wikipedia.org/wiki/Seven_Nation_Army"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "killers-mr-brightside",
@@ -3629,7 +3670,8 @@
     "https://www.guitarplayer.com/players/dave-keunings-top-five-career-defining-tracks",
     "https://musicradar.com/news/the-making-of-mr-brightside-killers",
     "https://www.musicradar.com/tuition/guitars/weekend-riff-the-killers-mr-brightside-603380"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "john-mayer-gravity",
@@ -3721,7 +3763,8 @@
     "https://www.guitarworld.com/features/john-mayers-guitar-gear-era-by-era",
     "https://www.tone3000.com/blog/john-mayer-guitar-tone-neural-amp-modeler-nam-dumble",
     "https://equipboard.com/john-mayer"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "daft-punk-get-lucky",
@@ -3805,7 +3848,8 @@
     "https://www.musicradar.com/news/daft-punk-nile-rodgers-get-lucky",
     "https://en.wikipedia.org/wiki/The_Hitmaker",
     "https://gearspace.com/threads/loud-clean-guitar.847495/post-9163092"
-   ]
+   ],
+   "region": "world"
   },
   {
    "id": "chuck-berry-johnny-b-goode",

@@ -32,7 +32,7 @@ Flickable {
 
         Rectangle {
             id: card
-            width: parent.width; height: 176; radius: 22; color: Pal.cream
+            width: parent.width; height: 204; radius: 22; color: Pal.cream
             Text { x: 18; y: 16; text: qsTr("ON THE GT-1 NOW"); color: Pal.inkMuted; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 12; font.letterSpacing: 1.9 }
             Rectangle {
                 anchors.right: parent.right; anchors.rightMargin: 14; y: 12
@@ -53,6 +53,15 @@ Flickable {
                 font.family: Pal.ui; font.weight: device.patchName ? Font.Bold : Font.Medium
                 font.pixelSize: device.patchName ? (side.width < 260 ? 28 : 34) : 20; font.letterSpacing: -1
                 lineHeight: 0.95
+            }
+            // The whole name, small: the big one above may be cut. GT-1 names
+            // are at most 16 characters, so this line fits them.
+            Text {
+                x: 18; y: 128; width: parent.width - 36
+                visible: device.patchName !== ""
+                text: device.patchName
+                elide: Text.ElideRight
+                color: Pal.ink; font.family: Pal.mono; font.pixelSize: side.width < 260 ? 13 : 15; font.weight: Font.DemiBold
             }
             Text { x: 18; anchors.bottom: parent.bottom; anchors.bottomMargin: 22; text: "TEMP · " + device.patchAddress; color: Pal.inkMuted; font.family: Pal.mono; font.pixelSize: 11 }
             Rectangle {

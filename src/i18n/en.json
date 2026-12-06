@@ -14,5 +14,9 @@
   "Write %n slots": {
     "one": "Write %n slot",
     "other": "Write %n slots"
+  },
+  "%n presets": {
+    "one": "%n preset",
+    "other": "%n presets"
   }
 }
