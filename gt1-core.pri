@@ -42,4 +42,6 @@ win32 {
 macx {
     DEFINES += __MACOSX_CORE__
     LIBS += -framework CoreMIDI -framework CoreAudio -framework CoreFoundation
+    # Qt 6.8.3 + recent Apple Clang on ARM: qyieldcpu.h needs <arm_acle.h>.
+    QMAKE_CXXFLAGS += -include $$PWD/src/platform/macos_arm_acle.h
 }
