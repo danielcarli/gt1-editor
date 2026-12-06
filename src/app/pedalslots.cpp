@@ -73,8 +73,15 @@ void PedalSlots::open(int index) {
             return;
         }
         m_patch->loadPatch(*patch);
-        setStatus(tr("Opened %1 from the GT-1").arg(label(index)), false);
         emit opened(index);
+        // The pedal plays the same patch the editor shows.
+        setStatus(tr("Switching the GT-1 to %1…").arg(label(index)), true);
+        m_device->selectUserPatch(index, [this, index](bool ok, const QString &error) {
+            if (ok)
+                setStatus(tr("Opened %1; the GT-1 is playing it").arg(label(index)), false);
+            else
+                setStatus(tr("Opened %1 in the editor, but the GT-1 did not switch: %2").arg(label(index), error), false, true);
+        });
     });
 }
 

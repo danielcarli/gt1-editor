@@ -36,6 +36,8 @@ struct FakeGt1 {
     QList<QByteArray> user;
     bool editorMode = false;
     bool ignoreWrites = false;
+    int current = 0;               // patch playing (00 01 00 00), 0 = U01
+    int numberOffset = 0;          // > 0: numbers patches like S1 (off by one)
     QSet<int> refused; // edit buffer offsets the unit keeps as they were
     QList<QByteArray> dt1; // every DT1 received
 
@@ -64,6 +66,17 @@ struct FakeGt1 {
             dt1 << m;
             if (msg->address == gt1::EditorMode)
                 editorMode = msg->payload.at(0) == 1;
+            else if (msg->address == gt1::CurrentPatchNumber && editorMode) {
+                // Switching patch: the slot goes into the edit buffer, and the
+                // unit echoes the number (S2 protocol.md).
+                current = msg->payload.at(0) * 128 + msg->payload.at(1) + numberOffset;
+                if (current >= 0 && current < gt1::UserPatchCount)
+                    temp = user[current];
+                QByteArray n(2, 0);
+                n[0] = char(current >> 7);
+                n[1] = char(current & 0x7f);
+                return {encodeDT1(gt1::target(), gt1::CurrentPatchNumber, n)};
+            }
             else if (msg->address == gt1::PatchWrite && editorMode && !ignoreWrites)
                 user[msg->payload.at(0) * 128 + msg->payload.at(1)] = temp;
             else if (QByteArray *mem = area(msg->address)) {
@@ -73,6 +86,12 @@ struct FakeGt1 {
                         (*mem)[offset + i] = msg->payload[i];
             }
             return {};
+        }
+        if (msg->address == gt1::CurrentPatchNumber) {
+            QByteArray n(2, 0);
+            n[0] = char(current >> 7);
+            n[1] = char(current & 0x7f);
+            return {encodeDT1(gt1::target(), gt1::CurrentPatchNumber, n)};
         }
         QByteArray *mem = area(msg->address);
         if (!mem)
@@ -425,11 +444,38 @@ private slots:
         device.start();
         QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
         QSignalSpy opened(&pedal, &PedalSlots::opened);
+        QSignalSpy selected(&device, &Gt1Device::patchSelected);
         pedal.open(4);
         QTRY_COMPARE_WITH_TIMEOUT(opened.size(), 1, 5000);
         QCOMPARE(model.name(), QString("SLOT 5"));
         QCOMPARE(model.typeName("preamp"), QString("Stack Crunch"));
-        QVERIFY(gt1.dt1.isEmpty());
+
+        // The pedal switches to the same slot; nothing is stored.
+        QTRY_VERIFY_WITH_TIMEOUT(!pedal.busy(), 5000);
+        QVERIFY2(!pedal.failed(), qPrintable(pedal.status()));
+        QCOMPARE(gt1.current, 4);
+        QCOMPARE(device.patchName(), QString("SLOT 5"));
+        QVERIFY(!gt1.editorMode);
+        QCOMPARE(selected.size(), 0); // its own switch is not the player's
+        QCOMPARE(gt1.dt1.size(), 3);  // editor mode on, patch number, editor mode off
+        for (const QByteArray &m : gt1.dt1) {
+            const auto a = parse(m, gt1::ModelId)->address;
+            QVERIFY(a == gt1::EditorMode || a == gt1::CurrentPatchNumber);
+        }
+    }
+
+    void reportsASwitchToTheWrongSlot() {
+        FakeGt1 gt1(u01());
+        gt1.numberOffset = 1; // numbering the other source uses
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        PatchModel model;
+        PedalSlots pedal(&device, &model);
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
+        pedal.open(4);
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.failed(), 5000);
+        QVERIFY(!gt1.editorMode);
     }
 
     void loadsThePatchTheUnitSwitchedTo() {

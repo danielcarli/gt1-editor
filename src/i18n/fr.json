@@ -126,7 +126,6 @@
   "Reading the patch names…": "Lecture des noms des patches…",
   "Connect the GT-1 to write": "Connectez la GT-1 pour écrire",
   "Connect the GT-1 to see its patches.": "Connectez la GT-1 pour voir ses patches.",
-  "Click a patch to open it in the editor.": "Cliquez sur un patch pour l'ouvrir dans l'éditeur.",
   "Edits stay here until you write to the GT-1": "Les modifications restent ici jusqu'à l'écriture dans la GT-1",
   "Turning knobs here does not change the pedal. Use Write to GT-1… to store the preset in a user slot.": "Tourner les boutons ici ne change pas la pédale. Utilisez Écrire dans la GT-1… pour enregistrer le preset dans un emplacement utilisateur.",
   "Write to the GT-1": "Écrire dans la GT-1",
@@ -147,7 +146,6 @@
   "Close": "Fermer",
   "Reading %1…": "Lecture de %1…",
   "Could not read %1": "Impossible de lire %1",
-  "Opened %1 from the GT-1": "%1 ouvert depuis la GT-1",
   "Could not create %1": "Impossible de créer %1",
   "Could not save the backup in %1": "Impossible d'enregistrer la sauvegarde dans %1",
   "Backing up %1…": "Sauvegarde de %1…",
@@ -280,5 +278,12 @@
   "Don't save": "Ne pas enregistrer",
   "Reading the patch on the GT-1…": "Lecture du patch de la GT-1…",
   "Could not read the patch on the GT-1": "Impossible de lire le patch de la GT-1",
-  "Loaded \"%1\" from the GT-1": "« %1 » chargé depuis la GT-1"
+  "Loaded \"%1\" from the GT-1": "« %1 » chargé depuis la GT-1",
+  "Click a patch to open it in the editor and play it on the GT-1.": "Cliquez sur un patch pour l'ouvrir dans l'éditeur et le jouer sur la GT-1.",
+  "Switching the GT-1 to %1…": "Passage de la GT-1 sur %1…",
+  "Opened %1; the GT-1 is playing it": "%1 ouvert ; la GT-1 le joue",
+  "Opened %1 in the editor, but the GT-1 did not switch: %2": "%1 ouvert dans l'éditeur, mais la GT-1 n'a pas changé : %2",
+  "The GT-1 did not switch to %1": "la GT-1 n'est pas passée sur %1",
+  "The GT-1 is playing \"%1\", not %2": "la GT-1 joue « %1 », pas %2",
+  "The GT-1 was disconnected": "La GT-1 a été déconnectée"
 }

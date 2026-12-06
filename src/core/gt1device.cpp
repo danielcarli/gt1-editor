@@ -113,6 +113,7 @@ void Gt1Device::connectTo(const MidiPortInfo &port) {
 void Gt1Device::disconnectPort() {
     ++m_generation;
     m_writing = false;
+    m_selecting = false;
     m_selectPending = false;
     m_pollTimer.stop();
     m_timeoutTimer.stop();
@@ -163,7 +164,7 @@ void Gt1Device::readPatchName(bool background) {
         }
         const bool selected = m_selectPending || (background && renamed);
         m_selectPending = false;
-        if (selected && !m_writing)
+        if (selected && !m_writing && !m_selecting)
             emit patchSelected();
     });
 }
@@ -241,6 +242,55 @@ void Gt1Device::readUserName(int index, int generation) {
 
 void Gt1Device::sendDT1(const Address &address, const QByteArray &data) {
     enqueue({encodeDT1(gt1::target(), address, data), nullptr, [](bool) {}, false});
+}
+
+void Gt1Device::selectUserPatch(int index, std::function<void(bool, const QString &)> done) {
+    if (!isConnected()) {
+        done(false, tr("The GT-1 is not connected"));
+        return;
+    }
+    if (index < 0 || index >= gt1::UserPatchCount) {
+        done(false, tr("Invalid patch or slot"));
+        return;
+    }
+    const int generation = m_generation;
+    const QString slot = QStringLiteral("U%1").arg(index + 1, 2, 10, QChar('0'));
+    m_selecting = true;
+    auto finish = [this, generation, done](bool ok, const QString &error) {
+        if (generation == m_generation) {
+            sendDT1(gt1::EditorMode, QByteArray(1, '\0'));
+            m_selecting = false;
+        }
+        done(ok, error);
+    };
+
+    sendDT1(gt1::EditorMode, QByteArray(1, '\x01'));
+    QByteArray number(2, '\0');
+    number[0] = char(index >> 7);
+    number[1] = char(index & 0x7f);
+    sendDT1(gt1::CurrentPatchNumber, number);
+    readData(gt1::CurrentPatchNumber, 2, false, [=, this](bool ok, const QByteArray &data) {
+        if (generation != m_generation)
+            return done(false, tr("The GT-1 was disconnected"));
+        const int now = ok && data.size() == 2 ? quint8(data[0]) * 128 + quint8(data[1]) : -1;
+        if (now != index)
+            return finish(false, tr("The GT-1 did not switch to %1").arg(slot));
+        readData(gt1::TempPatchName, gt1::PatchNameSize, false, [=, this](bool ok, const QByteArray &name) {
+            if (generation != m_generation)
+                return done(false, tr("The GT-1 was disconnected"));
+            if (!ok)
+                return finish(false, tr("The GT-1 did not switch to %1").arg(slot));
+            const QString playing = ascii(name).trimmed();
+            if (playing != m_patchName) {
+                m_patchName = playing;
+                emit changed();
+            }
+            // The name in the slot list is the stored one: they must match.
+            if (index < m_userNames.size() && !m_userNames[index].isEmpty() && m_userNames[index] != playing)
+                return finish(false, tr("The GT-1 is playing \"%1\", not %2").arg(playing, slot));
+            finish(true, {});
+        });
+    });
 }
 
 void Gt1Device::writeUserPatch(int index, const QByteArray &memory, std::function<void(const WriteResult &)> done) {
@@ -375,12 +425,12 @@ void Gt1Device::onMessage(const QByteArray &message) {
     // A Program Change, or the patch number the unit sends in editor mode,
     // means the patch changed: read the name now.
     if (!message.isEmpty() && (quint8(message[0]) & 0xf0) == 0xc0) {
-        m_selectPending = !m_writing;
+        m_selectPending = !m_writing && !m_selecting;
         readPatchName(false);
         return;
     }
     if (const auto m = parse(message, gt1::ModelId); m && m->command == CmdDT1 && m->address == Address{0x00, 0x01, 0x00, 0x00}) {
-        m_selectPending = !m_writing;
+        m_selectPending = !m_writing && !m_selecting;
         readPatchName(false);
     }
 }

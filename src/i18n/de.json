@@ -126,7 +126,6 @@
   "Reading the patch names…": "Patch-Namen werden gelesen…",
   "Connect the GT-1 to write": "GT-1 verbinden, um zu schreiben",
   "Connect the GT-1 to see its patches.": "Verbinde die GT-1, um ihre Patches zu sehen.",
-  "Click a patch to open it in the editor.": "Klicke auf ein Patch, um es im Editor zu öffnen.",
   "Edits stay here until you write to the GT-1": "Änderungen bleiben hier, bis du in die GT-1 schreibst",
   "Turning knobs here does not change the pedal. Use Write to GT-1… to store the preset in a user slot.": "Regler hier ändern das Pedal nicht. Mit „In die GT-1 schreiben…“ speicherst du das Preset in einem User-Platz.",
   "Write to the GT-1": "In die GT-1 schreiben",
@@ -147,7 +146,6 @@
   "Close": "Schließen",
   "Reading %1…": "%1 wird gelesen…",
   "Could not read %1": "%1 konnte nicht gelesen werden",
-  "Opened %1 from the GT-1": "%1 aus der GT-1 geöffnet",
   "Could not create %1": "%1 konnte nicht angelegt werden",
   "Could not save the backup in %1": "Sicherung in %1 konnte nicht gespeichert werden",
   "Backing up %1…": "%1 wird gesichert…",
@@ -280,5 +278,12 @@
   "Don't save": "Nicht speichern",
   "Reading the patch on the GT-1…": "Patch der GT-1 wird gelesen…",
   "Could not read the patch on the GT-1": "Patch der GT-1 konnte nicht gelesen werden",
-  "Loaded \"%1\" from the GT-1": "„%1“ aus der GT-1 geladen"
+  "Loaded \"%1\" from the GT-1": "„%1“ aus der GT-1 geladen",
+  "Click a patch to open it in the editor and play it on the GT-1.": "Klicke auf einen Patch, um ihn im Editor zu öffnen und auf der GT-1 zu spielen.",
+  "Switching the GT-1 to %1…": "GT-1 wechselt zu %1…",
+  "Opened %1; the GT-1 is playing it": "%1 geöffnet; die GT-1 spielt ihn",
+  "Opened %1 in the editor, but the GT-1 did not switch: %2": "%1 im Editor geöffnet, aber die GT-1 hat nicht gewechselt: %2",
+  "The GT-1 did not switch to %1": "die GT-1 ist nicht zu %1 gewechselt",
+  "The GT-1 is playing \"%1\", not %2": "die GT-1 spielt „%1“, nicht %2",
+  "The GT-1 was disconnected": "Die GT-1 wurde getrennt"
 }

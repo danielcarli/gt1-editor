@@ -65,6 +65,12 @@ inline constexpr std::array<std::pair<int, int>, 24> PatchWrites{{
 // same DT1 with its identity request (globalVariables.h:39).
 constexpr roland::Address EditorMode{0x7F, 0x00, 0x00, 0x01};
 
+// Number of the patch playing now, 2 bytes hi lo, hi*128+lo: 0-98 = U01-U99,
+// 99-197 = P01-P99. Reading it is CONFIRMED (00 00 with U01 active). Writing
+// it in editor mode switches patch: S2 protocol.md (Memory map, "verified");
+// S1 numbers it differently, so Gt1Device::selectUserPatch checks the result.
+constexpr roland::Address CurrentPatchNumber{0x00, 0x01, 0x00, 0x00};
+
 // patch_write: stores the edit buffer into user patch hi*128+lo (0 = U01).
 // Source: S2 protocol.md, Commands ("verified").
 constexpr roland::Address PatchWrite{0x7F, 0x00, 0x01, 0x04};

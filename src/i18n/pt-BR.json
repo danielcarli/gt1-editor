@@ -126,7 +126,6 @@
   "Reading the patch names…": "Lendo os nomes dos patches…",
   "Connect the GT-1 to write": "Conecte a GT-1 para gravar",
   "Connect the GT-1 to see its patches.": "Conecte a GT-1 para ver os patches dela.",
-  "Click a patch to open it in the editor.": "Clique num patch para abrir no editor.",
   "Edits stay here until you write to the GT-1": "As edições ficam aqui até você gravar na GT-1",
   "Turning knobs here does not change the pedal. Use Write to GT-1… to store the preset in a user slot.": "Mexer nos knobs aqui não muda a pedaleira. Use Gravar na GT-1… para guardar o preset num slot de usuário.",
   "Write to the GT-1": "Gravar na GT-1",
@@ -147,7 +146,6 @@
   "Close": "Fechar",
   "Reading %1…": "Lendo %1…",
   "Could not read %1": "Não foi possível ler %1",
-  "Opened %1 from the GT-1": "%1 aberto da GT-1",
   "Could not create %1": "Não foi possível criar %1",
   "Could not save the backup in %1": "Não foi possível salvar o backup em %1",
   "Backing up %1…": "Fazendo backup do %1…",
@@ -280,5 +278,12 @@
   "Don't save": "Não salvar",
   "Reading the patch on the GT-1…": "Lendo o patch da GT-1…",
   "Could not read the patch on the GT-1": "Não foi possível ler o patch da GT-1",
-  "Loaded \"%1\" from the GT-1": "\"%1\" carregado da GT-1"
+  "Loaded \"%1\" from the GT-1": "\"%1\" carregado da GT-1",
+  "Click a patch to open it in the editor and play it on the GT-1.": "Clique num patch para abrir no editor e tocar na GT-1.",
+  "Switching the GT-1 to %1…": "Trocando a GT-1 para %1…",
+  "Opened %1; the GT-1 is playing it": "%1 aberto; a GT-1 está tocando ele",
+  "Opened %1 in the editor, but the GT-1 did not switch: %2": "%1 aberto no editor, mas a GT-1 não trocou: %2",
+  "The GT-1 did not switch to %1": "a GT-1 não foi para %1",
+  "The GT-1 is playing \"%1\", not %2": "a GT-1 está tocando \"%1\", não %2",
+  "The GT-1 was disconnected": "A GT-1 foi desconectada"
 }

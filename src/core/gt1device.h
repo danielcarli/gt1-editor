@@ -80,6 +80,10 @@ public:
     // reads the slot and compares it with what was accepted. Editor mode is on
     // only for the duration. The caller makes the backup and asks the owner.
     void writeUserPatch(int index, const QByteArray &memory, std::function<void(const WriteResult &)> done);
+    // Switches the unit to user patch index (0 = U01): editor mode on, the
+    // patch number written, then read back with the patch name to check the
+    // unit is on that slot. Stores nothing.
+    void selectUserPatch(int index, std::function<void(bool ok, const QString &error)> done);
     bool isConnected() const { return m_connection && m_state == QLatin1String("connected"); }
 
 signals:
@@ -130,4 +134,5 @@ private:
     int m_userNamesRead = 0;
     bool m_selectPending = false; // a switch was announced; the next name read reports it
     bool m_writing = false;       // writeUserPatch uses the edit buffer
+    bool m_selecting = false;     // selectUserPatch: its own switch is not the player's
 };

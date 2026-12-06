@@ -144,6 +144,11 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - A janela de alterações não salvas (`SaveChangesDialog.qml`) ganhou "Salvar" e o estilo das outras janelas; vale também para abrir arquivo, preset sugerido ou slot.
 - Testes: `loadsThePatchTheUnitSwitchedTo` e `writingIsNotASwitchOfPatch` (o `FakeMidiBackend` ganhou `push()` para mensagens que a pedaleira manda sozinha).
 
+### 2026-12-06 (clicar num slot troca a pedaleira)
+- Clicar num patch de usuário abre no editor e troca a GT-1 para o mesmo slot: modo editor, DT1 `00 01 00 00` = número do slot (fonte S2, "verified"), modo editor desligado. Depois relê o número e o nome tocando agora e só dá certo se baterem com o slot (S1 numera diferente; a checagem pega isso). Não grava nada.
+- O eco da própria troca não conta como troca feita no pedal (`m_selecting`).
+- **Falta confirmar na GT-1 real** e então marcar a escrita de `00 01 00 00` como CONFIRMADA em `docs/protocol/gt1-address-map.md`.
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

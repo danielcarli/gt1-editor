@@ -112,7 +112,7 @@ Flickable {
         Text {
             visible: side.connected
             width: parent.width; wrapMode: Text.Wrap
-            text: pedal.available ? qsTr("Click a patch to open it in the editor.") : qsTr("Reading the patch names…")
+            text: pedal.available ? qsTr("Click a patch to open it in the editor and play it on the GT-1.") : qsTr("Reading the patch names…")
             color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12
         }
         Column {
