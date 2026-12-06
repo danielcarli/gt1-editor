@@ -5,6 +5,7 @@
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
+#include <QQmlEngine>
 #include <QQmlContext>
 #include <QQuickStyle>
 #include <QQuickWindow>
@@ -47,7 +48,7 @@ int main(int argc, char *argv[]) {
     QCommandLineOption tabOption("tab", "Tab to show for --screenshot: editor, presets, setlist, help.", "tab");
     QCommandLineOption offlineOption("offline", "Do not look for the GT-1 (reproducible screenshots).");
     QCommandLineOption setListOption("setlist", "Set list for --screenshot: comma-separated preset ids (not saved).", "ids");
-    QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, setlist, filter:<country>,<genre family>, restore:<backup.bin>.", "dialog");
+    QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, setlist, filter:<country>,<genre family>, help:<category>,<type>, restore:<backup.bin>.", "dialog");
     cli.addOptions({shotOption, sizeOption, selectOption, tabOption, setListOption, dialogOption, offlineOption});
     cli.process(app);
 
@@ -74,6 +75,9 @@ int main(int argc, char *argv[]) {
         setList.add(id);
     library.setLanguage(translator.language());
     QObject::connect(&translator, &Translator::changed, &library, [&] { library.setLanguage(translator.language()); });
+
+    // Help cards draw a type with its own preview patch.
+    qmlRegisterType<PatchModel>("Gt1Editor", 1, 0, "PatchModel");
 
     QQmlApplicationEngine engine;
     QObject::connect(&translator, &Translator::changed, &engine, &QQmlEngine::retranslate);

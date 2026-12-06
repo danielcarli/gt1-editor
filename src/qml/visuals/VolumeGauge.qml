@@ -4,9 +4,11 @@ import ".."
 // Foot volume as a tall level gauge (Navigator "energy level" reference).
 Item {
     id: vol
+    // The patch it shows: the edited one, or a preview (help cards).
+    property var source: patch
     property var block
     readonly property var volumeParam: block.params[0]
-    readonly property int value: { patch.revision; return patch.value(block.id, volumeParam.id) }
+    readonly property int value: { vol.source.revision; return vol.source.value(block.id, volumeParam.id) }
 
     implicitWidth: 420
     implicitHeight: 360
@@ -26,7 +28,7 @@ Item {
                     }
                 }
             }
-            Fader { blockId: vol.block.id; param: vol.volumeParam; trackHeight: 240; ink: Pal.ink; trackColor: "#cfc7b5"; anchors.verticalCenter: parent.verticalCenter }
+            Fader { source: vol.source; blockId: vol.block.id; param: vol.volumeParam; trackHeight: 240; ink: Pal.ink; trackColor: "#cfc7b5"; anchors.verticalCenter: parent.verticalCenter }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 150; horizontalAlignment: Text.AlignRight

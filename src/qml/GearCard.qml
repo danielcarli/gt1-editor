@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
-import "visuals"
 
 // What a type is, in plain words: illustration, the real gear behind it, what
 // it is for and how it sounds, and similar gear. `entry` comes from
@@ -24,12 +23,10 @@ Column {
         original: qsTr("BOSS original")
     })[entry && entry.confidence] || ""
 
-    GearArt {
+    GearPicture {
         visible: card.showArt
-        width: card.width; height: Math.round(card.width * 0.55)
-        spec: card.entry && card.entry.illustration ? card.entry.illustration : ({})
-        caption: card.entry && card.entry.type ? card.entry.type : ""
-        speakers: { const m = /(\d)x\d/.exec(card.entry && card.entry.type || ""); return m ? Number(m[1]) : 0 }
+        width: card.width; height: Math.round(card.width * 0.62)
+        entry: card.entry
     }
     Text {
         width: card.width; wrapMode: Text.WordWrap

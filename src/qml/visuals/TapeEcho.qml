@@ -4,10 +4,12 @@ import ".."
 // Delay as a tape machine (tape panel and Braun reel references).
 Item {
     id: tape
+    // The patch it shows: the edited one, or a preview (help cards).
+    property var source: patch
     property var block
-    readonly property bool on: { patch.revision; return patch.isOn(block.id) }
-    readonly property int time: { patch.revision; return patch.value(block.id, "time") }
-    readonly property int feedback: { patch.revision; return patch.value(block.id, "feedback") }
+    readonly property bool on: { tape.source.revision; return tape.source.isOn(block.id) }
+    readonly property int time: { tape.source.revision; return tape.source.value(block.id, "time") }
+    readonly property int feedback: { tape.source.revision; return tape.source.value(block.id, "feedback") }
 
     implicitWidth: 760
     implicitHeight: 470
@@ -20,7 +22,7 @@ Item {
         Text { x: 26; y: 26; text: "TAPE ECHO"; color: Pal.muted; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 13; font.letterSpacing: 2.6 }
         Row {
             anchors.right: parent.right; anchors.rightMargin: 26; y: 14; spacing: 6
-            Text { text: patch.format(tape.block.id, "time", tape.time); color: Pal.text; font.family: Pal.ui; font.weight: Font.Light; font.pixelSize: 54 }
+            Text { text: tape.source.format(tape.block.id, "time", tape.time); color: Pal.text; font.family: Pal.ui; font.weight: Font.Light; font.pixelSize: 54 }
             Text { text: "ms"; color: theme.accent; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 16; anchors.baseline: parent.children[0].baseline }
         }
 
@@ -91,7 +93,7 @@ Item {
             y: 344; spacing: 46
             Repeater {
                 model: tape.block.params.filter(p => !p.isEnum)
-                Knob { blockId: tape.block.id; param: modelData; size: 76; body: "black"; scaleStyle: "numbers"; ink: "#d8d2c4" }
+                Knob { source: tape.source; blockId: tape.block.id; param: modelData; size: 76; body: "black"; scaleStyle: "numbers"; ink: "#d8d2c4" }
             }
         }
     }

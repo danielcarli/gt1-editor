@@ -4,8 +4,10 @@ import ".."
 // EQ as a response curve over faders (OP-1 EQ tile and soft UI faders).
 Item {
     id: eq
+    // The patch it shows: the edited one, or a preview (help cards).
+    property var source: patch
     property var block
-    readonly property bool on: { patch.revision; return patch.isOn(block.id) }
+    readonly property bool on: { eq.source.revision; return eq.source.isOn(block.id) }
 
     implicitWidth: 720
     implicitHeight: 460
@@ -17,7 +19,7 @@ Item {
         border.color: "#12ffffff"
         Canvas {
             anchors.fill: parent; anchors.margins: 12
-            property int rev: patch.revision
+            property int rev: eq.source.revision
             onRevChanged: requestPaint()
             onPaint: {
                 const ctx = getContext("2d"); ctx.reset()
@@ -25,8 +27,8 @@ Item {
                 ctx.strokeStyle = "#0cffffff"; ctx.lineWidth = 1
                 for (let i = 1; i < 8; i++) { ctx.beginPath(); ctx.moveTo(W / 8 * i, 0); ctx.lineTo(W / 8 * i, H); ctx.stroke() }
                 ctx.strokeStyle = "#30ffffff"; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke(); ctx.setLineDash([])
-                const bands = [["low", 0.12], ["lowMid", 0.38], ["highMid", 0.64], ["high", 0.88]].map(b => ({ x: b[1], g: patch.display(eq.block.id, b[0]) }))
-                const lvl = patch.display(eq.block.id, "level")
+                const bands = [["low", 0.12], ["lowMid", 0.38], ["highMid", 0.64], ["high", 0.88]].map(b => ({ x: b[1], g: eq.source.display(eq.block.id, b[0]) }))
+                const lvl = eq.source.display(eq.block.id, "level")
                 const yOf = g => Math.max(4, Math.min(H - 4, H / 2 - g / 30 * (H / 2 - 12)))
                 const pts = []
                 for (let i = 0; i <= 112; i++) {
@@ -49,7 +51,7 @@ Item {
         y: screen.height + 18; spacing: 64
         Repeater {
             model: eq.block.params.filter(p => !p.isEnum)
-            Fader { blockId: eq.block.id; param: modelData; trackHeight: 170 }
+            Fader { source: eq.source; blockId: eq.block.id; param: modelData; trackHeight: 170 }
         }
     }
 }

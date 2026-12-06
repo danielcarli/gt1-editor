@@ -5,6 +5,8 @@ import ".."
 // on (`look`: illustration spec from src/data/gear.json).
 Item {
     id: amp
+    // The patch it shows: the edited one, or a preview (help cards).
+    property var source: patch
     property var block
     property var look: ({})
     readonly property string name: block.type || "GT-1"
@@ -16,7 +18,7 @@ Item {
     }
     function hex(v) { return v && /^#[0-9a-fA-F]{6}$/.test(v) ? v : "" }
     function light(v) { const n = parseInt(v.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255 > 0.55 }
-    readonly property bool on: { patch.revision; return patch.isOn(block.id) }
+    readonly property bool on: { amp.source.revision; return amp.source.isOn(block.id) }
     readonly property var skins: ({
         tweed: { cab: "#c3a674", cab2: "#b39561", grille: "#4d2e22", dot: "#b5835a", pipe: "#3a2a1f", panel: "#e7ddc7", panel2: "#d9ccb0", ink: "#2a2118", plate: "#f0e6cf", plateInk: "#3b2417", knob: "pointer" },
         black: { cab: "#1e1d1c", cab2: "#191817", grille: "#2b2d30", dot: "#9aa0a6", pipe: "#8d8d8d", panel: "#141414", panel2: "#0e0e0e", ink: "#f2efe8", plate: "#1a1918", plateInk: "#f1ece2", knob: "chrome" },
@@ -115,6 +117,7 @@ Item {
                 Repeater {
                     model: amp.block.params.filter(p => !p.isEnum)
                     Knob {
+                        source: amp.source
                         blockId: amp.block.id; param: modelData
                         size: amp.block.params.filter(p => !p.isEnum).length > 6 ? 82 : 92; body: amp.s.knob; scaleStyle: "numbers"; ink: amp.s.ink
                     }
@@ -140,7 +143,7 @@ Item {
                         Behavior on y { NumberAnimation { duration: 120 } }
                         gradient: Gradient { orientation: Gradient.Horizontal; GradientStop { position: 0; color: "#8d8d8a" } GradientStop { position: 0.5; color: "#f2f2ef" } GradientStop { position: 1; color: "#8d8d8a" } }
                     }
-                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: patch.toggle(amp.block.id) }
+                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: amp.source.toggle(amp.block.id) }
                 }
                 Text { text: "ON"; anchors.horizontalCenter: parent.horizontalCenter; color: amp.s.ink; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 11; font.letterSpacing: 1.8 }
             }

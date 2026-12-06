@@ -5,6 +5,8 @@ import QtQuick
 // scroll, or use the arrow keys; double-click resets.
 FocusScope {
     id: knob
+    // The patch it shows: the edited one, or a preview (help cards).
+    property var source: patch
 
     property string blockId
     property var param: ({ id: "", label: "", min: 0, max: 100, def: 0, unit: "" })
@@ -15,7 +17,7 @@ FocusScope {
     property color accentColor: theme.accent
     property bool showValue: true
 
-    readonly property int value: { patch.revision; return patch.value(blockId, param.id) }
+    readonly property int value: { knob.source.revision; return knob.source.value(blockId, param.id) }
     readonly property real norm: param.max === param.min ? 0 : (value - param.min) / (param.max - param.min)
     readonly property real sweep: 135
     readonly property real angle: -sweep + norm * sweep * 2
@@ -27,7 +29,7 @@ FocusScope {
     Accessible.role: Accessible.Dial
     Accessible.name: param.label
 
-    function step(delta) { patch.setValue(blockId, param.id, value + delta) }
+    function step(delta) { knob.source.setValue(blockId, param.id, value + delta) }
 
     Canvas {
         id: scaleCanvas
@@ -177,7 +179,7 @@ FocusScope {
         anchors.top: labelText.bottom
         anchors.horizontalCenter: parent.horizontalCenter
         visible: knob.showValue
-        text: { const t = patch.format(knob.blockId, knob.param.id, knob.value); return isNaN(Number(t)) || !knob.param.unit || knob.param.unit === "dB" ? t : t + " " + knob.param.unit }
+        text: { const t = knob.source.format(knob.blockId, knob.param.id, knob.value); return isNaN(Number(t)) || !knob.param.unit || knob.param.unit === "dB" ? t : t + " " + knob.param.unit }
         color: knob.ink
         opacity: dragArea.pressed || dragArea.containsMouse || knob.activeFocus ? 1 : 0.6
         font.family: Pal.mono
@@ -196,27 +198,27 @@ FocusScope {
             startY = mouse.y
             startValue = knob.value
             knob.forceActiveFocus()
-            patch.focus(knob.blockId, knob.param.id)
+            knob.source.focus(knob.blockId, knob.param.id)
         }
         onPositionChanged: mouse => {
             if (!pressed) return
             const px = (mouse.modifiers & Qt.ShiftModifier) ? 800 : 220
-            patch.setValue(knob.blockId, knob.param.id, Math.round(startValue + (startY - mouse.y) / px * (knob.param.max - knob.param.min)))
+            knob.source.setValue(knob.blockId, knob.param.id, Math.round(startValue + (startY - mouse.y) / px * (knob.param.max - knob.param.min)))
         }
-        onDoubleClicked: patch.reset(knob.blockId, knob.param.id)
+        onDoubleClicked: knob.source.reset(knob.blockId, knob.param.id)
         onWheel: wheel => {
             const s = Math.max(1, Math.round((knob.param.max - knob.param.min) / 100)) * ((wheel.modifiers & Qt.ShiftModifier) ? 1 : 2)
             knob.step(wheel.angleDelta.y > 0 ? s : -s)
         }
     }
 
-    onActiveFocusChanged: if (activeFocus) patch.focus(blockId, param.id)
+    onActiveFocusChanged: if (activeFocus) knob.source.focus(blockId, param.id)
     Keys.onPressed: event => {
         const s = Math.max(1, Math.round((param.max - param.min) / 100)) * ((event.modifiers & Qt.ShiftModifier) ? 10 : 1)
         if (event.key === Qt.Key_Up || event.key === Qt.Key_Right) step(s)
         else if (event.key === Qt.Key_Down || event.key === Qt.Key_Left) step(-s)
-        else if (event.key === Qt.Key_Home) patch.setValue(blockId, param.id, param.min)
-        else if (event.key === Qt.Key_End) patch.setValue(blockId, param.id, param.max)
+        else if (event.key === Qt.Key_Home) knob.source.setValue(blockId, param.id, param.min)
+        else if (event.key === Qt.Key_End) knob.source.setValue(blockId, param.id, param.max)
         else return
         event.accepted = true
     }

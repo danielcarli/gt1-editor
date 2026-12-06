@@ -4,12 +4,14 @@ import ".."
 // Reverb tail as a dot-matrix decay plot (OP-1 "REV" tile reference).
 Item {
     id: rev
+    // The patch it shows: the edited one, or a preview (help cards).
+    property var source: patch
     property var block
-    readonly property bool on: { patch.revision; return patch.isOn(block.id) }
-    readonly property int time: { patch.revision; return patch.value(block.id, "time") }
-    readonly property int preDelay: { patch.revision; return patch.value(block.id, "preDelay") }
-    readonly property int tone: { patch.revision; return patch.value(block.id, "tone") }
-    readonly property int level: { patch.revision; return patch.value(block.id, "level") }
+    readonly property bool on: { rev.source.revision; return rev.source.isOn(block.id) }
+    readonly property int time: { rev.source.revision; return rev.source.value(block.id, "time") }
+    readonly property int preDelay: { rev.source.revision; return rev.source.value(block.id, "preDelay") }
+    readonly property int tone: { rev.source.revision; return rev.source.value(block.id, "tone") }
+    readonly property int level: { rev.source.revision; return rev.source.value(block.id, "level") }
 
     implicitWidth: 640
     implicitHeight: 420
@@ -57,7 +59,7 @@ Item {
         y: screen.height + 20; spacing: 28
         Repeater {
             model: rev.block.params.filter(p => !p.isEnum)
-            Knob { blockId: rev.block.id; param: modelData; size: 76; body: "cream"; scaleStyle: "arc"; ink: Pal.text }
+            Knob { source: rev.source; blockId: rev.block.id; param: modelData; size: 76; body: "cream"; scaleStyle: "arc"; ink: Pal.text }
         }
     }
 }

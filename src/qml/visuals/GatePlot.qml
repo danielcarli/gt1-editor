@@ -4,10 +4,12 @@ import ".."
 // Noise suppressor as a transfer curve (input level against output).
 Item {
     id: gate
+    // The patch it shows: the edited one, or a preview (help cards).
+    property var source: patch
     property var block
-    readonly property bool on: { patch.revision; return patch.isOn(block.id) }
-    readonly property int threshold: { patch.revision; return patch.value(block.id, "threshold") }
-    readonly property int release: { patch.revision; return patch.value(block.id, "release") }
+    readonly property bool on: { gate.source.revision; return gate.source.isOn(block.id) }
+    readonly property int threshold: { gate.source.revision; return gate.source.value(block.id, "threshold") }
+    readonly property int release: { gate.source.revision; return gate.source.value(block.id, "release") }
 
     implicitWidth: 520
     implicitHeight: 330
@@ -46,7 +48,7 @@ Item {
         spacing: 18
         Repeater {
             model: gate.block.params.filter(p => !p.isEnum)
-            Knob { blockId: gate.block.id; param: modelData; size: 96; body: "black"; scaleStyle: "segments"; ink: theme.accent }
+            Knob { source: gate.source; blockId: gate.block.id; param: modelData; size: 96; body: "black"; scaleStyle: "segments"; ink: theme.accent }
         }
     }
 }

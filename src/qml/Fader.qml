@@ -3,13 +3,15 @@ import QtQuick
 // Vertical fader (soft UI kit / Braun), used by EQ and volume.
 FocusScope {
     id: fader
+    // The patch it shows: the edited one, or a preview (help cards).
+    property var source: patch
     property string blockId
     property var param: ({ id: "", label: "", min: 0, max: 100, def: 0, unit: "" })
     property real trackHeight: 170
     property color ink: Pal.text
     property color trackColor: "#2c2a27"
 
-    readonly property int value: { patch.revision; return patch.value(blockId, param.id) }
+    readonly property int value: { fader.source.revision; return fader.source.value(blockId, param.id) }
     readonly property real norm: (value - param.min) / (param.max - param.min)
     readonly property bool bipolar: param.min < 0
     readonly property real zero: bipolar ? (0 - param.min) / (param.max - param.min) : 0
@@ -57,11 +59,11 @@ FocusScope {
             cursorShape: Qt.SizeVerCursor
             function setFrom(y) {
                 const p = Math.min(1, Math.max(0, 1 - (y - 14) / track.height))
-                patch.setValue(fader.blockId, fader.param.id, Math.round(fader.param.min + p * (fader.param.max - fader.param.min)))
+                fader.source.setValue(fader.blockId, fader.param.id, Math.round(fader.param.min + p * (fader.param.max - fader.param.min)))
             }
             onPressed: mouse => { fader.forceActiveFocus(); setFrom(mouse.y) }
             onPositionChanged: mouse => { if (pressed) setFrom(mouse.y) }
-            onDoubleClicked: patch.reset(fader.blockId, fader.param.id)
+            onDoubleClicked: fader.source.reset(fader.blockId, fader.param.id)
         }
     }
     Text {
@@ -76,14 +78,14 @@ FocusScope {
     Text {
         anchors.top: lbl.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        text: { const t = patch.format(fader.blockId, fader.param.id, fader.value); return isNaN(Number(t)) || !fader.param.unit ? t : t + " " + fader.param.unit }
+        text: { const t = fader.source.format(fader.blockId, fader.param.id, fader.value); return isNaN(Number(t)) || !fader.param.unit ? t : t + " " + fader.param.unit }
         color: fader.ink; opacity: 0.7
         font.family: Pal.mono; font.pixelSize: 11
     }
-    onActiveFocusChanged: if (activeFocus) patch.focus(blockId, param.id)
+    onActiveFocusChanged: if (activeFocus) fader.source.focus(blockId, param.id)
     Keys.onPressed: event => {
-        if (event.key === Qt.Key_Up) patch.setValue(blockId, param.id, value + 1)
-        else if (event.key === Qt.Key_Down) patch.setValue(blockId, param.id, value - 1)
+        if (event.key === Qt.Key_Up) fader.source.setValue(blockId, param.id, value + 1)
+        else if (event.key === Qt.Key_Down) fader.source.setValue(blockId, param.id, value - 1)
         else return
         event.accepted = true
     }

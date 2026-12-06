@@ -150,11 +150,9 @@ Item {
                         border.color: current ? Pal.cream : Pal.lineSoft
                         HoverHandler { id: cardHover }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.selected = modelData }
-                        GearArt {
+                        GearPicture {
                             x: 10; y: 10; width: parent.width - 20; height: 100
-                            spec: modelData.illustration || ({})
-                            caption: modelData.type
-                            speakers: { const m = /(\d)x\d/.exec(modelData.type || ""); return m ? Number(m[1]) : 0 }
+                            entry: modelData
                         }
                         Column {
                             x: 14; y: 116; width: parent.width - 28; spacing: 2

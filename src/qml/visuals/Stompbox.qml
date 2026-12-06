@@ -5,9 +5,11 @@ import ".."
 // boutique pedal references).
 Item {
     id: stomp
+    // The patch it shows: the edited one, or a preview (help cards).
+    property var source: patch
     property var block
     property var look: ({})  // illustration spec of the current type (src/data/gear.json)
-    readonly property bool on: { patch.revision; return patch.isOn(block.id) }
+    readonly property bool on: { stomp.source.revision; return stomp.source.isOn(block.id) }
     readonly property var knobs: block.params.filter(p => !p.isEnum)
     function hex(v) { return v && /^#[0-9a-fA-F]{6}$/.test(v) ? v : "" }
     // c is a QML color (components 0..1).
@@ -54,7 +56,7 @@ Item {
             rowSpacing: 6
             Repeater {
                 model: stomp.knobs
-                Knob { blockId: stomp.block.id; param: modelData; size: stomp.knobs.length > 6 ? 70 : 78; body: "accent"; scaleStyle: "ticks"; accentColor: stomp.accent; ink: stomp.ink }
+                Knob { source: stomp.source; blockId: stomp.block.id; param: modelData; size: stomp.knobs.length > 6 ? 70 : 78; body: "accent"; scaleStyle: "ticks"; accentColor: stomp.accent; ink: stomp.ink }
             }
         }
 
@@ -85,7 +87,7 @@ Item {
                 gradient: Gradient { GradientStop { position: 0; color: "#ffffff" } GradientStop { position: 0.5; color: "#bdbcb8" } GradientStop { position: 1; color: "#6d6c68" } }
                 border.color: "#8a8985"; border.width: 2
             }
-            MouseArea { id: footArea; anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: patch.toggle(stomp.block.id) }
+            MouseArea { id: footArea; anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: stomp.source.toggle(stomp.block.id) }
         }
     }
 }

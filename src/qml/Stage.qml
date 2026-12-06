@@ -85,21 +85,12 @@ Rectangle {
         anchors.fill: parent
         anchors.topMargin: (enumRow.visible ? enumRow.y + enumRow.height : header.y + header.height) + 10
         anchors.margins: 14
-        Loader {
+        BlockVisual {
             id: loader
             anchors.centerIn: parent
-            readonly property real natW: item ? item.implicitWidth : 1
-            readonly property real natH: item ? item.implicitHeight : 1
-            scale: Math.max(0.3, Math.min(1, body.width / natW, body.height / natH))
-            sourceComponent: ({ amp: ampC, stomp: stompC, tape: tapeC, reverb: revC, eq: eqC, gate: gateC, volume: volC })[stage.block.visual]
+            scale: Math.max(0.3, Math.min(1, body.width / naturalWidth, body.height / naturalHeight))
+            block: stage.block
+            look: stage.help.illustration || ({})
         }
     }
-
-    Component { id: ampC; AmpHead { block: stage.block; look: stage.help.illustration || ({}) } }
-    Component { id: stompC; Stompbox { block: stage.block; look: stage.help.illustration || ({}) } }
-    Component { id: tapeC; TapeEcho { block: stage.block } }
-    Component { id: revC; ReverbMatrix { block: stage.block } }
-    Component { id: eqC; EqCurve { block: stage.block } }
-    Component { id: gateC; GatePlot { block: stage.block } }
-    Component { id: volC; VolumeGauge { block: stage.block } }
 }

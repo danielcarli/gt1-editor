@@ -12,6 +12,7 @@
         <file>qml/HelpPage.qml</file>
         <file>qml/HelpButton.qml</file>
         <file>qml/GearCard.qml</file>
+        <file>qml/GearPicture.qml</file>
         <file>qml/EnumPicker.qml</file>
         <file>qml/Knob.qml</file>
         <file>qml/Main.qml</file>
@@ -24,6 +25,7 @@
         <file>qml/ToolTipText.qml</file>
         <file>qml/qmldir</file>
         <file>qml/visuals/AmpHead.qml</file>
+        <file>qml/visuals/BlockVisual.qml</file>
         <file>qml/visuals/EqCurve.qml</file>
         <file>qml/visuals/GatePlot.qml</file>
         <file>qml/visuals/GearArt.qml</file>
