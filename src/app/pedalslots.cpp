@@ -78,6 +78,21 @@ void PedalSlots::open(int index) {
     });
 }
 
+void PedalSlots::openCurrent() {
+    if (m_busy || !m_device->isConnected())
+        return;
+    setStatus(tr("Reading the patch on the GT-1…"), true);
+    m_device->readPatch(gt1::TempPatch, false, [this](bool ok, const QByteArray &memory) {
+        const auto patch = ok ? gt1::Patch::fromMemory(memory) : std::nullopt;
+        if (!patch) {
+            setStatus(tr("Could not read the patch on the GT-1"), false, true);
+            return;
+        }
+        m_patch->loadPatch(*patch);
+        setStatus(tr("Loaded \"%1\" from the GT-1").arg(patch->name()), false);
+    });
+}
+
 // Two files per backup: the .tsl opens in the editor (and in BOSS TONE STUDIO);
 // the .bin keeps every byte of the slot, including ones the editor does not know.
 QString PedalSlots::saveBackup(int index, const QByteArray &memory, QString *error) {

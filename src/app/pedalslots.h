@@ -54,6 +54,8 @@ public:
 
     Q_INVOKABLE QString label(int index) const;
     Q_INVOKABLE void open(int index);
+    // Loads the patch the GT-1 is playing now (its edit buffer) into the editor.
+    Q_INVOKABLE void openCurrent();
     Q_INVOKABLE void write(int index);
     // A backup file (.bin, or the .tsl next to it): {ok, index, label, name, file, error}.
     Q_INVOKABLE QVariantMap inspectBackup(const QUrl &url) const;

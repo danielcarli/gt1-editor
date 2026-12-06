@@ -38,8 +38,6 @@
   "GT-1 presets (*.tsl)": "GT-1-Presets (*.tsl)",
   "All files (*)": "Alle Dateien (*)",
   "Save preset": "Preset speichern",
-  "Discard changes?": "Änderungen verwerfen?",
-  "The preset \"%1\" has unsaved changes.": "Das Preset „%1“ hat ungespeicherte Änderungen.",
   "Editor": "Editor",
   "Presets": "Presets",
   "Suggested presets": "Preset-Vorschläge",
@@ -274,5 +272,13 @@
   "The installer did not start.": "Das Installationsprogramm ist nicht gestartet.",
   "Could not ask for the administrator password (pkexec is missing).": "Das Administratorpasswort kann nicht abgefragt werden (pkexec fehlt).",
   "The administrator password was not given.": "Das Administratorpasswort wurde nicht eingegeben.",
-  "The installation failed.": "Die Installation ist fehlgeschlagen."
+  "The installation failed.": "Die Installation ist fehlgeschlagen.",
+  "Load the patch from the GT-1?": "Patch aus der GT-1 laden?",
+  "Save changes?": "Änderungen speichern?",
+  "The GT-1 switched to \"%1\".": "Die GT-1 hat zu „%1“ gewechselt.",
+  "The preset \"%1\" has unsaved changes. Save them first?": "Das Preset „%1“ hat ungespeicherte Änderungen. Zuerst speichern?",
+  "Don't save": "Nicht speichern",
+  "Reading the patch on the GT-1…": "Patch der GT-1 wird gelesen…",
+  "Could not read the patch on the GT-1": "Patch der GT-1 konnte nicht gelesen werden",
+  "Loaded \"%1\" from the GT-1": "„%1“ aus der GT-1 geladen"
 }

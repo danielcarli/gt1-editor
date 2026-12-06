@@ -21,6 +21,7 @@
         <file>qml/Pal.qml</file>
         <file>qml/Readout.qml</file>
         <file>qml/SectionLabel.qml</file>
+        <file>qml/SaveChangesDialog.qml</file>
         <file>qml/Sidebar.qml</file>
         <file>qml/Stage.qml</file>
         <file>qml/ToolTipText.qml</file>

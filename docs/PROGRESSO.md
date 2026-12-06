@@ -138,6 +138,12 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - README reescrito com a origem do projeto, destaques e objetivo (outros modelos BOSS dependem de acesso ao equipamento), em português (`README.md`) e em `README.en/fr/de/es/it.md`, com links entre eles.
 - Prints em cada idioma em `docs/screenshots/<idioma>/`, gerados por `bin/screenshots` (`--language` novo no modo de screenshot; repertório e filtro com músicas do país de cada idioma).
 
+### 2026-12-06 (trocar de patch na pedaleira)
+- Trocar o patch na GT-1 carrega esse patch no editor. Com alterações não salvas, o editor pergunta antes: Salvar (depois carrega), Não salvar ou Cancelar.
+- `Gt1Device::patchSelected()` sai num Program Change, no número do patch em modo editor ou num nome novo visto pelo polling. Não sai enquanto o editor grava (`m_writing`), porque a gravação passa pelo buffer de edição. `PedalSlots::openCurrent()` lê o buffer de edição (TEMP).
+- A janela de alterações não salvas (`SaveChangesDialog.qml`) ganhou "Salvar" e o estilo das outras janelas; vale também para abrir arquivo, preset sugerido ou slot.
+- Testes: `loadsThePatchTheUnitSwitchedTo` e `writingIsNotASwitchOfPatch` (o `FakeMidiBackend` ganhou `push()` para mensagens que a pedaleira manda sozinha).
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

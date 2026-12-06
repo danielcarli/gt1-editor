@@ -85,6 +85,9 @@ public:
 signals:
     void changed();
     void userNamesChanged();
+    // The patch on the unit was switched (a Program Change, the patch number
+    // in editor mode, or a new name seen while polling). Not while writing.
+    void patchSelected();
 
 private:
     struct Request {
@@ -125,4 +128,6 @@ private:
     QString m_patchName, m_deviceId, m_family, m_firmware, m_error;
     QStringList m_userNames;
     int m_userNamesRead = 0;
+    bool m_selectPending = false; // a switch was announced; the next name read reports it
+    bool m_writing = false;       // writeUserPatch uses the edit buffer
 };

@@ -112,6 +112,8 @@ void Gt1Device::connectTo(const MidiPortInfo &port) {
 
 void Gt1Device::disconnectPort() {
     ++m_generation;
+    m_writing = false;
+    m_selectPending = false;
     m_pollTimer.stop();
     m_timeoutTimer.stop();
     m_gapTimer.stop();
@@ -150,14 +152,19 @@ void Gt1Device::readPatchName(bool background) {
     // Skip a poll while another poll is still waiting, so they never pile up.
     if (background && (m_current || !m_queue.empty()))
         return;
-    readData(gt1::TempPatchName, gt1::PatchNameSize, background, [this](bool ok, const QByteArray &data) {
+    readData(gt1::TempPatchName, gt1::PatchNameSize, background, [this, background](bool ok, const QByteArray &data) {
         if (!ok)
             return;
         const QString name = ascii(data).trimmed();
-        if (name != m_patchName) {
+        const bool renamed = name != m_patchName;
+        if (renamed) {
             m_patchName = name;
             emit changed();
         }
+        const bool selected = m_selectPending || (background && renamed);
+        m_selectPending = false;
+        if (selected && !m_writing)
+            emit patchSelected();
     });
 }
 
@@ -237,6 +244,12 @@ void Gt1Device::sendDT1(const Address &address, const QByteArray &data) {
 }
 
 void Gt1Device::writeUserPatch(int index, const QByteArray &memory, std::function<void(const WriteResult &)> done) {
+    // The edit buffer changes while writing: that is not the user switching patch.
+    m_writing = true;
+    done = [this, report = std::move(done)](const WriteResult &result) {
+        m_writing = false;
+        report(result);
+    };
     const auto fail = [done](const QString &error, QList<int> adjusted = {}) {
         done({false, error, std::move(adjusted)});
     };
@@ -362,9 +375,12 @@ void Gt1Device::onMessage(const QByteArray &message) {
     // A Program Change, or the patch number the unit sends in editor mode,
     // means the patch changed: read the name now.
     if (!message.isEmpty() && (quint8(message[0]) & 0xf0) == 0xc0) {
+        m_selectPending = !m_writing;
         readPatchName(false);
         return;
     }
-    if (const auto m = parse(message, gt1::ModelId); m && m->command == CmdDT1 && m->address == Address{0x00, 0x01, 0x00, 0x00})
+    if (const auto m = parse(message, gt1::ModelId); m && m->command == CmdDT1 && m->address == Address{0x00, 0x01, 0x00, 0x00}) {
+        m_selectPending = !m_writing;
         readPatchName(false);
+    }
 }

@@ -432,6 +432,47 @@ private slots:
         QVERIFY(gt1.dt1.isEmpty());
     }
 
+    void loadsThePatchTheUnitSwitchedTo() {
+        FakeGt1 gt1(u01());
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        PatchModel model;
+        PedalSlots pedal(&device, &model);
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QSignalSpy selected(&device, &Gt1Device::patchSelected);
+
+        // The player picks U05 on the unit: it sends a Program Change.
+        gt1.temp = gt1.user[4];
+        midi.push(QByteArray::fromHex("C004"));
+        QTRY_COMPARE_WITH_TIMEOUT(selected.size(), 1, 5000);
+        QCOMPARE(device.patchName(), QString("SLOT 5"));
+
+        pedal.openCurrent();
+        QTRY_COMPARE_WITH_TIMEOUT(model.name(), QString("SLOT 5"), 5000);
+        QVERIFY(!model.dirty());
+        QVERIFY(gt1.dt1.isEmpty());
+    }
+
+    void writingIsNotASwitchOfPatch() {
+        QTemporaryDir dir;
+        FakeGt1 gt1(u01());
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        PatchModel model;
+        model.loadRecipe(QVariantMap{{"patchName", "SATISFACTION"}, {"chain", QVariantList{QVariantMap{{"block", "od_ds"}, {"type", "RAT"}}}}});
+        PedalSlots pedal(&device, &model);
+        pedal.setBackupFolder(dir.path());
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QSignalSpy selected(&device, &Gt1Device::patchSelected);
+        QSignalSpy written(&pedal, &PedalSlots::written);
+        pedal.write(11);
+        QTRY_COMPARE_WITH_TIMEOUT(written.size(), 1, 10000);
+        QTest::qWait(300); // a few background polls after the write
+        QCOMPARE(selected.size(), 0);
+    }
+
     void writesAUserPatchWithABackup() {
         QTemporaryDir dir;
         FakeGt1 gt1(u01());

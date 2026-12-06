@@ -23,3 +23,4 @@
 - [x] Top 10 de guitarra da França, Alemanha, Espanha e Itália no catálogo de presets
 - [ ] Ouvir e ajustar na pedaleira as receitas dos 180 presets novos (quase todas montadas de ouvido)
 - [ ] Testar a atualização pelo app depois da v0.3.1 (Windows, .deb, .rpm, macOS); conferir se os pacotes Linux levam o plugin TLS do Qt
+- [ ] Confirmar na GT-1 real que trocar de patch no pedal carrega o patch no editor (com e sem o PC OUT ligado)

@@ -25,15 +25,37 @@ ApplicationWindow {
     readonly property bool typing: activeFocusItem !== null && activeFocusItem.hasOwnProperty("cursorPosition")
 
     // Runs `action` now, or after the user agrees to drop unsaved changes.
+    // Runs an action that replaces the edited preset; with unsaved changes it
+    // first asks to save them. `fromPedal`: the GT-1 switched patch.
     property var pendingAction: null
-    function guarded(action) {
+    property bool pendingFromPedal: false
+    property var afterSave: null
+    function guarded(action, fromPedal) {
         if (!patch.dirty) { action(); return }
         pendingAction = action
-        discardDialog.open()
+        pendingFromPedal = !!fromPedal
+        if (!discardDialog.opened) discardDialog.open()
     }
-    function savePatch() {
-        if (patch.fileUrl.toString() !== "") patch.saveFile(patch.fileUrl)
-        else saveDialog.open()
+    function runPending() {
+        const a = pendingAction; pendingAction = null
+        if (a) a()
+    }
+    function savePatch(then) {
+        afterSave = then || null
+        if (patch.fileUrl.toString() !== "") {
+            if (patch.saveFile(patch.fileUrl) && afterSave) afterSave()
+            afterSave = null
+        } else {
+            saveDialog.open()
+        }
+    }
+    // Switching patch on the GT-1 loads it into the editor.
+    Connections {
+        target: device
+        function onPatchSelected() {
+            if (pedal.busy || saveDialog.visible) return
+            win.guarded(() => pedal.openCurrent(), true)
+        }
     }
 
     readonly property var stateText: ({
@@ -91,7 +113,8 @@ ApplicationWindow {
         defaultSuffix: "tsl"
         currentFile: patch.fileUrl.toString() !== "" ? patch.fileUrl : ""
         nameFilters: [qsTr("GT-1 presets (*.tsl)")]
-        onAccepted: patch.saveFile(selectedFile)
+        onAccepted: { if (patch.saveFile(selectedFile) && win.afterSave) win.afterSave(); win.afterSave = null }
+        onRejected: win.afterSave = null
     }
     UpdatePopup {
         id: updatePopup
@@ -117,21 +140,19 @@ ApplicationWindow {
         if (dialog.startsWith("filter:")) { const f = dialog.slice(7).split(","); win.tab = "presets"; presetsPage.region = f[0] || ""; presetsPage.family = f[1] || "" }
         if (dialog === "names") { win.tab = "help"; helpPage.category = "names" }
         if (dialog === "update") updatePopup.open()
+        if (dialog === "pedalswitch") { patch.setValue("preamp", "gain", 80); win.guarded(() => pedal.openCurrent(), true) }
         if (dialog.startsWith("help:")) {
             const h = dialog.slice(5).split(","); win.tab = "help"; helpPage.category = h[0]
             if (h[1]) Qt.callLater(() => helpPage.selected = helpPage.shown.find(e => e.type === h[1]) || helpPage.selected)
         }
         if (dialog.startsWith("restore:")) writeDialog.beginRestore("file://" + dialog.slice(8))
     }
-    Dialog {
+    SaveChangesDialog {
         id: discardDialog
-        anchors.centerIn: parent
-        modal: true
-        title: qsTr("Discard changes?")
-        Label { width: 360; text: qsTr("The preset \"%1\" has unsaved changes.").arg(patch.name); wrapMode: Text.WordWrap }
-        standardButtons: Dialog.Discard | Dialog.Cancel
-        onDiscarded: { close(); const a = win.pendingAction; win.pendingAction = null; if (a) a() }
-        onRejected: win.pendingAction = null
+        fromPedal: win.pendingFromPedal
+        onSaveChosen: win.savePatch(() => win.runPending())
+        onDiscardChosen: win.runPending()
+        onCancelChosen: win.pendingAction = null
     }
 
     Item {

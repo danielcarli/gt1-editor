@@ -18,13 +18,25 @@ public:
     QList<MidiPortInfo> listPorts() override { return ports; }
 
     std::unique_ptr<MidiConnection> open(const MidiPortInfo &port) override {
-        return std::make_unique<Connection>(this, port);
+        auto connection = std::make_unique<Connection>(this, port);
+        m_open = connection.get();
+        return connection;
+    }
+
+    // A message the unit sends on its own (a Program Change, for example).
+    void push(const QByteArray &message) {
+        if (m_open)
+            QTimer::singleShot(1, m_open, [c = m_open, message] { emit c->messageReceived(message); });
     }
 
 private:
     class Connection : public MidiConnection {
     public:
         Connection(FakeMidiBackend *backend, MidiPortInfo port) : m_backend(backend), m_port(std::move(port)) {}
+        ~Connection() override {
+            if (m_backend->m_open == this)
+                m_backend->m_open = nullptr;
+        }
         MidiPortInfo port() const override { return m_port; }
         void send(const QByteArray &message) override {
             m_backend->sent.append(message);
@@ -38,4 +50,5 @@ private:
     };
 
     Responder m_responder;
+    Connection *m_open = nullptr;
 };
