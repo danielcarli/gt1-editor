@@ -135,7 +135,7 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - Os logs do QML vão para o journald; para ver no terminal use `QT_FORCE_STDERR_LOGGING=1`.
 
 ### 2026-12-06 (README em 6 idiomas)
-- README reescrito com a origem do projeto, destaques e objetivo (outros modelos BOSS dependem de acesso ao equipamento), em português (`README.md`) e em `README.en/fr/de/es/it.md`, com links entre eles.
+- README reescrito com a origem do projeto, destaques e objetivo (outros modelos BOSS dependem de acesso ao equipamento), em `README.md` (inglês, o padrão no GitHub), `README.pt-BR.md` e `README.fr/de/es/it.md`, com links entre eles.
 - Prints em cada idioma em `docs/screenshots/<idioma>/`, gerados por `bin/screenshots` (`--language` novo no modo de screenshot; repertório e filtro com músicas do país de cada idioma).
 
 ### 2026-12-06 (trocar de patch na pedaleira)

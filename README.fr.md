@@ -1,6 +1,6 @@
 # GT-1 Editor
 
-[Português](README.md) · [English](README.en.md) · **Français** · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md)
+[Português](README.pt-BR.md) · [English](README.md) · **Français** · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md)
 
 ### L'éditeur que votre BOSS GT-1 méritait : clair, rapide et sur n'importe quel ordinateur.
 

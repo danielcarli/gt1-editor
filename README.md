@@ -1,146 +1,132 @@
 # GT-1 Editor
 
-**Português** · [English](README.en.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md)
+[Português](README.pt-BR.md) · **English** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md)
 
-### O editor que a sua BOSS GT-1 merecia: claro, rápido e em qualquer computador.
+### The editor your BOSS GT-1 deserved: clear, fast, and on any computer.
 
-Monte timbres arrastando blocos, veja cada efeito desenhado como o pedal de verdade e leve para a pedaleira os timbres de **224 músicas famosas**, prontos para tocar. Roda no **Windows, macOS e Linux**. É livre e gratuito.
+Build tones by dragging blocks, see every effect drawn like the real pedal, and send the tones of **224 famous songs** to the pedal, ready to play. Runs on **Windows, macOS and Linux**. Free and open source.
 
-![Editor: cadeia de sinal e amplificador](docs/screenshots/pt-BR/01-editor.png)
+![Editor: signal chain and amp](docs/screenshots/en/01-editor.png)
 
-> Projeto independente e **não oficial**, sem ligação com a BOSS ou a Roland. Versão 0.3, em teste: faça backup dos seus patches antes de gravar na pedaleira (o editor também faz).
+> An independent, **unofficial** project, not affiliated with BOSS or Roland. Version 0.3, in testing: back up your patches before writing to the pedal (the editor does too).
 
-## Por que este projeto existe
+## Why this project exists
 
-O GT-1 Editor nasceu de uma necessidade pessoal. Sou designer, guitarrista e cientista da computação, e a GT-1 é uma ótima pedaleira: pequena, com som de verdade e muitos recursos. O software que vem com ela não acompanha. Na minha experiência, ele só rodava no Windows, era lento e tinha uma interface confusa, e editar um timbre virava uma tarefa difícil.
+GT-1 Editor started as a personal need. I am a designer, a guitarist and a computer scientist, and the GT-1 is a great pedal: small, with real sound and plenty of features. The software that comes with it falls behind. In my experience it only ran on Windows, it was slow, and the interface was confusing, so editing a tone became a chore.
 
-Então juntei as três coisas que eu faço: **design** para uma interface clara, **guitarra** para saber o que importa na hora de tocar e **computação** para fazer tudo funcionar direito em qualquer sistema.
+So I put my three trades together: **design** for a clear interface, **guitar** to know what matters when you play, and **computer science** to make it all work well on any system.
 
-Outro ponto que fazia falta: saber **como montar o timbre de uma música**. Por isso o editor vem com uma biblioteca de músicas que mostra, bloco por bloco, como configurar a cadeia de sinal para chegar perto do som original.
+Something else was missing too: knowing **how to build the tone of a song**. That is why the editor comes with a song library that shows, block by block, how to set up the signal chain to get close to the original sound.
 
-## Destaques
+## Highlights
 
-- 🖥️ **Funciona em qualquer computador.** Windows, macOS e Linux, com instalador e pacotes prontos.
-- 🎛️ **Interface clara e rápida.** A cadeia de sinal fica à vista, e você arrasta para mudar a ordem e liga ou desliga cada bloco com um clique. Cada amp e pedal é desenhado como o equipamento de verdade, com knobs que você gira com o mouse.
-- 🎸 **224 timbres de músicas famosas.** O top 100 mundial, o top 40 do Brasil e o top 10 da França, Alemanha, Espanha e Itália, além de 44 clássicos. Cada um traz o equipamento original, a cadeia montada na GT-1 e dicas de como tocar.
-- 🎤 **Repertório do show.** Escolha até 99 músicas, coloque na ordem do show e grave tudo na pedaleira de uma vez.
-- 🛟 **Seguro.** O editor faz backup de cada slot antes de gravar e confere depois. Qualquer slot pode ser restaurado.
-- 📖 **Ajuda ilustrada.** Explica cada um dos 108 amps e efeitos e mostra o equipamento real em que cada um se inspira.
-- 🌍 **6 idiomas.** Português, inglês, francês, alemão, espanhol e italiano.
-- 🔄 **Atualiza com um clique.** Clique na versão, no canto inferior direito, para buscar e instalar a versão nova.
-- 💚 **Livre e gratuito.** Código aberto (GPL-3.0).
+- 🖥️ **Runs on any computer.** Windows, macOS and Linux, with a ready installer and packages.
+- 🎛️ **Clear, fast interface.** The signal chain is always in view: drag to reorder, click to switch a block on or off. Every amp and pedal is drawn like the real gear, with knobs you turn with the mouse.
+- 🎸 **224 tones from famous songs.** The world top 100, the Brazil top 40, the top 10 from France, Germany, Spain and Italy, and 44 classics. Each one comes with the original gear, the chain built on the GT-1 and playing tips.
+- 🎤 **Set list for your show.** Pick up to 99 songs, put them in show order and write them all to the pedal at once.
+- 🛟 **Safe.** Every slot is backed up before it is written and read back afterwards. Any slot can be restored.
+- 📖 **Illustrated help.** Every one of the 108 amps and effects explained, with the real gear it is modelled on.
+- 🌍 **6 languages.** Portuguese, English, French, German, Spanish and Italian.
+- 🔄 **One-click updates.** Click the version in the bottom-right corner to find and install the new one.
+- 💚 **Free and open source.** GPL-3.0.
 
-## O objetivo
+## The goal
 
-**Dar a quem toca guitarra um editor moderno, bonito e fácil para as pedaleiras BOSS, em qualquer sistema.**
+**To give guitarists a modern, good-looking and easy editor for BOSS pedals, on any system.**
 
-A GT-1 é a primeira. A ideia é atender outros modelos da BOSS, mas cada pedaleira precisa ser testada no equipamento de verdade antes, porque o editor grava na memória dela. **Se você tem outra pedaleira BOSS e quer ajudar** (emprestando, testando ou mandando capturas MIDI), abra uma [issue](https://github.com/danielcarli/gt1-editor/issues).
+The GT-1 is the first. The idea is to support other BOSS models as well, but each pedal has to be tested on the real hardware first, because the editor writes to its memory. **If you own another BOSS pedal and want to help** (by lending it, testing, or sending MIDI captures), open an [issue](https://github.com/danielcarli/gt1-editor/issues).
 
-## Instalar
+## Install
 
-Baixe da [última versão](https://github.com/danielcarli/gt1-editor/releases/latest) ou use os comandos abaixo. Os links passam a funcionar quando a primeira versão for publicada. Até lá, os pacotes de cada commit ficam nos artefatos do [CI](https://github.com/danielcarli/gt1-editor/actions).
+Download the [latest release](https://github.com/danielcarli/gt1-editor/releases/latest) or use the commands below. The links work once the first release is published. Until then, the packages of every commit are in the [CI](https://github.com/danielcarli/gt1-editor/actions) artifacts.
 
-| Sistema | Como instalar |
+| System | How to install |
 |---|---|
-| **Windows** 10/11 | Baixe e rode o [instalador](https://github.com/danielcarli/gt1-editor/releases/latest/download/gt1-editor-windows-x64-setup.exe). Sem instalar: [.zip](https://github.com/danielcarli/gt1-editor/releases/latest/download/gt1-editor-windows-x64.zip). |
+| **Windows** 10/11 | Download and run the [installer](https://github.com/danielcarli/gt1-editor/releases/latest/download/gt1-editor-windows-x64-setup.exe). Without installing: [.zip](https://github.com/danielcarli/gt1-editor/releases/latest/download/gt1-editor-windows-x64.zip). |
 | **Ubuntu, Debian, Mint, Pop!_OS** | `wget https://github.com/danielcarli/gt1-editor/releases/latest/download/gt1-editor-linux-amd64.deb && sudo apt install ./gt1-editor-linux-amd64.deb` |
 | **Fedora** | `sudo dnf install https://github.com/danielcarli/gt1-editor/releases/latest/download/gt1-editor-linux-x86_64.rpm` |
 | **openSUSE** | `sudo zypper install --allow-unsigned-rpm https://github.com/danielcarli/gt1-editor/releases/latest/download/gt1-editor-linux-x86_64.rpm` |
-| **Arch, Manjaro, Omarchy** | `yay -S gt1-editor` (AUR, quando publicado; até lá: `git clone` deste repositório e `bin/install`) |
-| **macOS** | Baixe o [.dmg](https://github.com/danielcarli/gt1-editor/releases/latest/download/gt1-editor-macos.dmg) e arraste para Aplicativos. |
+| **Arch, Manjaro, Omarchy** | `yay -S gt1-editor` (AUR, once published; until then: `git clone` this repository and run `bin/install`) |
+| **macOS** | Download the [.dmg](https://github.com/danielcarli/gt1-editor/releases/latest/download/gt1-editor-macos.dmg) and drag it to Applications. |
 
-Depois de instalar, o **GT-1 Editor** aparece no menu de aplicativos. Ligue a GT-1 no USB e abra o editor: ele encontra a pedaleira sozinho.
+Once installed, **GT-1 Editor** shows up in your applications menu. Plug the GT-1 in over USB and open the editor: it finds the pedal by itself.
 
-- **Windows:** o instalador não é assinado, então o SmartScreen pode avisar. Clique em "Mais informações" e depois em "Executar assim mesmo". Se o Windows não reconhecer a GT-1, instale o driver USB da BOSS para a GT-1 (site da BOSS, seção de suporte).
-- **macOS:** o app não é assinado. Na primeira vez, clique com o botão direito no app, escolha "Abrir" e confirme.
-- **Linux:** os pacotes `.deb` e `.rpm` trazem o próprio Qt em `/opt/gt1-editor` e não dependem do Qt da distro. O CI testa a instalação no Ubuntu 22.04 e 24.04, no Debian 12, no Fedora 41 e no openSUSE Tumbleweed (64 bits).
-- **Atualizar:** clique na versão, no canto inferior direito do app. No Windows e nos pacotes `.deb`/`.rpm`, ele baixa e instala sozinho. No macOS ele abre o `.dmg`. No AUR, atualize pelo `yay`.
+- **Windows:** the installer is not signed, so SmartScreen may warn you. Click "More info", then "Run anyway". If Windows does not recognise the GT-1, install BOSS's GT-1 USB driver (BOSS website, support section).
+- **macOS:** the app is not signed. The first time, right-click the app, choose "Open" and confirm.
+- **Linux:** the `.deb` and `.rpm` packages bring their own Qt in `/opt/gt1-editor` and do not depend on the distribution's Qt. CI tests the install on Ubuntu 22.04 and 24.04, Debian 12, Fedora 41 and openSUSE Tumbleweed (64-bit).
+- **Updating:** click the version in the bottom-right corner of the app. On Windows and with the `.deb`/`.rpm` packages it downloads and installs by itself. On macOS it opens the `.dmg`. On the AUR, update with `yay`.
 
-## Como usar
+## How to use it
 
-### 1. Editar um timbre
+### 1. Edit a tone
 
-Clique num bloco da cadeia para ver os controles dele. Arraste para mudar a ordem e use o botão redondo para ligar ou desligar.
-O painel da direita mostra em tamanho grande o valor do knob que você está mexendo, junto com todos os parâmetros do bloco.
+Click a block in the chain to see its controls. Drag it to reorder, and use the round button to switch it on or off.
+The right-hand panel shows the value of the knob you are turning in large type, along with every parameter of the block.
 
-![Editor com o delay selecionado](docs/screenshots/pt-BR/02-editor-delay.png)
+![Editor with the delay selected](docs/screenshots/en/02-editor-delay.png)
 
-### 2. Escolher o timbre de uma música
+### 2. Pick the tone of a song
 
-Na aba **Presets sugeridos**, filtre por país e por gênero, ou busque por música, artista ou guitarrista.
-Cada preset mostra o equipamento original, a cadeia montada na GT-1, uma dica de como tocar e as fontes. "Abrir no editor" carrega o timbre para você ajustar.
+In the **Suggested presets** tab, filter by country and genre, or search by song, artist or guitarist.
+Each preset shows the original gear, the chain built on the GT-1, a playing tip and its sources. "Load into the editor" loads the tone so you can tweak it.
 
-![Presets sugeridos](docs/screenshots/pt-BR/03-presets.png)
+![Suggested presets](docs/screenshots/en/03-presets.png)
 
-Os filtros ficam em duas linhas: **país** (Internacional, Brasil, França, Alemanha, Espanha, Itália) e **gênero** (Rock, Metal, Alternativo e punk…). Cada família de gêneros se abre nos gêneros dela, e cada filtro mostra quantos presets tem.
-Quando a pedaleira não tem o recurso do original (violão, teclado, duas guitarras, Leslie, talk box, afinação diferente), o preset simplifica e a dica explica o que mudou.
+The filters sit on two rows: **country** (International, Brazil, France, Germany, Spain, Italy) and **genre** (Rock, Metal, Alternative & punk…). Each genre family opens into its own genres, and every filter shows how many presets it has.
+When the pedal lacks what the original used (acoustic guitar, keys, two guitars, Leslie, talk box, alternate tuning), the preset simplifies and the tip explains what changed.
 
-![Filtro: Brasil e Rock](docs/screenshots/pt-BR/04-presets-filter.png)
+![Filter: International and Rock](docs/screenshots/en/04-presets-filter.png)
 
-### 3. Montar o repertório e gravar na pedaleira
+### 3. Build a set list and write it to the pedal
 
-Na aba **Repertório**, marque as músicas à direita (ou use "Pôr no repertório" num preset). Para mudar a ordem, arraste pelo ⋮⋮ ou use ↑ ↓.
-Cada música vai para um slot, a partir do que você escolher em "Começar em". Com a GT-1 conectada, a lista mostra o patch que cada slot tem hoje.
+In the **Set list** tab, tick songs on the right (or use "Add to set list" on a preset). Drag by the ⋮⋮ handle or use ↑ ↓ to change the order.
+Each song goes to one slot, starting from the one you pick in "Start at". With the GT-1 connected, the list shows the patch each slot holds today.
 
-![Repertório](docs/screenshots/pt-BR/05-setlist.png)
+![Set list](docs/screenshots/en/05-setlist.png)
 
-"Gravar na GT-1" mostra slot por slot o que sai e o que entra e pede uma confirmação.
-Cada slot ganha um backup (`.tsl` e `.bin`) antes de ser gravado e é relido depois para conferir. Dá para parar no meio, e qualquer slot volta com "Restaurar um backup…".
+"Write to the GT-1" shows, slot by slot, what goes out and what comes in, and asks you to confirm.
+Every slot is backed up (`.tsl` and `.bin`) before it is written and read back afterwards. You can stop halfway, and any slot comes back with "Restore a backup…".
 
-![Confirmação antes de gravar o repertório](docs/screenshots/pt-BR/06-setlist-write.png)
+![Confirmation before writing the set list](docs/screenshots/en/06-setlist-write.png)
 
-### 4. Entender cada amp e efeito
+### 4. Understand every amp and effect
 
-A aba **Ajuda** (F1) explica cada amp e efeito da GT-1 e mostra o equipamento real em que cada um se inspira, com o mesmo desenho que aparece no editor. O botão **?** de cada bloco mostra a mesma explicação sem sair da tela.
+The **Help** tab (F1) explains every GT-1 amp and effect and shows the real gear each one is modelled on, drawn the same way as in the editor. The **?** button on each block shows the same explanation without leaving the screen.
 
-![Ajuda](docs/screenshots/pt-BR/07-help.png)
+![Help](docs/screenshots/en/07-help.png)
 
-## Atalhos
+## Shortcuts
 
-| Tecla | Ação |
+| Key | Action |
 |---|---|
-| `1` … `0` | Selecionar um bloco |
-| `[` `]` | Bloco anterior / próximo |
-| `{` `}` | Mover o bloco selecionado na cadeia |
-| `T` | Ligar/desligar o bloco selecionado |
-| `↑` `↓` | Mudar o knob em foco (Shift: ×10) |
-| `R` | Reler o nome do patch |
-| `M` | Mostrar/esconder o monitor MIDI |
-| `Ctrl+N` `Ctrl+O` `Ctrl+S` | Novo, abrir, salvar preset |
-| `F1` | Aba de ajuda (amps e efeitos) |
-| `?` | Lista de atalhos |
-| `Q` | Sair |
+| `1` … `0` | Select a block |
+| `[` `]` | Previous / next block |
+| `{` `}` | Move the selected block in the chain |
+| `T` | Switch the selected block on/off |
+| `↑` `↓` | Change the focused knob (Shift: ×10) |
+| `R` | Read the patch name again |
+| `M` | Show/hide the MIDI monitor |
+| `Ctrl+N` `Ctrl+O` `Ctrl+S` | New, open, save preset |
+| `F1` | Help tab (amps and effects) |
+| `?` | Shortcut list |
+| `Q` | Quit |
 
-## Para desenvolvedores
+## For developers
 
-Feito em Qt 6 Quick (QML) + C++20, com MIDI via RtMidi. Para compilar, você precisa de Qt 6 (base, declarative), um compilador C++20 e, no Linux, `alsa-lib`.
+Built with Qt 6 Quick (QML) + C++20, MIDI through RtMidi. To build it you need Qt 6 (base, declarative), a C++20 compiler and, on Linux, `alsa-lib`.
 
 ```bash
 bin/build            # qmake6 + make → build/gt1-editor
 build/gt1-editor
-bin/test             # testes, offscreen
-bin/install          # Arch/Omarchy: pacote com makepkg a partir desta árvore
-bin/screenshots      # gera as imagens deste README nos 6 idiomas
+bin/test             # tests, offscreen
+bin/install          # Arch/Omarchy: package with makepkg from this tree
+bin/screenshots      # renders this README's images in the 6 languages
 ```
 
-`build/gt1-editor --screenshot out.png [--size 1342x714] [--select delay] [--tab editor|presets|setlist|help] [--setlist id1,id2…] [--dialog …] [--language pt-BR] [--offline]` renderiza sem abrir janela.
+`build/gt1-editor --screenshot out.png [--size 1342x714] [--select delay] [--tab editor|presets|setlist|help] [--setlist id1,id2…] [--dialog …] [--language en] [--offline]` renders without opening a window.
 
-Os pacotes são feitos no CI (`.github/workflows/build.yml`): `packaging/linux` (`.deb`/`.rpm` com nfpm), `packaging/windows` (Inno Setup) e `packaging/aur`. Uma tag `v*` publica tudo numa Release do GitHub.
+Packages are built in CI (`.github/workflows/build.yml`): `packaging/linux` (`.deb`/`.rpm` with nfpm), `packaging/windows` (Inno Setup) and `packaging/aur`. A `v*` tag publishes them all as a GitHub release. The project's internal docs (`docs/`) are in Portuguese.
 
-```
-src/core      protocolo Roland, dispositivo, parâmetros, blocos, patch e formato .tsl (só QtCore)
-src/platform  RtMidi (ALSA / WinMM / CoreMIDI)
-src/app       objetos expostos ao QML: patch, biblioteca, repertório, slots, atualização, tema, idioma
-src/data      params.json, blocks.json (gerados), gear.json (ajuda), presets.json
-src/i18n      catálogos de tradução (en, pt-BR, fr, de, es, it)
-src/qml       interface; visuals/ desenha cada bloco como hardware
-scripts/      geram src/data a partir do mapa de endereços
-tests/        Qt Test com pedaleira simulada (capturas reais)
-tools/        presetcheck: valida as receitas de presets
-packaging/    .deb/.rpm, instalador do Windows, AUR
-docs/         plano, progresso e protocolo (sempre com fonte)
-```
+## License
 
-## Licença
-
-GPL-3.0-or-later. Veja `LICENSE` e, para os componentes de terceiros, `NOTICE.md`. BOSS e GT-1 são marcas da Roland Corporation, citadas só para identificar o equipamento compatível.
+GPL-3.0-or-later. See `LICENSE` and, for third-party components, `NOTICE.md`. BOSS and GT-1 are trademarks of Roland Corporation, named only to identify the compatible hardware.
