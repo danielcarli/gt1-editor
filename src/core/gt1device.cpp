@@ -266,7 +266,9 @@ QString Gt1Device::patchSlot() const {
     if (m_patchNumber < 0 || m_patchNumber >= 2 * gt1::UserPatchCount)
         return {};
     const bool user = m_patchNumber < gt1::UserPatchCount;
-    return QStringLiteral("%1%2").arg(user ? u'U' : u'P').arg(m_patchNumber % gt1::UserPatchCount + 1, 2, 10, QChar('0'));
+    // The letter as a QString: Qt 6.8 formats a char16_t argument as a number.
+    const QString letter = user ? QStringLiteral("U") : QStringLiteral("P");
+    return letter + QStringLiteral("%1").arg(m_patchNumber % gt1::UserPatchCount + 1, 2, 10, QChar('0'));
 }
 
 // Editor mode is shared: writing, switching patch and reading the patch
