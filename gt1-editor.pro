@@ -1,5 +1,5 @@
 # gt1-editor: free, unofficial editor for the BOSS GT-1 (Linux, Windows, macOS).
-QT += core gui qml quick quickcontrols2
+QT += core gui qml quick quickcontrols2 network
 
 CONFIG += c++20 release
 TARGET = gt1-editor
@@ -15,7 +15,8 @@ HEADERS += \
     src/app/setlist.h \
     src/app/patchmodel.h \
     src/app/theme.h \
-    src/app/translator.h
+    src/app/translator.h \
+    src/app/updater.h
 
 SOURCES += \
     src/main.cpp \
@@ -24,7 +25,8 @@ SOURCES += \
     src/app/setlist.cpp \
     src/app/patchmodel.cpp \
     src/app/theme.cpp \
-    src/app/translator.cpp
+    src/app/translator.cpp \
+    src/app/updater.cpp
 
 RESOURCES += src/resources.qrc
 

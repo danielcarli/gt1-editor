@@ -128,6 +128,12 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - A ajuda usa os mesmos desenhos do editor (amp, pedal, tape echo, reverb, EQ, gate, volume): `visuals/BlockVisual.qml` escolhe o desenho e `GearPicture.qml` monta uma prévia num `PatchModel` próprio (registrado no QML como `Gt1Editor.PatchModel`). Knobs, faders e desenhos leem `source` em vez do `patch` global. As caixas e o send/return, que não têm desenho de bloco, continuam com `GearArt`.
 - `--dialog help:<categoria>,<tipo>` para screenshots da ajuda.
 
+### 2026-12-06 (atualização pelo próprio app)
+- A versão no rodapé é um botão: abre um painel que consulta a última release no GitHub (`Updater`, em `src/app`, QtNetwork). Só consulta quando o usuário clica.
+- "Atualizar" baixa o pacote do sistema e instala: Windows roda o instalador em modo silencioso e o editor reabre (entrada `Check: WizardSilent` no `.iss`); `.deb`/`.rpm` em `/opt/gt1-editor` instalam via `pkexec` (apt-get, dnf ou zypper) e oferecem "Reiniciar"; macOS abre o `.dmg`. AUR, `.zip` e compilado do código: abre a página da versão.
+- Sem release publicada a API responde 404: o painel diz que nenhuma versão foi publicada.
+- Os logs do QML vão para o journald; para ver no terminal use `QT_FORCE_STDERR_LOGGING=1`.
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

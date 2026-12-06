@@ -54,3 +54,5 @@ Name: "{autodesktop}\GT-1 Editor"; Filename: "{app}\gt1-editor.exe"; Tasks: desk
 
 [Run]
 Filename: "{app}\gt1-editor.exe"; Description: "{cm:LaunchProgram,GT-1 Editor}"; Flags: nowait postinstall skipifsilent
+; Silent install (the editor updating itself): start it again.
+Filename: "{app}\gt1-editor.exe"; Flags: nowait; Check: WizardSilent

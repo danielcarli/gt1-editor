@@ -18,6 +18,7 @@
 #include "app/theme.h"
 #include "app/setlist.h"
 #include "app/translator.h"
+#include "app/updater.h"
 #include "core/gt1device.h"
 #include "platform/rtmidibackend.h"
 
@@ -76,6 +77,9 @@ int main(int argc, char *argv[]) {
     library.setLanguage(translator.language());
     QObject::connect(&translator, &Translator::changed, &library, [&] { library.setLanguage(translator.language()); });
 
+    // Before the engine, so it outlives the QML that reads it.
+    Updater updater;
+
     // Help cards draw a type with its own preview patch.
     qmlRegisterType<PatchModel>("Gt1Editor", 1, 0, "PatchModel");
 
@@ -88,6 +92,7 @@ int main(int argc, char *argv[]) {
     engine.rootContext()->setContextProperty("library", &library);
     engine.rootContext()->setContextProperty("pedal", &pedal);
     engine.rootContext()->setContextProperty("setList", &setList);
+    engine.rootContext()->setContextProperty("updater", &updater);
     engine.load(QUrl("qrc:/qml/Main.qml"));
     if (engine.rootObjects().isEmpty())
         return 1;

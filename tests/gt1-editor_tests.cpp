@@ -12,6 +12,7 @@
 #include "app/setlist.h"
 #include "app/theme.h"
 #include "app/translator.h"
+#include "app/updater.h"
 #include "core/gt1blocks.h"
 #include "core/gt1device.h"
 #include "core/gt1params.h"
@@ -722,6 +723,35 @@ private slots:
             QJsonDocument::fromJson(file.readAll(), &error);
             QCOMPARE(error.error, QJsonParseError::NoError);
         }
+    }
+
+    void updaterComparesVersions() {
+        QVERIFY(Updater::isNewer("v0.3.1", "0.3.0"));
+        QVERIFY(Updater::isNewer("0.10.0", "0.9.9"));
+        QVERIFY(Updater::isNewer("1.0", "0.99"));
+        QVERIFY(!Updater::isNewer("v0.3.0", "0.3.0"));
+        QVERIFY(!Updater::isNewer("0.3", "0.3.0"));
+        QVERIFY(!Updater::isNewer("0.2.9", "0.3.0"));
+        QVERIFY(!Updater::isNewer("", "0.3.0"));
+        QVERIFY(!Updater::isNewer("nightly", "0.3.0"));
+    }
+
+    void updaterPicksTheReleaseAsset() {
+        QCOMPARE(Updater::assetFor("windows"), QString("gt1-editor-windows-x64-setup.exe"));
+        QCOMPARE(Updater::assetFor("deb"), QString("gt1-editor-linux-amd64.deb"));
+        QCOMPARE(Updater::assetFor("rpm"), QString("gt1-editor-linux-x86_64.rpm"));
+        QCOMPARE(Updater::assetFor("macos"), QString("gt1-editor-macos.dmg"));
+        QVERIFY(Updater::assetFor("manual").isEmpty());
+        // The names the CI publishes (packaging/ and the workflow).
+        QFile wf(SRCDIR "/../.github/workflows/build.yml");
+        QVERIFY(wf.open(QIODevice::ReadOnly));
+        const QByteArray yml = wf.readAll();
+        QFile iss(SRCDIR "/../packaging/windows/gt1-editor.iss");
+        QVERIFY(iss.open(QIODevice::ReadOnly));
+        QVERIFY(iss.readAll().contains("gt1-editor-windows-x64-setup"));
+        QVERIFY(yml.contains("gt1-editor-macos.dmg"));
+        QVERIFY(yml.contains("gt1-editor-linux-amd64.deb"));
+        QVERIFY(yml.contains("gt1-editor-linux-x86_64.rpm"));
     }
 };
 

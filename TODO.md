@@ -22,3 +22,4 @@
 - [ ] Testar a gravação do repertório na GT-1 real com 2 ou 3 músicas em slots sem importância (depois do teste de gravação simples)
 - [x] Top 10 de guitarra da França, Alemanha, Espanha e Itália no catálogo de presets
 - [ ] Ouvir e ajustar na pedaleira as receitas dos 180 presets novos (quase todas montadas de ouvido)
+- [ ] Testar a atualização pelo app depois da v0.3.1 (Windows, .deb, .rpm, macOS); conferir se os pacotes Linux levam o plugin TLS do Qt

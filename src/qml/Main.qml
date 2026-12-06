@@ -93,6 +93,12 @@ ApplicationWindow {
         nameFilters: [qsTr("GT-1 presets (*.tsl)")]
         onAccepted: patch.saveFile(selectedFile)
     }
+    UpdatePopup {
+        id: updatePopup
+        parent: Overlay.overlay
+        x: parent ? parent.width - width - 12 : 0
+        y: parent ? parent.height - height - 34 : 0
+    }
     WriteDialog { id: writeDialog }
     FileDialog {
         id: backupDialog
@@ -110,6 +116,7 @@ ApplicationWindow {
         // filter:<country>,<genre family>, e.g. filter:br,rock or filter:,metal
         if (dialog.startsWith("filter:")) { const f = dialog.slice(7).split(","); win.tab = "presets"; presetsPage.region = f[0] || ""; presetsPage.family = f[1] || "" }
         if (dialog === "names") { win.tab = "help"; helpPage.category = "names" }
+        if (dialog === "update") updatePopup.open()
         if (dialog.startsWith("help:")) {
             const h = dialog.slice(5).split(","); win.tab = "help"; helpPage.category = h[0]
             if (h[1]) Qt.callLater(() => helpPage.selected = helpPage.shown.find(e => e.type === h[1]) || helpPage.selected)
@@ -310,7 +317,26 @@ ApplicationWindow {
                     Text { visible: !win.narrow; text: device.portName ? qsTr("Port %1").arg(device.portName) : qsTr("No port"); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
                     Text { visible: pedal.status !== ""; text: pedal.status; color: pedal.failed ? Pal.red : Pal.amber; font.family: Pal.ui; font.pixelSize: 12 }
                 }
-                Text { visible: !win.narrow; anchors.right: parent.right; anchors.rightMargin: 16; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Unofficial editor · v%1  ·  ? shortcuts").arg(Qt.application.version); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+                Row {
+                    anchors.right: parent.right; anchors.rightMargin: 16; anchors.verticalCenter: parent.verticalCenter
+                    spacing: 0
+                    Text { visible: !win.narrow; text: qsTr("Unofficial editor · "); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+                    // The version: click to look for an update.
+                    Text {
+                        id: versionLink
+                        text: "v" + Qt.application.version + (updater.state === "available" ? "  ·  " + qsTr("update to %1").arg(updater.latest) : "")
+                        color: updater.state === "available" ? Pal.amber : (versionHover.hovered ? Pal.text : Pal.muted)
+                        font.family: Pal.ui; font.pixelSize: 12; font.underline: versionHover.hovered
+                        HoverHandler { id: versionHover; cursorShape: Qt.PointingHandCursor }
+                        TapHandler { onTapped: updatePopup.opened ? updatePopup.close() : updatePopup.open() }
+                        Accessible.role: Accessible.Button
+                        Accessible.name: qsTr("Check for updates")
+                        ToolTip.visible: versionHover.hovered && !updatePopup.opened
+                        ToolTip.delay: 500
+                        ToolTip.text: qsTr("Check for updates")
+                    }
+                    Text { visible: !win.narrow; text: qsTr("  ·  ? shortcuts"); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+                }
             }
         }
 
