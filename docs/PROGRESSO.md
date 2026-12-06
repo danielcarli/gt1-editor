@@ -95,6 +95,10 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - Ajuda: nova seção "Nomes na GT-1", com exemplos calculados pela mesma função do editor.
 - Testes: 42 passando.
 
+### 2026-12-06 (GitHub)
+- Repositório público: https://github.com/danielcarli/gt1-editor (branch `main`). `referencias/` e `prototypes/` ficam fora (`.gitignore`).
+- CI (`.github/workflows/build.yml`): compila e testa em Linux, Windows e macOS e gera pacotes (`.tar.gz`, `.zip`, `.dmg`) como artefatos. A primeira execução no macOS falhou porque a imagem `macos-14` saiu do GitHub; trocada por `macos-latest`. Falta ver o resultado completo das três.
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado).
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.
