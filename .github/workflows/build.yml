@@ -34,6 +34,16 @@ jobs:
           version: ${{ env.QT_VERSION }}
           cache: true
 
+      # Qt 6.8.3's mkspecs still link -framework AGL, which the macOS 26 SDK
+      # (Xcode 26) no longer ships. Drop it from the installed Qt on macOS only.
+      - name: Drop AGL framework from Qt mkspecs (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          grep -rl -- '-framework AGL' "$QT_ROOT_DIR/mkspecs" | while read -r f; do
+            sed -i '' 's/-framework AGL//g' "$f"
+            echo "patched: $f"
+          done
+
       - name: ALSA headers (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev libxkbcommon-dev libgl1-mesa-dev
