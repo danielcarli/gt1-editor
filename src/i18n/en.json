@@ -6,5 +6,13 @@
   "Saved to %1 and checked · the GT-1 adjusted %n parameters": {
     "one": "Saved to %1 and checked · the GT-1 adjusted %n parameter",
     "other": "Saved to %1 and checked · the GT-1 adjusted %n parameters"
+  },
+  "%n user slots will be replaced, from %1 to %2. Each one is backed up before it is written.": {
+    "one": "%n user slot will be replaced, %1. It is backed up before it is written.",
+    "other": "%n user slots will be replaced, from %1 to %2. Each one is backed up before it is written."
+  },
+  "Write %n slots": {
+    "one": "Write %n slot",
+    "other": "Write %n slots"
   }
 }

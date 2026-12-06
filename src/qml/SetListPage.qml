@@ -1,0 +1,423 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+
+// Set list: suggested presets in the order they go into the GT-1's user
+// patches (U01-U99). Pick songs on the right, order them on the left, then
+// write them all; every slot is backed up before it is replaced.
+Item {
+    id: page
+
+    property string query: ""
+    property string collection: ""
+    readonly property var byId: {
+        const map = {}
+        for (const p of library.presets) map[p.id] = p
+        return map
+    }
+    readonly property var entries: setList.ids.map(id => page.byId[id]).filter(p => !!p)
+    readonly property var collections: [["", qsTr("All")], ["classic", qsTr("Classics")], ["world100", qsTr("World top 100")], ["br40", qsTr("Brazil top 40")]]
+    readonly property var choices: library.presets.filter(p => {
+        if (collection === "classic" && p.collection) return false
+        if (collection && collection !== "classic" && p.collection !== collection) return false
+        const q = query.trim().toLowerCase()
+        return !q || [p.song, p.artist, p.guitarist, p.patchName].join(" ").toLowerCase().indexOf(q) >= 0
+    })
+    readonly property bool connected: pedal.available
+    readonly property bool working: pedal.batchTotal > 0
+
+    // Opens the write confirmation (also used by --dialog setlist).
+    function openWrite() { writeList.begin() }
+
+    function slotName(position) {
+        const s = pedal.userSlots[setList.firstSlot + position]
+        return s ? s.name : ""
+    }
+
+    component Pill: Rectangle {
+        id: pill
+        property string label
+        property bool primary: false
+        property bool current: false
+        signal clicked()
+        implicitWidth: pillText.implicitWidth + 28; implicitHeight: 34; radius: 17
+        opacity: enabled ? 1 : 0.4
+        color: primary ? (pillHover.hovered && enabled ? Qt.lighter(theme.accent, 1.1) : theme.accent)
+                       : current ? Pal.cream : (pillHover.hovered && enabled ? "#2e2b28" : "transparent")
+        border.color: primary ? "transparent" : (current ? Pal.cream : Pal.line)
+        Text { id: pillText; anchors.centerIn: parent; text: pill.label; color: pill.primary ? theme.accentForeground : (pill.current ? Pal.ink : Pal.text); font.family: Pal.ui; font.pixelSize: 13; font.weight: pill.primary ? Font.DemiBold : Font.Normal }
+        HoverHandler { id: pillHover; cursorShape: pill.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor }
+        TapHandler { enabled: pill.enabled; onTapped: pill.clicked() }
+    }
+
+    RowLayout {
+        anchors.fill: parent
+        anchors.margins: 18
+        spacing: 16
+
+        // ── The set list, in slot order ─────────────────────────
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            spacing: 12
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    spacing: 0
+                    Text { Layout.fillWidth: true; elide: Text.ElideRight; text: qsTr("Set list"); color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5 }
+                    Text {
+                        Layout.fillWidth: true; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
+                        text: qsTr("%1 of %2 slots · %3 to %4").arg(setList.count).arg(setList.room).arg(setList.slotLabel(0)).arg(setList.count ? setList.slotLabel(setList.count - 1) : setList.slotLabel(0))
+                        color: Pal.muted; font.family: Pal.ui; font.pixelSize: 13
+                    }
+                }
+                // First slot: where the list starts on the GT-1.
+                Row {
+                    spacing: 6
+                    Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Start at"); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+                    Pill { label: "−"; enabled: !page.working && setList.firstSlot > 0; onClicked: setList.firstSlot = setList.firstSlot - 1 }
+                    Rectangle {
+                        width: 52; height: 34; radius: 8; color: "#1d1c1a"
+                        Text { anchors.centerIn: parent; text: setList.slotLabel(0); color: "#9fe0a0"; font.family: Pal.mono; font.pixelSize: 14 }
+                    }
+                    Pill { label: "+"; enabled: !page.working && setList.firstSlot < setList.capacity - 1; onClicked: setList.firstSlot = setList.firstSlot + 1 }
+                }
+                Pill { label: qsTr("Clear"); enabled: !page.working && setList.count > 0; onClicked: setList.clear() }
+                Pill {
+                    primary: true
+                    label: qsTr("Write to the GT-1")
+                    enabled: page.connected && !pedal.busy && !page.working && page.entries.length > 0
+                    onClicked: writeList.begin()
+                }
+            }
+            Text {
+                Layout.fillWidth: true; wrapMode: Text.WordWrap
+                visible: !page.connected
+                text: device.state === "connected" ? qsTr("Reading the patch names…") : qsTr("Connect the GT-1 to write the set list. You can build and order it now.")
+                color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12
+            }
+
+            ListView {
+                id: list
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                spacing: 4
+                model: page.entries
+                boundsBehavior: Flickable.StopAtBounds
+                ScrollBar.vertical: ScrollBar {}
+                move: Transition { NumberAnimation { properties: "y"; duration: 120 } }
+
+                delegate: Rectangle {
+                    id: row
+                    required property var modelData
+                    required property int index
+                    readonly property string replaced: page.slotName(index)
+                    width: list.width - 10; height: 56; radius: 14
+                    color: dragArea.drag.active ? "#33302c" : (rowHover.hovered ? "#262421" : Pal.panel)
+                    border.color: dragArea.drag.active ? theme.accent : Pal.lineSoft
+                    z: dragArea.drag.active ? 2 : 1
+                    HoverHandler { id: rowHover }
+
+                    // Drag the grip to move the song to another slot.
+                    Text {
+                        id: grip
+                        x: 10; anchors.verticalCenter: parent.verticalCenter
+                        text: "⋮⋮"; color: Pal.faint; font.pixelSize: 16
+                        MouseArea {
+                            id: dragArea
+                            anchors.fill: parent; anchors.margins: -8
+                            enabled: !page.working
+                            cursorShape: Qt.SizeVerCursor
+                            property int from: -1
+                            drag.target: row
+                            drag.axis: Drag.YAxis
+                            onPressed: from = row.index
+                            onReleased: {
+                                const to = Math.max(0, Math.min(page.entries.length - 1, Math.round((row.y) / (row.height + list.spacing))))
+                                if (from >= 0 && to !== from) setList.move(from, to)
+                                else list.forceLayout()
+                                from = -1
+                            }
+                        }
+                    }
+                    Rectangle {
+                        x: 32; anchors.verticalCenter: parent.verticalCenter
+                        width: 46; height: 26; radius: 6; color: "#1d1c1a"
+                        Text { anchors.centerIn: parent; text: setList.slotLabel(row.index); color: "#9fe0a0"; font.family: Pal.mono; font.pixelSize: 12 }
+                    }
+                    Column {
+                        x: 90; anchors.verticalCenter: parent.verticalCenter
+                        width: parent.width - 90 - 230
+                        Text { width: parent.width; elide: Text.ElideRight; text: row.modelData.song; color: Pal.text; font.family: Pal.ui; font.weight: Font.DemiBold; font.pixelSize: 14 }
+                        Text { width: parent.width; elide: Text.ElideRight; text: row.modelData.artist + "  ·  " + row.modelData.patchName; color: Pal.muted; font.family: Pal.ui; font.pixelSize: 11 }
+                    }
+                    // What is in that slot now and will be replaced.
+                    Text {
+                        anchors.right: buttons.left; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter
+                        width: 120; elide: Text.ElideRight; horizontalAlignment: Text.AlignRight
+                        visible: page.connected
+                        text: row.replaced ? qsTr("replaces %1").arg(row.replaced) : ""
+                        color: Pal.faint; font.family: Pal.ui; font.pixelSize: 11
+                    }
+                    Row {
+                        id: buttons
+                        anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
+                        spacing: 2
+                        Repeater {
+                            model: [["↑", -1], ["↓", 1], ["×", 0]]
+                            Rectangle {
+                                width: 28; height: 28; radius: 14
+                                readonly property bool ok: !page.working && (modelData[1] === 0 || (row.index + modelData[1] >= 0 && row.index + modelData[1] < page.entries.length))
+                                opacity: ok ? 1 : 0.3
+                                color: btnHover.hovered && ok ? "#3a3733" : "transparent"
+                                Text { anchors.centerIn: parent; text: modelData[0]; color: Pal.text; font.pixelSize: 14 }
+                                HoverHandler { id: btnHover; cursorShape: parent.ok ? Qt.PointingHandCursor : Qt.ArrowCursor }
+                                TapHandler {
+                                    enabled: parent.ok
+                                    onTapped: modelData[1] === 0 ? setList.remove(row.modelData.id) : setList.move(row.index, row.index + modelData[1])
+                                }
+                            }
+                        }
+                    }
+                }
+                Text {
+                    anchors.centerIn: parent; width: parent.width * 0.7
+                    horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+                    visible: page.entries.length === 0
+                    text: qsTr("Empty. Add songs from the list on the right: they go into the GT-1 in this order, one per user slot.")
+                    color: Pal.muted; font.family: Pal.ui; font.pixelSize: 14
+                }
+            }
+        }
+
+        // ── Songs to add ─────────────────────────────────────────
+        Rectangle {
+            Layout.preferredWidth: Math.min(420, page.width * 0.4)
+            Layout.fillHeight: true
+            radius: 22
+            color: Pal.panel
+            border.color: Pal.lineSoft
+
+            ColumnLayout {
+                anchors.fill: parent
+                anchors.margins: 16
+                spacing: 10
+
+                Text { text: qsTr("Add songs"); color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 18 }
+                Field {
+                    Layout.fillWidth: true
+                    placeholder: qsTr("Search song, artist, guitarist")
+                    onTextChanged: page.query = text
+                }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 6
+                    Repeater {
+                        model: page.collections
+                        Pill { implicitHeight: 28; label: modelData[1]; current: page.collection === modelData[0]; onClicked: page.collection = modelData[0] }
+                    }
+                }
+                ListView {
+                    id: choiceList
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    clip: true
+                    model: page.choices
+                    boundsBehavior: Flickable.StopAtBounds
+                    ScrollBar.vertical: ScrollBar {}
+                    delegate: Rectangle {
+                        id: choice
+                        required property var modelData
+                        readonly property bool inList: setList.ids.indexOf(modelData.id) >= 0
+                        readonly property bool canAdd: inList || setList.count < setList.room
+                        width: choiceList.width - 10; height: 46; radius: 10
+                        color: choiceHover.hovered ? "#2e2b28" : "transparent"
+                        opacity: canAdd ? 1 : 0.45
+                        Rectangle {
+                            x: 8; anchors.verticalCenter: parent.verticalCenter
+                            width: 20; height: 20; radius: 5
+                            color: choice.inList ? theme.accent : "transparent"
+                            border.color: choice.inList ? theme.accent : Pal.line
+                            Text { anchors.centerIn: parent; visible: choice.inList; text: "✓"; color: theme.accentForeground; font.pixelSize: 13; font.weight: Font.Bold }
+                        }
+                        Column {
+                            x: 38; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 46
+                            Text { width: parent.width; elide: Text.ElideRight; text: choice.modelData.song; color: Pal.text; font.family: Pal.ui; font.pixelSize: 13; font.weight: Font.DemiBold }
+                            Text { width: parent.width; elide: Text.ElideRight; text: choice.modelData.artist + (choice.modelData.year ? " · " + choice.modelData.year : ""); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 11 }
+                        }
+                        HoverHandler { id: choiceHover; cursorShape: choice.canAdd && !page.working ? Qt.PointingHandCursor : Qt.ArrowCursor }
+                        TapHandler { enabled: choice.canAdd && !page.working; onTapped: setList.toggle(choice.modelData.id) }
+                    }
+                }
+                Text {
+                    Layout.fillWidth: true; wrapMode: Text.WordWrap
+                    text: setList.count >= setList.room
+                          ? qsTr("The list is full: the GT-1 has %1 user slots from %2 to U99.").arg(setList.room).arg(setList.slotLabel(0))
+                          : qsTr("%1 songs listed · click to add or remove").arg(page.choices.length)
+                    color: setList.count >= setList.room ? Pal.amber : Pal.muted; font.family: Pal.ui; font.pixelSize: 11
+                }
+            }
+        }
+    }
+
+    // ── Writing the whole list ───────────────────────────────────
+    Popup {
+        id: writeList
+        modal: true
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(560, (Overlay.overlay ? Overlay.overlay.width : 600) - 40)
+        height: Math.min(620, (Overlay.overlay ? Overlay.overlay.height : 700) - 40)
+        padding: 0
+        closePolicy: page.working ? Popup.NoAutoClose : Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        property string stage: "confirm" // confirm, working, done
+        property bool understood: false
+        property bool ok: false
+        property int done: 0
+
+        function begin() {
+            understood = false
+            stage = "confirm"
+            open()
+        }
+        function start() {
+            if (pedal.writeRecipes(setList.firstSlot, page.entries))
+                stage = "working"
+        }
+        Connections {
+            target: pedal
+            function onBatchFinished(ok, done) {
+                if (writeList.stage !== "working") return
+                writeList.ok = ok
+                writeList.done = done
+                writeList.stage = "done"
+            }
+        }
+
+        background: Rectangle { radius: 22; color: Pal.cream }
+
+        component DlgButton: Rectangle {
+            id: db
+            property string label
+            property bool primary: false
+            signal clicked()
+            implicitWidth: dbText.implicitWidth + 32; implicitHeight: 40; radius: 20
+            opacity: enabled ? 1 : 0.4
+            color: primary ? "#b8432f" : (dbHover.hovered && enabled ? "#14000000" : "transparent")
+            border.color: primary ? "transparent" : "#33000000"
+            Text { id: dbText; anchors.centerIn: parent; text: db.label; color: db.primary ? Pal.cream : Pal.ink; font.family: Pal.ui; font.pixelSize: 14; font.weight: Font.DemiBold }
+            HoverHandler { id: dbHover; cursorShape: db.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor }
+            TapHandler { enabled: db.enabled; onTapped: db.clicked() }
+        }
+
+        contentItem: ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 24
+            spacing: 12
+
+            Text { text: qsTr("Write the set list"); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5 }
+            Text {
+                Layout.fillWidth: true; wrapMode: Text.WordWrap
+                text: writeList.stage === "confirm"
+                      ? qsTr("%n user slots will be replaced, from %1 to %2. Each one is backed up before it is written.", "", page.entries.length)
+                            .arg(setList.slotLabel(0)).arg(setList.slotLabel(Math.max(0, page.entries.length - 1)))
+                      : writeList.stage === "working"
+                      ? qsTr("Writing %1 of %2… Keep the GT-1 connected.").arg(Math.min(pedal.batchDone + 1, pedal.batchTotal)).arg(pedal.batchTotal)
+                      : pedal.status
+                color: writeList.stage === "done" && !writeList.ok && pedal.failed ? "#b8432f" : Pal.inkMuted
+                font.family: Pal.ui; font.pixelSize: 14
+            }
+
+            // Progress
+            Rectangle {
+                Layout.fillWidth: true
+                visible: writeList.stage !== "confirm"
+                height: 8; radius: 4; color: "#22000000"
+                Rectangle {
+                    height: parent.height; radius: 4; color: theme.accent
+                    width: parent.width * (writeList.stage === "done" ? writeList.done / Math.max(1, page.entries.length) : pedal.batchDone / Math.max(1, pedal.batchTotal))
+                    Behavior on width { NumberAnimation { duration: 200 } }
+                }
+            }
+
+            // Slot by slot: what goes in, what comes out.
+            ListView {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                model: page.entries
+                boundsBehavior: Flickable.StopAtBounds
+                ScrollBar.vertical: ScrollBar {}
+                delegate: Item {
+                    required property var modelData
+                    required property int index
+                    readonly property bool written: writeList.stage === "done" ? index < writeList.done : (writeList.stage === "working" && index < pedal.batchDone)
+                    width: ListView.view.width - 10; height: 30
+                    Text { x: 0; anchors.verticalCenter: parent.verticalCenter; text: setList.slotLabel(parent.index); color: Pal.inkMuted; font.family: Pal.mono; font.pixelSize: 12 }
+                    Text {
+                        x: 48; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 48 - 24; elide: Text.ElideRight
+                        text: (page.slotName(parent.index) || "—") + "  →  " + parent.modelData.patchName
+                        color: Pal.ink; font.family: Pal.mono; font.pixelSize: 12
+                    }
+                    Text { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; visible: parent.written; text: "✓"; color: "#2f7d3a"; font.pixelSize: 14; font.weight: Font.Bold }
+                }
+            }
+
+            Text {
+                Layout.fillWidth: true; wrapMode: Text.WordWrap
+                visible: writeList.stage === "done" && pedal.adjusted.length > 0
+                text: qsTr("The GT-1 adjusted: %1").arg(pedal.adjusted.join(", "))
+                color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 12; maximumLineCount: 4; elide: Text.ElideRight
+            }
+            Text {
+                Layout.fillWidth: true; wrapMode: Text.WordWrap
+                visible: writeList.stage !== "working"
+                text: qsTr("Backups go to %1. Restore any slot with \"Restore a backup…\" in the editor.").arg(pedal.backupFolderShown)
+                color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 12
+            }
+            Row {
+                visible: writeList.stage === "confirm"
+                spacing: 10
+                Rectangle {
+                    width: 22; height: 22; radius: 5; anchors.verticalCenter: parent.verticalCenter
+                    color: writeList.understood ? "#1d1c1a" : "transparent"; border.color: "#55000000"
+                    Text { anchors.centerIn: parent; visible: writeList.understood; text: "✓"; color: Pal.cream; font.pixelSize: 13 }
+                    TapHandler { onTapped: writeList.understood = !writeList.understood }
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter; width: writeList.width - 100; wrapMode: Text.WordWrap
+                    text: qsTr("I understand that these slots will be replaced.")
+                    color: Pal.ink; font.family: Pal.ui; font.pixelSize: 13
+                    TapHandler { onTapped: writeList.understood = !writeList.understood }
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Item { Layout.fillWidth: true }
+                DlgButton {
+                    visible: writeList.stage === "working"
+                    label: qsTr("Stop after this slot")
+                    onClicked: pedal.cancelBatch()
+                }
+                DlgButton {
+                    visible: writeList.stage !== "working"
+                    label: writeList.stage === "done" ? qsTr("Close") : qsTr("Cancel")
+                    onClicked: writeList.close()
+                }
+                DlgButton {
+                    visible: writeList.stage === "confirm"
+                    primary: true
+                    enabled: writeList.understood && page.connected && !pedal.busy
+                    label: qsTr("Write %n slots", "", page.entries.length)
+                    onClicked: writeList.start()
+                }
+            }
+        }
+    }
+}

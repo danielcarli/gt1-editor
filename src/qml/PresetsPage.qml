@@ -4,14 +4,17 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import "visuals"
 
-// Suggested presets: classic rock and pop tones, the gear each guitarist used,
-// and a GT-1 signal chain to start from (src/data/presets.json).
+// Suggested presets: classic rock and pop tones, the world top 100 and Brazil
+// top 40 guitar songs, the gear each guitarist used, and a GT-1 signal chain
+// to start from (src/data/presets.json). Songs can go into the set list.
 Item {
     id: page
     signal loadRequested(var recipe)
 
     property string query: ""
     property string genre: ""
+    property string collection: ""
+    readonly property var collections: [["", qsTr("All")], ["classic", qsTr("Classics")], ["world100", qsTr("World top 100")], ["br40", qsTr("Brazil top 40")]]
     property var selected: null
     readonly property var genres: {
         const set = []
@@ -20,6 +23,8 @@ Item {
     }
     readonly property var shown: library.presets.filter(p => {
         if (genre && p.genre !== genre) return false
+        if (collection === "classic" && p.collection) return false
+        if (collection && collection !== "classic" && p.collection !== collection) return false
         const q = query.trim().toLowerCase()
         return !q || [p.song, p.artist, p.guitarist, String(p.year)].join(" ").toLowerCase().indexOf(q) >= 0
     })
@@ -28,7 +33,7 @@ Item {
         "alternative": qsTr("alternative"), "blues rock": qsTr("blues rock"), "psychedelic": qsTr("psychedelic"),
         "pop": qsTr("pop"), "pop rock": qsTr("pop rock"), "funk": qsTr("funk"), "soul": qsTr("soul"),
         "new wave": qsTr("new wave"), "soft rock": qsTr("soft rock"), "indie": qsTr("indie"),
-        "mpb": qsTr("MPB"), "brazilian rock": qsTr("Brazilian rock")
+        "mpb": qsTr("MPB"), "brazilian rock": qsTr("Brazilian rock"), "punk": qsTr("punk"), "blues": qsTr("blues"), "latin rock": qsTr("latin rock"), "surf rock": qsTr("surf rock")
     })
     readonly property var blockTitles: ({ comp: "COMP", od_ds: "OD/DS", preamp: "PREAMP", ns: "NS", fx1: "FX 1", fx2: "FX 2", eq: "EQ", delay: "DELAY", chorus: "CHORUS", reverb: "REVERB", pedal_fx: "WAH", fv: "VOLUME", accel_fx: "ACCEL" })
 
@@ -70,6 +75,20 @@ Item {
                 Layout.fillWidth: true
                 spacing: 6
                 Repeater {
+                    model: page.collections
+                    Rectangle {
+                        readonly property bool current: page.collection === modelData[0]
+                        width: colText.implicitWidth + 22; height: 28; radius: 14
+                        color: current ? theme.accent : "transparent"; border.color: current ? theme.accent : Pal.line
+                        Text { id: colText; anchors.centerIn: parent; text: modelData[1]; color: parent.current ? theme.accentForeground : Pal.text; font.family: Pal.ui; font.pixelSize: 12; font.weight: Font.DemiBold }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.collection = modelData[0] }
+                    }
+                }
+            }
+            Flow {
+                Layout.fillWidth: true
+                spacing: 6
+                Repeater {
                     model: [""].concat(page.genres)
                     Rectangle {
                         readonly property bool current: page.genre === modelData
@@ -102,8 +121,14 @@ Item {
                         border.color: current ? Pal.cream : Pal.lineSoft
                         HoverHandler { id: cardHover }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.selected = modelData; onDoubleClicked: page.loadRequested(modelData) }
+                        Rectangle {
+                            visible: setList.ids.indexOf(modelData.id) >= 0
+                            anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 10
+                            width: slotBadge.implicitWidth + 12; height: 20; radius: 6; color: "#1d1c1a"
+                            Text { id: slotBadge; anchors.centerIn: parent; text: setList.slotLabel(setList.ids.indexOf(modelData.id)); color: "#9fe0a0"; font.family: Pal.mono; font.pixelSize: 11 }
+                        }
                         Column {
-                            x: 14; y: 12; width: parent.width - 28; spacing: 3
+                            x: 14; y: 12; width: parent.width - 28 - 50; spacing: 3
                             readonly property color ink: parent.current ? Pal.ink : Pal.text
                             readonly property color sub: parent.current ? Pal.inkMuted : Pal.muted
                             Text { width: parent.width; elide: Text.ElideRight; text: modelData.song; color: parent.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 16 }
@@ -246,7 +271,23 @@ Item {
                 }
             }
             Rectangle {
-                anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: 14
+                id: setListButton
+                readonly property bool inList: page.selected !== null && setList.ids.indexOf(page.selected.id) >= 0
+                readonly property bool canAdd: inList || setList.count < setList.room
+                anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: 14
+                width: setListText.implicitWidth + 32; height: 46; radius: 23
+                opacity: canAdd ? 1 : 0.4
+                color: setListHover.hovered && canAdd ? "#14000000" : "transparent"; border.color: "#33000000"
+                Text {
+                    id: setListText; anchors.centerIn: parent
+                    text: setListButton.inList ? qsTr("In set list · %1").arg(setList.slotLabel(setList.ids.indexOf(page.selected.id))) : qsTr("Add to set list")
+                    color: Pal.ink; font.family: Pal.ui; font.weight: Font.DemiBold; font.pixelSize: 14
+                }
+                HoverHandler { id: setListHover; cursorShape: setListButton.canAdd ? Qt.PointingHandCursor : Qt.ArrowCursor }
+                MouseArea { anchors.fill: parent; enabled: setListButton.canAdd && pedal.batchTotal === 0; onClicked: setList.toggle(page.selected.id) }
+            }
+            Rectangle {
+                anchors.left: parent.left; anchors.right: setListButton.left; anchors.bottom: parent.bottom; anchors.margins: 14
                 height: 46; radius: 23; color: loadHover.hovered ? Qt.lighter(theme.accent, 1.1) : theme.accent
                 Text { anchors.centerIn: parent; text: qsTr("Load into the editor"); color: theme.accentForeground; font.family: Pal.ui; font.weight: Font.DemiBold; font.pixelSize: 15 }
                 HoverHandler { id: loadHover }

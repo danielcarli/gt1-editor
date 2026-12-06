@@ -20,7 +20,7 @@ ApplicationWindow {
     readonly property bool narrow: width < 960
     readonly property bool short_: height < 800
     property bool helpVisible: false
-    property string tab: "editor" // editor, presets, help
+    property string tab: "editor" // editor, presets, setlist, help
     // Single-key shortcuts must not fire while typing a name or a search.
     readonly property bool typing: activeFocusItem !== null && activeFocusItem.hasOwnProperty("cursorPosition")
 
@@ -106,6 +106,8 @@ ApplicationWindow {
     onDialogChanged: {
         if (dialog === "write") writeDialog.begin()
         if (dialog === "confirm") writeDialog.begin(1, "confirm")
+        if (dialog === "setlist") { win.tab = "setlist"; setListPage.openWrite() }
+        if (dialog.startsWith("collection:")) { win.tab = "presets"; presetsPage.collection = dialog.slice(11) }
         if (dialog === "names") { win.tab = "help"; helpPage.category = "names" }
         if (dialog.startsWith("restore:")) writeDialog.beginRestore("file://" + dialog.slice(8))
     }
@@ -150,7 +152,7 @@ ApplicationWindow {
                         Row {
                             id: tabRow; anchors.centerIn: parent; spacing: 2
                             Repeater {
-                                model: [["editor", qsTr("Editor")], ["presets", win.narrow ? qsTr("Presets") : qsTr("Suggested presets")], ["help", qsTr("Help")]]
+                                model: [["editor", qsTr("Editor")], ["presets", win.narrow ? qsTr("Presets") : qsTr("Suggested presets")], ["setlist", setList.count ? qsTr("Set list") + " · " + setList.count : qsTr("Set list")], ["help", qsTr("Help")]]
                                 Rectangle {
                                     readonly property bool current: win.tab === modelData[0]
                                     width: tabText.implicitWidth + 26; height: 28; radius: 14
@@ -212,7 +214,7 @@ ApplicationWindow {
                 StackLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    currentIndex: ["editor", "presets", "help"].indexOf(win.tab)
+                    currentIndex: ["editor", "presets", "setlist", "help"].indexOf(win.tab)
 
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -280,8 +282,10 @@ ApplicationWindow {
                 }
 
                 PresetsPage {
+                    id: presetsPage
                     onLoadRequested: recipe => win.guarded(() => { patch.loadRecipe(recipe); win.tab = "editor" })
                 }
+                SetListPage { id: setListPage }
                 HelpPage { id: helpPage }
                 }
             }

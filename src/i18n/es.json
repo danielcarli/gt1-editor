@@ -186,5 +186,41 @@
   "%n messages": {
     "one": "%n mensaje",
     "other": "%n mensajes"
-  }
+  },
+  "%1 of %2 slots · %3 to %4": "%1 de %2 posiciones · %3 a %4",
+  "%1 songs listed · click to add or remove": "%1 canciones · haz clic para añadir o quitar",
+  "%n user slots will be replaced, from %1 to %2. Each one is backed up before it is written.": {
+    "one": "Se reemplazará %n posición de usuario: %1. Se respalda antes de escribirla.",
+    "other": "Se reemplazarán %n posiciones de usuario, de %1 a %2. Cada una se respalda antes de escribirla."
+  },
+  "Add songs": "Añadir canciones",
+  "Add to set list": "Añadir al repertorio",
+  "Backups go to %1. Restore any slot with \"Restore a backup…\" in the editor.": "Las copias van a %1. Restaura una posición con \"Restaurar una copia…\" en el editor.",
+  "Brazil top 40": "Top 40 Brasil",
+  "Classics": "Clásicos",
+  "Connect the GT-1 to write the set list. You can build and order it now.": "Conecta la GT-1 para escribir el repertorio. Ya puedes armarlo y ordenarlo.",
+  "Empty. Add songs from the list on the right: they go into the GT-1 in this order, one per user slot.": "Vacío. Añade canciones de la lista de la derecha: van a la GT-1 en este orden, una por posición.",
+  "I understand that these slots will be replaced.": "Entiendo que estas posiciones se reemplazarán.",
+  "In set list · %1": "En el repertorio · %1",
+  "Set list": "Repertorio",
+  "Set list saved to %1 and checked": "Repertorio guardado en %1 y comprobado",
+  "Start at": "Empezar en",
+  "Stop after this slot": "Parar después de esta posición",
+  "Stopped after %1": "Detenido después de %1",
+  "Stopped; nothing was written": "Detenido; no se escribió nada",
+  "The GT-1 adjusted: %1": "La GT-1 ajustó: %1",
+  "The GT-1 is not ready; %1 was not written": "La GT-1 no está lista; %1 no se escribió",
+  "The list is full: the GT-1 has %1 user slots from %2 to U99.": "La lista está llena: la GT-1 tiene %1 posiciones de usuario de %2 a U99.",
+  "World top 100": "Top 100 mundial",
+  "Write %n slots": {
+    "one": "Escribir %n posición",
+    "other": "Escribir %n posiciones"
+  },
+  "Write the set list": "Escribir el repertorio",
+  "Writing %1 of %2… Keep the GT-1 connected.": "Escribiendo %1 de %2… Mantén la GT-1 conectada.",
+  "blues": "blues",
+  "punk": "punk",
+  "latin rock": "rock latino",
+  "surf rock": "surf rock",
+  "replaces %1": "reemplaza %1"
 }

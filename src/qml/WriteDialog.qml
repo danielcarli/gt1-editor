@@ -158,7 +158,7 @@ Popup {
                     Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: modelData; color: Pal.ink; font.family: Pal.ui; font.pixelSize: 14; lineHeight: 1.15 }
                 }
             }
-            Text { Layout.fillWidth: true; wrapMode: Text.WrapAnywhere; text: qsTr("Backups: %1").arg(pedal.backupFolder); color: Pal.inkMuted; font.family: Pal.mono; font.pixelSize: 11 }
+            Text { Layout.fillWidth: true; wrapMode: Text.WrapAnywhere; text: qsTr("Backups: %1").arg(pedal.backupFolderShown); color: Pal.inkMuted; font.family: Pal.mono; font.pixelSize: 11 }
             Item { Layout.fillHeight: true }
         }
 

@@ -15,6 +15,7 @@
 #include "app/pedalslots.h"
 #include "app/patchmodel.h"
 #include "app/theme.h"
+#include "app/setlist.h"
 #include "app/translator.h"
 #include "core/gt1device.h"
 #include "platform/rtmidibackend.h"
@@ -43,9 +44,10 @@ int main(int argc, char *argv[]) {
     QCommandLineOption shotOption("screenshot", "Render offscreen, save a PNG and quit.", "file");
     QCommandLineOption sizeOption("size", "Window size for --screenshot, WIDTHxHEIGHT.", "size", "1342x714");
     QCommandLineOption selectOption("select", "Block to select for --screenshot.", "block");
-    QCommandLineOption tabOption("tab", "Tab to show for --screenshot: editor, presets, help.", "tab");
-    QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, restore:<backup.bin>.", "dialog");
-    cli.addOptions({shotOption, sizeOption, selectOption, tabOption, dialogOption});
+    QCommandLineOption tabOption("tab", "Tab to show for --screenshot: editor, presets, setlist, help.", "tab");
+    QCommandLineOption setListOption("setlist", "Set list for --screenshot: comma-separated preset ids (not saved).", "ids");
+    QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, setlist, collection:<br40|world100|classic>, restore:<backup.bin>.", "dialog");
+    cli.addOptions({shotOption, sizeOption, selectOption, tabOption, setListOption, dialogOption});
     cli.process(app);
 
     for (const char *font : {":/fonts/SpaceGrotesk.ttf", ":/fonts/BarlowCondensed-Medium.ttf",
@@ -65,6 +67,10 @@ int main(int argc, char *argv[]) {
     PatchModel patch;
     PedalSlots pedal(&device, &patch);
     Library library;
+    // Screenshots show a given list and never touch the saved one.
+    SetList setList(cli.isSet(setListOption) ? QString() : SetList::defaultFile());
+    for (const QString &id : cli.value(setListOption).split(',', Qt::SkipEmptyParts))
+        setList.add(id);
     library.setLanguage(translator.language());
     QObject::connect(&translator, &Translator::changed, &library, [&] { library.setLanguage(translator.language()); });
 
@@ -76,6 +82,7 @@ int main(int argc, char *argv[]) {
     engine.rootContext()->setContextProperty("patch", &patch);
     engine.rootContext()->setContextProperty("library", &library);
     engine.rootContext()->setContextProperty("pedal", &pedal);
+    engine.rootContext()->setContextProperty("setList", &setList);
     engine.load(QUrl("qrc:/qml/Main.qml"));
     if (engine.rootObjects().isEmpty())
         return 1;

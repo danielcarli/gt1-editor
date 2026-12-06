@@ -7,6 +7,7 @@
         <file>qml/TypePicker.qml</file>
         <file>qml/WriteDialog.qml</file>
         <file>qml/PresetsPage.qml</file>
+        <file>qml/SetListPage.qml</file>
         <file>qml/PresetBar.qml</file>
         <file>qml/HelpPage.qml</file>
         <file>qml/HelpButton.qml</file>

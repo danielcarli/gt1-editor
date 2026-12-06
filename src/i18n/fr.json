@@ -186,5 +186,41 @@
   "%n messages": {
     "one": "%n message",
     "other": "%n messages"
-  }
+  },
+  "%1 of %2 slots · %3 to %4": "%1 sur %2 emplacements · %3 à %4",
+  "%1 songs listed · click to add or remove": "%1 morceaux affichés · cliquez pour ajouter ou retirer",
+  "%n user slots will be replaced, from %1 to %2. Each one is backed up before it is written.": {
+    "one": "%n emplacement utilisateur sera remplacé : %1. Il est sauvegardé avant l’écriture.",
+    "other": "%n emplacements utilisateur seront remplacés, de %1 à %2. Chacun est sauvegardé avant l’écriture."
+  },
+  "Add songs": "Ajouter des morceaux",
+  "Add to set list": "Ajouter à la setlist",
+  "Backups go to %1. Restore any slot with \"Restore a backup…\" in the editor.": "Les sauvegardes vont dans %1. Restaurez un emplacement avec « Restaurer une sauvegarde… » dans l’éditeur.",
+  "Brazil top 40": "Top 40 Brésil",
+  "Classics": "Classiques",
+  "Connect the GT-1 to write the set list. You can build and order it now.": "Branchez la GT-1 pour écrire la setlist. Vous pouvez déjà la composer et l’ordonner.",
+  "Empty. Add songs from the list on the right: they go into the GT-1 in this order, one per user slot.": "Vide. Ajoutez des morceaux depuis la liste à droite : ils vont dans la GT-1 dans cet ordre, un par emplacement.",
+  "I understand that these slots will be replaced.": "Je comprends que ces emplacements seront remplacés.",
+  "In set list · %1": "Dans la setlist · %1",
+  "Set list": "Setlist",
+  "Set list saved to %1 and checked": "Setlist écrite dans %1 et vérifiée",
+  "Start at": "Commencer à",
+  "Stop after this slot": "Arrêter après cet emplacement",
+  "Stopped after %1": "Arrêté après %1",
+  "Stopped; nothing was written": "Arrêté ; rien n’a été écrit",
+  "The GT-1 adjusted: %1": "La GT-1 a ajusté : %1",
+  "The GT-1 is not ready; %1 was not written": "La GT-1 n’est pas prête ; %1 n’a pas été écrit",
+  "The list is full: the GT-1 has %1 user slots from %2 to U99.": "La liste est pleine : la GT-1 a %1 emplacements utilisateur de %2 à U99.",
+  "World top 100": "Top 100 monde",
+  "Write %n slots": {
+    "one": "Écrire %n emplacement",
+    "other": "Écrire %n emplacements"
+  },
+  "Write the set list": "Écrire la setlist",
+  "Writing %1 of %2… Keep the GT-1 connected.": "Écriture %1 sur %2… Gardez la GT-1 branchée.",
+  "blues": "blues",
+  "punk": "punk",
+  "latin rock": "rock latino",
+  "surf rock": "surf rock",
+  "replaces %1": "remplace %1"
 }

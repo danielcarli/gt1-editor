@@ -19,6 +19,7 @@ PedalSlots::PedalSlots(Gt1Device *device, PatchModel *patch, QObject *parent)
     : QObject(parent), m_device(device), m_patch(patch) {
     connect(m_device, &Gt1Device::userNamesChanged, this, &PedalSlots::slotsChanged);
     connect(m_device, &Gt1Device::changed, this, &PedalSlots::slotsChanged);
+    connect(this, &PedalSlots::written, this, &PedalSlots::onWritten, Qt::QueuedConnection);
 }
 
 QString PedalSlots::label(int index) const {
@@ -42,6 +43,12 @@ QString PedalSlots::backupFolder() const {
     if (!m_backupFolder.isEmpty())
         return m_backupFolder;
     return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/backups");
+}
+
+QString PedalSlots::backupFolderShown() const {
+    const QString folder = QDir::toNativeSeparators(backupFolder());
+    const QString home = QDir::toNativeSeparators(QDir::homePath());
+    return folder.startsWith(home + QDir::separator()) ? QStringLiteral("~") + folder.mid(home.size()) : folder;
 }
 
 void PedalSlots::setStatus(const QString &status, bool busy, bool failed) {
@@ -102,6 +109,8 @@ QString PedalSlots::saveBackup(int index, const QByteArray &memory, QString *err
 }
 
 void PedalSlots::write(int index) {
+    if (m_batchTotal > 0)
+        return;
     store(index, [this](const QByteArray &current) {
         // Unknown bytes keep what the slot had.
         return m_patch->patch().toMemory(current);
@@ -131,6 +140,8 @@ QVariantMap PedalSlots::inspectBackup(const QUrl &url) const {
 }
 
 void PedalSlots::restore(const QUrl &url) {
+    if (m_batchTotal > 0)
+        return;
     const QVariantMap info = inspectBackup(url);
     if (!info.value("ok").toBool()) {
         setStatus(info.value("error").toString(), false, true);
@@ -144,9 +155,9 @@ void PedalSlots::restore(const QUrl &url) {
     store(info.value("index").toInt(), [saved](const QByteArray &) { return saved; });
 }
 
-void PedalSlots::store(int index, std::function<QByteArray(const QByteArray &)> memoryFor) {
+bool PedalSlots::store(int index, std::function<QByteArray(const QByteArray &)> memoryFor) {
     if (m_busy || !available() || index < 0 || index >= gt1::UserPatchCount)
-        return;
+        return false;
     const QString slot = label(index);
     m_adjusted.clear();
     setStatus(tr("Backing up %1…").arg(slot), true);
@@ -178,4 +189,77 @@ void PedalSlots::store(int index, std::function<QByteArray(const QByteArray &)> 
             emit written(index, r.ok);
         });
     });
+    return true;
+}
+
+bool PedalSlots::writeRecipes(int firstIndex, const QVariantList &recipes) {
+    if (m_busy || m_batchTotal > 0 || !available() || recipes.isEmpty() || firstIndex < 0
+        || firstIndex + recipes.size() > gt1::UserPatchCount)
+        return false;
+    m_batch.clear();
+    for (const QVariant &r : recipes)
+        m_batch.append(QJsonObject::fromVariantMap(r.toMap()));
+    m_batchFirst = firstIndex;
+    m_batchTotal = int(m_batch.size());
+    m_batchDone = 0;
+    m_batchCancel = false;
+    m_batchAdjusted.clear();
+    writeNextRecipe();
+    return true;
+}
+
+void PedalSlots::cancelBatch() {
+    if (m_batchTotal > 0)
+        m_batchCancel = true;
+}
+
+void PedalSlots::writeNextRecipe() {
+    const QJsonObject recipe = m_batch.takeFirst();
+    const int index = m_batchFirst + m_batchDone;
+    const bool started = store(index, [recipe](const QByteArray &current) {
+        // Unknown bytes keep what the slot had, as with write().
+        return gt1::Patch::fromRecipe(recipe).toMemory(current);
+    });
+    if (!started) {
+        setStatus(tr("The GT-1 is not ready; %1 was not written").arg(label(index)), false, true);
+        emit written(index, false);
+    }
+}
+
+// Runs after store() reported, so the next slot starts on a free device.
+void PedalSlots::onWritten(int index, bool ok) {
+    if (m_batchTotal == 0 || index != m_batchFirst + m_batchDone)
+        return;
+    const auto finish = [this](bool success) {
+        const int done = m_batchDone;
+        const QString range = done ? QStringLiteral("%1–%2").arg(label(m_batchFirst), label(m_batchFirst + done - 1)) : QString();
+        m_batch.clear();
+        m_batchTotal = 0;
+        m_adjusted = m_batchAdjusted;
+        if (success)
+            setStatus(tr("Set list saved to %1 and checked").arg(range), false);
+        else if (!m_failed)
+            setStatus(done ? tr("Stopped after %1").arg(range) : tr("Stopped; nothing was written"), false);
+        else
+            emit statusChanged();
+        emit slotsChanged();
+        emit batchFinished(success, done);
+    };
+    if (!ok) {
+        finish(false);
+        return;
+    }
+    ++m_batchDone;
+    for (const QString &a : m_adjusted)
+        m_batchAdjusted << label(index) + QStringLiteral(" ") + a;
+    if (m_batch.isEmpty()) {
+        finish(true);
+        return;
+    }
+    if (m_batchCancel) {
+        finish(false);
+        return;
+    }
+    emit statusChanged();
+    writeNextRecipe();
 }

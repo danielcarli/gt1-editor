@@ -9,6 +9,7 @@
 
 #include "app/patchmodel.h"
 #include "app/pedalslots.h"
+#include "app/setlist.h"
 #include "app/theme.h"
 #include "app/translator.h"
 #include "core/gt1blocks.h"
@@ -526,6 +527,119 @@ private slots:
         QCOMPARE(gt1.user[0], original);
         QCOMPARE(QDir(dir.path()).entryList(QDir::Files).size(), 4); // the restore made its own backup
         QVERIFY(!pedal.inspectBackup(QUrl::fromLocalFile(dir.filePath("other.bin"))).value("ok").toBool());
+    }
+
+    void writesASetListInOrder() {
+        QTemporaryDir dir;
+        FakeGt1 gt1(u01());
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        PatchModel model;
+        PedalSlots pedal(&device, &model);
+        pedal.setBackupFolder(dir.path());
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        const auto recipe = [](const QString &name, const QString &amp) {
+            return QVariantMap{{"patchName", name}, {"chain", QVariantList{QVariantMap{{"block", "preamp"}, {"type", amp}}}}};
+        };
+        QSignalSpy finished(&pedal, &PedalSlots::batchFinished);
+        QVERIFY(!pedal.writeRecipes(98, {recipe("A", "Tweed"), recipe("B", "Tweed")})); // past U99
+        QVERIFY(pedal.writeRecipes(4, {recipe("FIRST", "Tweed"), recipe("SECOND", "JC-120"), recipe("THIRD", "SLDN")}));
+        QVERIFY(!pedal.writeRecipes(10, {recipe("X", "Tweed")})); // one run at a time
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 1, 20000);
+        QVERIFY2(finished.first().at(0).toBool(), qPrintable(pedal.status()));
+        QCOMPARE(finished.first().at(1).toInt(), 3);
+        QCOMPARE(pedal.batchTotal(), 0);
+
+        QCOMPARE(gt1::Patch::fromMemory(gt1.user[4])->name(), QString("FIRST"));
+        QCOMPARE(gt1::Patch::fromMemory(gt1.user[5])->name(), QString("SECOND"));
+        QCOMPARE(gt1::Patch::fromMemory(gt1.user[6])->typeName("preamp"), QString("SLDN"));
+        QCOMPARE(device.userNames().at(5), QString("SECOND"));
+        for (int i : {3, 7})
+            QCOMPARE(gt1::Patch::fromMemory(gt1.user[i])->name(), QString("SLOT %1").arg(i + 1));
+        // One backup (.tsl + .bin) per slot written.
+        const QStringList files = QDir(dir.path()).entryList(QDir::Files);
+        QCOMPARE(files.size(), 6);
+        for (const char *slot : {"U05-SLOT_5", "U06-SLOT_6", "U07-SLOT_7"})
+            QCOMPARE(files.filter(slot).size(), 2);
+        QVERIFY(!gt1.editorMode);
+    }
+
+    void stopsASetListWhenAWriteFails() {
+        QTemporaryDir dir;
+        FakeGt1 gt1(u01());
+        gt1.ignoreWrites = true;
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        PatchModel model;
+        PedalSlots pedal(&device, &model);
+        pedal.setBackupFolder(dir.path());
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QSignalSpy finished(&pedal, &PedalSlots::batchFinished);
+        QSignalSpy written(&pedal, &PedalSlots::written);
+        const QVariantMap r{{"patchName", "ONE"}};
+        QVERIFY(pedal.writeRecipes(0, {r, r, r}));
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 1, 20000);
+        QCOMPARE(finished.first().at(0).toBool(), false);
+        QCOMPARE(finished.first().at(1).toInt(), 0);
+        QCOMPARE(written.size(), 1); // nothing after the failed slot
+        QVERIFY(pedal.failed());
+    }
+
+    void cancelsASetListAfterTheCurrentSlot() {
+        QTemporaryDir dir;
+        FakeGt1 gt1(u01());
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        PatchModel model;
+        PedalSlots pedal(&device, &model);
+        pedal.setBackupFolder(dir.path());
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QSignalSpy finished(&pedal, &PedalSlots::batchFinished);
+        const QVariantMap r{{"patchName", "ONE"}};
+        QVERIFY(pedal.writeRecipes(0, {r, r, r}));
+        pedal.cancelBatch();
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 1, 20000);
+        QCOMPARE(finished.first().at(0).toBool(), false);
+        QCOMPARE(finished.first().at(1).toInt(), 1);
+        QCOMPARE(gt1::Patch::fromMemory(gt1.user[0])->name(), QString("ONE"));
+        QCOMPARE(gt1::Patch::fromMemory(gt1.user[1])->name(), QString("SLOT 2"));
+        QVERIFY(!pedal.failed());
+    }
+
+    void keepsASetList() {
+        QTemporaryDir dir;
+        const QString file = dir.filePath("setlist.json");
+        {
+            SetList list(file);
+            QCOMPARE(list.capacity(), 99);
+            QVERIFY(list.add("a"));
+            QVERIFY(list.add("b"));
+            QVERIFY(list.add("c"));
+            QVERIFY(!list.add("b")); // once only
+            list.move(2, 0);
+            QCOMPARE(list.ids(), (QStringList{"c", "a", "b"}));
+            list.toggle("a");
+            QCOMPARE(list.ids(), (QStringList{"c", "b"}));
+            QCOMPARE(list.slotLabel(1), QString("U02"));
+            list.setFirstSlot(9);
+            QCOMPARE(list.slotLabel(0), QString("U10"));
+        }
+        SetList again(file);
+        QCOMPARE(again.ids(), (QStringList{"c", "b"}));
+        QCOMPARE(again.firstSlot(), 9);
+
+        // At most one per user slot, from the first slot to U99.
+        SetList full;
+        for (int i = 0; i < 120; ++i)
+            full.add(QString::number(i));
+        QCOMPARE(full.count(), 99);
+        full.setFirstSlot(97);
+        QCOMPARE(full.count(), 2);
+        QCOMPARE(full.room(), 2);
+        QVERIFY(!full.add("x"));
     }
 
     void startsNewPatchesFromARealPatch() {

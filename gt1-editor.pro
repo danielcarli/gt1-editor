@@ -12,6 +12,7 @@ INCLUDEPATH += src
 HEADERS += \
     src/app/library.h \
     src/app/pedalslots.h \
+    src/app/setlist.h \
     src/app/patchmodel.h \
     src/app/theme.h \
     src/app/translator.h
@@ -20,8 +21,12 @@ SOURCES += \
     src/main.cpp \
     src/app/library.cpp \
     src/app/pedalslots.cpp \
+    src/app/setlist.cpp \
     src/app/patchmodel.cpp \
     src/app/theme.cpp \
     src/app/translator.cpp
 
 RESOURCES += src/resources.qrc
+
+# Windows: icon of the .exe (Explorer, taskbar, installer shortcuts).
+win32: RC_ICONS = packaging/windows/gt1-editor.ico
