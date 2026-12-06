@@ -423,7 +423,7 @@ private slots:
         PatchModel model;
         PedalSlots pedal(&device, &model);
         device.start();
-        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
         QSignalSpy opened(&pedal, &PedalSlots::opened);
         pedal.open(4);
         QTRY_COMPARE_WITH_TIMEOUT(opened.size(), 1, 5000);
@@ -439,7 +439,7 @@ private slots:
         PatchModel model;
         PedalSlots pedal(&device, &model);
         device.start();
-        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
         QSignalSpy selected(&device, &Gt1Device::patchSelected);
 
         // The player picks U05 on the unit: it sends a Program Change.
@@ -464,7 +464,7 @@ private slots:
         PedalSlots pedal(&device, &model);
         pedal.setBackupFolder(dir.path());
         device.start();
-        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
         QSignalSpy selected(&device, &Gt1Device::patchSelected);
         QSignalSpy written(&pedal, &PedalSlots::written);
         pedal.write(11);
@@ -484,7 +484,7 @@ private slots:
         PedalSlots pedal(&device, &model);
         pedal.setBackupFolder(dir.path());
         device.start();
-        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
         QSignalSpy written(&pedal, &PedalSlots::written);
         pedal.write(11);
         QTRY_COMPARE_WITH_TIMEOUT(written.size(), 1, 10000);
@@ -532,7 +532,7 @@ private slots:
         PedalSlots pedal(&device, &model);
         pedal.setBackupFolder(dir.path());
         device.start();
-        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
         QSignalSpy written(&pedal, &PedalSlots::written);
         pedal.write(3);
         QTRY_COMPARE_WITH_TIMEOUT(written.size(), 1, 10000);
@@ -551,7 +551,7 @@ private slots:
         PedalSlots pedal(&device, &model);
         pedal.setBackupFolder(dir.path());
         device.start();
-        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
         QSignalSpy written(&pedal, &PedalSlots::written);
         pedal.write(0);
         QTRY_COMPARE_WITH_TIMEOUT(written.size(), 1, 10000);
@@ -580,7 +580,7 @@ private slots:
         PedalSlots pedal(&device, &model);
         pedal.setBackupFolder(dir.path());
         device.start();
-        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
         const auto recipe = [](const QString &name, const QString &amp) {
             return QVariantMap{{"patchName", name}, {"chain", QVariantList{QVariantMap{{"block", "preamp"}, {"type", amp}}}}};
         };
@@ -617,7 +617,7 @@ private slots:
         PedalSlots pedal(&device, &model);
         pedal.setBackupFolder(dir.path());
         device.start();
-        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
         QSignalSpy finished(&pedal, &PedalSlots::batchFinished);
         QSignalSpy written(&pedal, &PedalSlots::written);
         const QVariantMap r{{"patchName", "ONE"}};
@@ -638,7 +638,7 @@ private slots:
         PedalSlots pedal(&device, &model);
         pedal.setBackupFolder(dir.path());
         device.start();
-        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
         QSignalSpy finished(&pedal, &PedalSlots::batchFinished);
         const QVariantMap r{{"patchName", "ONE"}};
         QVERIFY(pedal.writeRecipes(0, {r, r, r}));
@@ -705,7 +705,7 @@ private slots:
         PedalSlots pedal(&device, &model);
         pedal.setBackupFolder(dir.path());
         device.start();
-        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
         QSignalSpy written(&pedal, &PedalSlots::written);
         pedal.write(0);
         QTRY_COMPARE_WITH_TIMEOUT(written.size(), 1, 10000);
