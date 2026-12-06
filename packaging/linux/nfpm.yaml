@@ -1,0 +1,45 @@
+# .deb and .rpm for gt1-editor (nfpm). STAGE and VERSION come from package.sh.
+name: gt1-editor
+arch: amd64
+platform: linux
+version: ${VERSION}
+version_schema: semver
+release: 1
+section: sound
+priority: optional
+maintainer: gt1-editor contributors <noreply@github.com>
+description: |
+  Free, unofficial editor for the BOSS GT-1 multi-effects pedal.
+  Edit patches, browse suggested presets and write a set list to the pedal over USB MIDI.
+homepage: https://github.com/danielcarli/gt1-editor
+license: GPL-3.0-or-later
+
+contents:
+  - src: ${STAGE}/opt/gt1-editor
+    dst: /opt/gt1-editor
+    type: tree
+  - src: ${STAGE}/usr/share
+    dst: /usr/share
+    type: tree
+  - src: /opt/gt1-editor/bin/gt1-editor
+    dst: /usr/bin/gt1-editor
+    type: symlink
+
+overrides:
+  deb:
+    depends:
+      - libasound2t64 | libasound2
+      - libgl1
+      - libegl1
+      - libfontconfig1
+      - libfreetype6
+      - libxkbcommon0
+      - libdbus-1-3
+  rpm:
+    depends:
+      - (alsa-lib or libasound2)
+      - (libglvnd-glx or Mesa-libGL1)
+      - (libglvnd-egl or Mesa-libEGL1)
+      - fontconfig
+      - (libxkbcommon or libxkbcommon0)
+      - (dbus-libs or libdbus-1-3)

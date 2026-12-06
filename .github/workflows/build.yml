@@ -1,5 +1,7 @@
-# Builds and tests gt1-editor on Linux, Windows and macOS, and keeps a
-# ready-to-run package of each as a workflow artifact.
+# Builds and tests gt1-editor on Linux, Windows and macOS and packages it:
+# .deb and .rpm (Qt bundled), a Windows installer and .zip, a macOS .dmg.
+# Every package is installed and started on clean distributions. A tag
+# v* publishes them all as a GitHub release, under fixed file names.
 name: build
 
 on:
@@ -16,7 +18,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-24.04
+          # 22.04: an older glibc, so the .deb/.rpm run on older distributions too.
+          - os: ubuntu-22.04
             name: linux
           - os: windows-2022
             name: windows
@@ -27,6 +30,10 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Version
+        shell: bash
+        run: echo "APP_VERSION=$(sed -n 's/.*setApplicationVersion("\([^"]*\)").*/\1/p' src/main.cpp)" >> "$GITHUB_ENV"
 
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
@@ -45,9 +52,16 @@ jobs:
             echo "patched: $f"
           done
 
-      - name: ALSA headers (Linux)
+      - name: Build tools and libraries (Linux)
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libxkbcommon-dev libgl1-mesa-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-12 libasound2-dev libxkbcommon-dev libxkbcommon-x11-0 libgl1-mesa-dev \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libfuse2
+          # C++20 as the project uses it needs GCC 12; 22.04 defaults to 11.
+          sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 100
+          sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 100
 
       - name: MSVC environment (Windows)
         if: runner.os == 'Windows'
@@ -78,14 +92,27 @@ jobs:
           set QT_QPA_PLATFORM=offscreen
           release\gt1-editor_tests.exe
 
-      # ── App and package ──────────────────────────────────
+      # ── App and packages ─────────────────────────────────
       - name: Build and package (Linux)
         if: runner.os == 'Linux'
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
         run: |
-          mkdir -p build/app && cd build/app
-          qmake ../../gt1-editor.pro && make -j4
-          mkdir -p ../../dist && tar -czf ../../dist/gt1-editor-linux-x86_64.tar.gz gt1-editor \
+          mkdir -p build/app && (cd build/app && qmake ../../gt1-editor.pro && make -j4)
+          mkdir -p dist
+          tar -czf dist/gt1-editor-linux-x86_64.tar.gz -C build/app gt1-editor \
             -C ../.. LICENSE NOTICE.md README.md pkgbuild/gt1-editor.desktop pkgbuild/gt1-editor.svg
+
+          # linuxdeploy (bundles Qt) and nfpm (writes .deb and .rpm).
+          mkdir -p "$RUNNER_TEMP/tools"
+          base=https://github.com/linuxdeploy
+          curl -fsSL -o "$RUNNER_TEMP/tools/linuxdeploy" "$base/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage"
+          curl -fsSL -o "$RUNNER_TEMP/tools/linuxdeploy-plugin-qt" "$base/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage"
+          chmod +x "$RUNNER_TEMP/tools/"*
+          echo 'deb [trusted=yes] https://repo.goreleaser.com/apt/ /' | sudo tee /etc/apt/sources.list.d/goreleaser.list
+          sudo apt-get update && sudo apt-get install -y nfpm
+          export PATH="$RUNNER_TEMP/tools:$PATH" QMAKE="$QT_ROOT_DIR/bin/qmake"
+          packaging/linux/package.sh build/app/gt1-editor "$APP_VERSION" dist
 
       - name: Build and package (macOS)
         if: runner.os == 'macOS'
@@ -107,13 +134,89 @@ jobs:
           copy release\gt1-editor.exe ..\..\dist\gt1-editor\
           copy ..\..\LICENSE ..\..\dist\gt1-editor\LICENSE.txt
           windeployqt --release --qmldir ..\..\src\qml ..\..\dist\gt1-editor\gt1-editor.exe
+          rem The C++ runtime next to the .exe, so no separate redistributable is needed.
+          del /q ..\..\dist\gt1-editor\vc_redist*.exe 2>nul
+          for /d %%d in ("%VCToolsRedistDir%x64\Microsoft.VC*.CRT") do copy "%%d\*.dll" ..\..\dist\gt1-editor\
           cd ..\..\dist && 7z a gt1-editor-windows-x64.zip gt1-editor
+
+      - name: Installer (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
+          & $iscc /DAppVersion=$env:APP_VERSION /DSourceDir=..\..\dist\gt1-editor packaging\windows\gt1-editor.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Start the packaged app (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          $p = Start-Process dist\gt1-editor\gt1-editor.exe -ArgumentList "--screenshot", "$env:RUNNER_TEMP\shot.png", "--tab", "setlist" -PassThru
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw "the app did not quit" }
+          if (-not (Test-Path "$env:RUNNER_TEMP\shot.png")) { throw "no screenshot" }
 
       - uses: actions/upload-artifact@v4
         with:
           name: gt1-editor-${{ matrix.name }}
           path: |
             dist/*.tar.gz
+            dist/*.deb
+            dist/*.rpm
             dist/*.dmg
             dist/*.zip
+            dist/*-setup.exe
           if-no-files-found: error
+
+  # Installs the .deb/.rpm on clean distributions and starts the app.
+  linux-packages:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: ubuntu:22.04
+            install: apt-get update && apt-get install -y ./pkg/gt1-editor-linux-amd64.deb
+          - image: ubuntu:24.04
+            install: apt-get update && apt-get install -y ./pkg/gt1-editor-linux-amd64.deb
+          - image: debian:12
+            install: apt-get update && apt-get install -y ./pkg/gt1-editor-linux-amd64.deb
+          - image: fedora:41
+            install: dnf install -y ./pkg/gt1-editor-linux-x86_64.rpm
+          - image: opensuse/tumbleweed
+            install: zypper --non-interactive install --allow-unsigned-rpm ./pkg/gt1-editor-linux-x86_64.rpm
+    runs-on: ubuntu-latest
+    name: install on ${{ matrix.image }}
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: gt1-editor-linux
+          path: pkg
+      - name: Install
+        run: ${{ matrix.install }}
+      - name: Start
+        run: |
+          test -x /usr/bin/gt1-editor
+          test -f /usr/share/applications/gt1-editor.desktop
+          QT_QPA_PLATFORM=offscreen timeout 60 gt1-editor --screenshot /tmp/shot.png --tab setlist
+          test -s /tmp/shot.png
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, linux-packages]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+            --title "gt1-editor ${GITHUB_REF_NAME#v}" --generate-notes
