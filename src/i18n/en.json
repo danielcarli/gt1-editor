@@ -1,0 +1,10 @@
+{
+  "%n messages": {
+    "one": "%n message",
+    "other": "%n messages"
+  },
+  "Saved to %1 and checked · the GT-1 adjusted %n parameters": {
+    "one": "Saved to %1 and checked · the GT-1 adjusted %n parameter",
+    "other": "Saved to %1 and checked · the GT-1 adjusted %n parameters"
+  }
+}

@@ -1,0 +1,108 @@
+# Builds and tests gt1-editor on Linux, Windows and macOS, and keeps a
+# ready-to-run package of each as a workflow artifact.
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  QT_VERSION: "6.8.3"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            name: linux
+          - os: windows-2022
+            name: windows
+          - os: macos-14
+            name: macos
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.name }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          cache: true
+
+      - name: ALSA headers (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libxkbcommon-dev libgl1-mesa-dev
+
+      - name: MSVC environment (Windows)
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      # ── Tests ────────────────────────────────────────────
+      - name: Test (Linux, macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          mkdir -p build/tests && cd build/tests
+          qmake ../../tests/gt1-editor_tests.pro
+          make -j4
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            QT_QPA_PLATFORM=offscreen ./gt1-editor_tests.app/Contents/MacOS/gt1-editor_tests 2>/dev/null \
+              || QT_QPA_PLATFORM=offscreen ./gt1-editor_tests
+          else
+            QT_QPA_PLATFORM=offscreen ./gt1-editor_tests
+          fi
+
+      - name: Test (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          mkdir build\tests && cd build\tests
+          qmake ..\..\tests\gt1-editor_tests.pro
+          nmake
+          set QT_QPA_PLATFORM=offscreen
+          release\gt1-editor_tests.exe
+
+      # ── App and package ──────────────────────────────────
+      - name: Build and package (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p build/app && cd build/app
+          qmake ../../gt1-editor.pro && make -j4
+          mkdir -p ../../dist && tar -czf ../../dist/gt1-editor-linux-x86_64.tar.gz gt1-editor \
+            -C ../.. LICENSE NOTICE.md README.md pkgbuild/gt1-editor.desktop pkgbuild/gt1-editor.svg
+
+      - name: Build and package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p build/app && cd build/app
+          qmake ../../gt1-editor.pro && make -j4
+          macdeployqt gt1-editor.app -qmldir=../../src/qml
+          mkdir -p ../../dist
+          hdiutil create -volname "GT-1 Editor" -srcfolder gt1-editor.app -ov -format UDZO ../../dist/gt1-editor-macos.dmg
+
+      - name: Build and package (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          mkdir build\app && cd build\app
+          qmake ..\..\gt1-editor.pro
+          nmake
+          mkdir ..\..\dist\gt1-editor
+          copy release\gt1-editor.exe ..\..\dist\gt1-editor\
+          copy ..\..\LICENSE ..\..\dist\gt1-editor\LICENSE.txt
+          windeployqt --release --qmldir ..\..\src\qml ..\..\dist\gt1-editor\gt1-editor.exe
+          cd ..\..\dist && 7z a gt1-editor-windows-x64.zip gt1-editor
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gt1-editor-${{ matrix.name }}
+          path: |
+            dist/*.tar.gz
+            dist/*.dmg
+            dist/*.zip
+          if-no-files-found: error

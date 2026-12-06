@@ -1,0 +1,103 @@
+// gt1-editor: free, unofficial editor for the BOSS GT-1 (Linux, Windows, macOS).
+
+#include <QCommandLineParser>
+#include <QFontDatabase>
+#include <QGuiApplication>
+#include <QIcon>
+#include <QQmlApplicationEngine>
+#include <QQmlContext>
+#include <QQuickStyle>
+#include <QQuickWindow>
+#include <QTimer>
+#include <QUrl>
+
+#include "app/library.h"
+#include "app/pedalslots.h"
+#include "app/patchmodel.h"
+#include "app/theme.h"
+#include "app/translator.h"
+#include "core/gt1device.h"
+#include "platform/rtmidibackend.h"
+
+int main(int argc, char *argv[]) {
+    // Dev aid: --screenshot renders offscreen, saves the window and quits, so the
+    // UI can be checked without touching the desktop.
+    bool screenshot = false;
+    for (int i = 1; i < argc; ++i)
+        screenshot = screenshot || QByteArray(argv[i]) == "--screenshot";
+    if (screenshot)
+        qputenv("QT_QPA_PLATFORM", "offscreen");
+
+    QGuiApplication app(argc, argv);
+    app.setApplicationName("gt1-editor");
+    app.setApplicationVersion("0.3.0");
+
+    // Matches the window to gt1-editor.desktop, so the compositor (Wayland
+    // app_id) and the launcher pick up the installed icon.
+    app.setDesktopFileName("gt1-editor");
+    app.setWindowIcon(QIcon::fromTheme("gt1-editor"));
+
+    QCommandLineParser cli;
+    cli.addHelpOption();
+    cli.addVersionOption();
+    QCommandLineOption shotOption("screenshot", "Render offscreen, save a PNG and quit.", "file");
+    QCommandLineOption sizeOption("size", "Window size for --screenshot, WIDTHxHEIGHT.", "size", "1342x714");
+    QCommandLineOption selectOption("select", "Block to select for --screenshot.", "block");
+    QCommandLineOption tabOption("tab", "Tab to show for --screenshot: editor, presets, help.", "tab");
+    QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, restore:<backup.bin>.", "dialog");
+    cli.addOptions({shotOption, sizeOption, selectOption, tabOption, dialogOption});
+    cli.process(app);
+
+    for (const char *font : {":/fonts/SpaceGrotesk.ttf", ":/fonts/BarlowCondensed-Medium.ttf",
+                             ":/fonts/BarlowCondensed-SemiBold.ttf", ":/fonts/IBMPlexMono-Regular.ttf"})
+        QFontDatabase::addApplicationFont(font);
+
+    QQuickStyle::setStyle("Material");
+
+    // Installed before anything is translated, and every qsTr() binding is
+    // re-evaluated when the Omarchy language changes.
+    Translator translator;
+    app.installTranslator(&translator);
+
+    Theme theme;
+    RtMidiBackend midi;
+    Gt1Device device(&midi);
+    PatchModel patch;
+    PedalSlots pedal(&device, &patch);
+    Library library;
+    library.setLanguage(translator.language());
+    QObject::connect(&translator, &Translator::changed, &library, [&] { library.setLanguage(translator.language()); });
+
+    QQmlApplicationEngine engine;
+    QObject::connect(&translator, &Translator::changed, &engine, &QQmlEngine::retranslate);
+    engine.rootContext()->setContextProperty("translator", &translator);
+    engine.rootContext()->setContextProperty("theme", &theme);
+    engine.rootContext()->setContextProperty("device", &device);
+    engine.rootContext()->setContextProperty("patch", &patch);
+    engine.rootContext()->setContextProperty("library", &library);
+    engine.rootContext()->setContextProperty("pedal", &pedal);
+    engine.load(QUrl("qrc:/qml/Main.qml"));
+    if (engine.rootObjects().isEmpty())
+        return 1;
+    device.start();
+
+    if (cli.isSet(shotOption)) {
+        auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+        const auto size = cli.value(sizeOption).split('x');
+        if (size.size() == 2)
+            window->resize(size[0].toInt(), size[1].toInt());
+        if (cli.isSet(selectOption))
+            patch.select(cli.value(selectOption));
+        if (cli.isSet(tabOption))
+            window->setProperty("tab", cli.value(tabOption));
+        if (cli.isSet(dialogOption))
+            QTimer::singleShot(1500, window, [window, d = cli.value(dialogOption)] { window->setProperty("dialog", d); });
+        const QString file = cli.value(shotOption);
+        QTimer::singleShot(2500, window, [window, file] {
+            window->grabWindow().save(file);
+            QCoreApplication::quit();
+        });
+    }
+
+    return app.exec();
+}

@@ -1,0 +1,46 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/ChainIcon.qml</file>
+        <file>qml/ChainTile.qml</file>
+        <file>qml/Fader.qml</file>
+        <file>qml/Field.qml</file>
+        <file>qml/TypePicker.qml</file>
+        <file>qml/WriteDialog.qml</file>
+        <file>qml/PresetsPage.qml</file>
+        <file>qml/PresetBar.qml</file>
+        <file>qml/HelpPage.qml</file>
+        <file>qml/HelpButton.qml</file>
+        <file>qml/GearCard.qml</file>
+        <file>qml/EnumPicker.qml</file>
+        <file>qml/Knob.qml</file>
+        <file>qml/Main.qml</file>
+        <file>qml/MidiMonitor.qml</file>
+        <file>qml/Pal.qml</file>
+        <file>qml/Readout.qml</file>
+        <file>qml/SectionLabel.qml</file>
+        <file>qml/Sidebar.qml</file>
+        <file>qml/Stage.qml</file>
+        <file>qml/ToolTipText.qml</file>
+        <file>qml/qmldir</file>
+        <file>qml/visuals/AmpHead.qml</file>
+        <file>qml/visuals/EqCurve.qml</file>
+        <file>qml/visuals/GatePlot.qml</file>
+        <file>qml/visuals/GearArt.qml</file>
+        <file>qml/visuals/Jack.qml</file>
+        <file>qml/visuals/ReverbMatrix.qml</file>
+        <file>qml/visuals/Screw.qml</file>
+        <file>qml/visuals/Stompbox.qml</file>
+        <file>qml/visuals/TapeEcho.qml</file>
+        <file>qml/visuals/VolumeGauge.qml</file>
+        <file>i18n/en.json</file>
+        <file>i18n/pt-BR.json</file>
+        <file>i18n/fr.json</file>
+        <file>i18n/de.json</file>
+        <file>i18n/es.json</file>
+        <file>i18n/it.json</file>
+        <file>fonts/BarlowCondensed-Medium.ttf</file>
+        <file>fonts/BarlowCondensed-SemiBold.ttf</file>
+        <file>fonts/IBMPlexMono-Regular.ttf</file>
+        <file>fonts/SpaceGrotesk.ttf</file>
+    </qresource>
+</RCC>

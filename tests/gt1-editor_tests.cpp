@@ -1,0 +1,615 @@
+#include <QDir>
+#include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QSignalSpy>
+#include <QTemporaryDir>
+#include <QtTest>
+
+#include "app/patchmodel.h"
+#include "app/pedalslots.h"
+#include "app/theme.h"
+#include "app/translator.h"
+#include "core/gt1blocks.h"
+#include "core/gt1device.h"
+#include "core/gt1params.h"
+#include "core/gt1patch.h"
+#include "core/gt1protocol.h"
+#include "core/midisummary.h"
+#include "core/rolandsysex.h"
+#include "fakemidi.h"
+
+using namespace roland;
+
+// Real captures: docs/protocol/captures/2026-12-06-fase0.md
+static const QByteArray IdentityReplyBytes = QByteArray::fromHex("F07E000602413003000000000000F7");
+static const QByteArray NameReply = QByteArray::fromHex("F04100000000301260000000545745454420434C45414E202020202004F7");
+
+// A simulated GT-1 with patch memory: edit buffer plus 99 user patches. Answers
+// RQ1 like the unit (DT1 of up to 241 bytes, nothing at 10 00-10 0F), takes
+// DT1 into the edit buffer, and stores it on patch_write in editor mode only.
+struct FakeGt1 {
+    QByteArray temp;
+    QList<QByteArray> user;
+    bool editorMode = false;
+    bool ignoreWrites = false;
+    QSet<int> refused; // edit buffer offsets the unit keeps as they were
+    QList<QByteArray> dt1; // every DT1 received
+
+    explicit FakeGt1(const QByteArray &patch) : temp(patch) {
+        for (int i = 0; i < gt1::UserPatchCount; ++i) {
+            QByteArray p = patch;
+            const QByteArray name = QString("SLOT %1").arg(i + 1).toLatin1().leftJustified(16, ' ');
+            p.replace(0, 16, name);
+            user << p;
+        }
+    }
+    QByteArray *area(const Address &a) {
+        if (a[0] == 0x60 && a[1] == 0)
+            return &temp;
+        if (a[0] == 0x10 && a[1] < gt1::UserPatchCount)
+            return &user[a[1]];
+        return nullptr;
+    }
+    QList<QByteArray> operator()(const QByteArray &m) {
+        if (m == identityRequest())
+            return {IdentityReplyBytes};
+        const auto msg = parse(m, gt1::ModelId);
+        if (!msg)
+            return {};
+        if (msg->command == CmdDT1) {
+            dt1 << m;
+            if (msg->address == gt1::EditorMode)
+                editorMode = msg->payload.at(0) == 1;
+            else if (msg->address == gt1::PatchWrite && editorMode && !ignoreWrites)
+                user[msg->payload.at(0) * 128 + msg->payload.at(1)] = temp;
+            else if (QByteArray *mem = area(msg->address)) {
+                const int offset = msg->address[2] * 128 + msg->address[3];
+                for (int i = 0; i < msg->payload.size(); ++i)
+                    if (mem != &temp || !refused.contains(offset + i))
+                        (*mem)[offset + i] = msg->payload[i];
+            }
+            return {};
+        }
+        QByteArray *mem = area(msg->address);
+        if (!mem)
+            return {};
+        Address size{};
+        std::copy(msg->payload.begin(), msg->payload.end(), size.begin());
+        int from = msg->address[2] * 128 + msg->address[3];
+        int to = std::min(from + addressToInt(size), int(gt1::PatchSize));
+        if (from < 0x810 && to > 0x800)
+            from = std::max(from, from >= 0x800 ? 0x810 : from);
+        QList<QByteArray> replies;
+        for (int at = from; at < to; at += 241) {
+            const int n = std::min(241, to - at);
+            const Address addr{msg->address[0], msg->address[1], quint8(at / 128), quint8(at % 128)};
+            replies << encodeDT1(gt1::target(), addr, mem->mid(at, n));
+        }
+        return replies;
+    }
+};
+
+class Gt1EditorTests : public QObject {
+    Q_OBJECT
+
+private:
+    static FakeMidiBackend::Responder pedal() {
+        return [](const QByteArray &m) -> QList<QByteArray> {
+            if (m == identityRequest())
+                return {IdentityReplyBytes};
+            if (m == QByteArray::fromHex("F041000000003011600000000000001010F7"))
+                return {NameReply};
+            return {};
+        };
+    }
+    static Gt1Device::Timing fast() { return {50, 40, 200, 5, 1, 10}; }
+    static QByteArray u01() {
+        QFile file(QFINDTESTDATA("data/u01-70s-us-hard-rock.bin"));
+        return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+    }
+    static void write(const QString &path, const QByteArray &contents) {
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write(contents);
+    }
+
+private slots:
+    // ── Roland SysEx ──────────────────────────────────────────
+    void checksum() {
+        QCOMPARE(int(roland::checksum(QByteArray::fromHex("6000000000000010"))), 0x10);
+        QCOMPARE(int(roland::checksum(QByteArray(4, '\0'))), 0);
+    }
+
+    void encodesTheRq1TheGt1Answered() {
+        QCOMPARE(toHex(encodeRQ1(gt1::target(), {0x60, 0, 0, 0}, 16)), QString("F0 41 00 00 00 00 30 11 60 00 00 00 00 00 00 10 10 F7"));
+        QCOMPARE(toHex(encodeRQ1(gt1::target(), {0x10, 0, 0, 0}, 16)), QString("F0 41 00 00 00 00 30 11 10 00 00 00 00 00 00 10 60 F7"));
+    }
+
+    void parsesACapturedDt1() {
+        const auto m = parse(NameReply, gt1::ModelId);
+        QVERIFY(m.has_value());
+        QCOMPARE(int(m->command), int(CmdDT1));
+        QCOMPARE(toHex(m->address), QString("60 00 00 00"));
+        QCOMPARE(ascii(m->payload).trimmed(), QString("TWEED CLEAN"));
+        QVERIFY(m->checksumOk);
+    }
+
+    void rejectsOtherModels() {
+        QVERIFY(!parse(QByteArray::fromHex("F041100000004F1260000000011FF7"), gt1::ModelId).has_value());
+    }
+
+    void addsAddressesWithSevenBitCarry() {
+        QCOMPARE(toHex(addressAdd({0x60, 0, 0, 0x7f}, 1)), QString("60 00 01 00"));
+        QCOMPARE(toHex(addressAdd({0x60, 0, 0x7f, 0x7f}, 2)), QString("60 01 00 01"));
+    }
+
+    void refusesBytesAboveSevenBits() {
+        QVERIFY_THROWS_EXCEPTION(std::invalid_argument, encodeDT1(gt1::target(), {0x60, 0, 0, 0}, QByteArray(1, char(0x80))));
+    }
+
+    void parsesTheCapturedIdentityReply() {
+        const auto id = parseIdentityReply(IdentityReplyBytes);
+        QVERIFY(id.has_value());
+        QCOMPARE(int(id->deviceId), 0);
+        QCOMPARE(id->family, gt1::IdentityFamily);
+    }
+
+    void summarizesTraffic() {
+        QCOMPARE(summarizeMidi(identityRequest()), QString("Identity Request"));
+        QCOMPARE(summarizeMidi(NameReply), QString("DT1 60 00 00 00 · 16 B · \"TWEED CLEAN\""));
+        QCOMPARE(summarizeMidi(QByteArray::fromHex("C005")), QString("Program Change 5 · ch 1"));
+    }
+
+    // ── Device ────────────────────────────────────────────────
+    void connectsIdentifiesAndReadsThePatch() {
+        FakeMidiBackend midi(pedal());
+        Gt1Device device(&midi, fast());
+        device.start();
+        QTRY_COMPARE(device.patchName(), QString("TWEED CLEAN"));
+        QCOMPARE(device.state(), QString("connected"));
+        QCOMPARE(device.family(), QString("30 03"));
+        QCOMPARE(toHex(midi.sent.at(0)), QString("F0 7E 7F 06 01 F7"));
+        QCOMPARE(toHex(midi.sent.at(1)), QString("F0 41 00 00 00 00 30 11 60 00 00 00 00 00 00 10 10 F7"));
+    }
+
+    void neverSendsDt1() {
+        FakeMidiBackend midi(pedal());
+        Gt1Device device(&midi, fast());
+        device.start();
+        QTRY_COMPARE(device.state(), QString("connected"));
+        QTest::qWait(150); // let a few polls go out
+        for (const QByteArray &m : midi.sent)
+            QVERIFY(m.size() < 8 || quint8(m[7]) != CmdDT1);
+    }
+
+    void reportsAPedalThatDoesNotAnswer() {
+        FakeMidiBackend midi([](const QByteArray &) { return QList<QByteArray>{}; });
+        Gt1Device device(&midi, fast());
+        device.start();
+        QTRY_COMPARE(device.state(), QString("error"));
+        QVERIFY(!device.error().isEmpty());
+    }
+
+    void goesBackToSearchingWhenUnplugged() {
+        FakeMidiBackend midi(pedal());
+        Gt1Device device(&midi, fast());
+        device.start();
+        QTRY_COMPARE(device.state(), QString("connected"));
+        midi.ports.clear();
+        QTRY_COMPARE(device.state(), QString("searching"));
+        QVERIFY(device.patchName().isEmpty());
+    }
+
+    void reassemblesSplitReplies() {
+        FakeMidiBackend midi([](const QByteArray &m) -> QList<QByteArray> {
+            if (m == identityRequest())
+                return {IdentityReplyBytes};
+            // Answer a 4-byte read at 60 00 00 00 in two DT1 messages.
+            if (m == encodeRQ1(gt1::target(), {0x60, 0, 0, 0}, 4))
+                return {encodeDT1(gt1::target(), {0x60, 0, 0, 2}, "CD"), encodeDT1(gt1::target(), {0x60, 0, 0, 0}, "AB")};
+            return {};
+        });
+        Gt1Device device(&midi, {50, 100000, 200, 5});
+        device.start();
+        QTRY_COMPARE(device.state(), QString("connected"));
+        QByteArray got;
+        device.readData({0x60, 0, 0, 0}, 4, false, [&](bool ok, const QByteArray &data) { if (ok) got = data; });
+        QTRY_COMPARE(got, QByteArray("ABCD"));
+    }
+
+    // ── Parameters and patches ────────────────────────────────
+    void loadsTheParameterTables() {
+        QVERIFY(gt1::ParamTable::instance().all().size() > 900);
+        QCOMPARE(gt1::BlockTable::instance().blocks().size(), 13);
+        const gt1::Param *gain = gt1::ParamTable::instance().find("preamp_a_gain");
+        QVERIFY(gain);
+        QCOMPARE(gain->address, quint32(0x60000052));
+        QCOMPARE(gain->max, 120);
+    }
+
+    void formatsDisplayValues() {
+        const auto &t = gt1::ParamTable::instance();
+        QCOMPARE(t.find("od_ds_type")->format(13), QString("Tubescreamer"));
+        QCOMPARE(t.find("od_ds_tone")->format(0), QString("-50"));
+        QCOMPARE(t.find("reverb_time")->format(0), QString("0.1"));
+        QCOMPARE(t.find("delay_delay_time")->format(400), QString("400"));
+        QCOMPARE(t.find("delay_delay_time")->format(2007), QString("quarter note"));
+        QCOMPARE(t.find("reverb_time")->rawForDisplay(2.0), 19);
+        QCOMPARE(t.find("preamp_a_type")->rawForName("clean twin", -1), 9);
+    }
+
+    void movesBlocksAroundTheHiddenOnes() {
+        auto p = gt1::Patch::initial();
+        const auto before = p.chain();
+        const QStringList order = p.visibleOrder();
+        QCOMPARE(order.first(), QString("comp"));
+        QVERIFY(p.moveBlock("reverb", 0));
+        QCOMPARE(p.visibleOrder().first(), QString("reverb"));
+        // Hidden entries (S/R 1, NS2 14, divider 17, ch B 18, preamp B 3, mixer 19, USB 16) keep their slots.
+        for (int i = 0; i < gt1::Patch::ChainLength; ++i)
+            if (!gt1::BlockTable::instance().byChainId(before[i]))
+                QCOMPARE(p.chain()[i], before[i]);
+    }
+
+    void roundTripsTsl() {
+        auto p = gt1::Patch::initial();
+        p.setName("ROUND TRIP");
+        p.setTypeName("od_ds", "RAT");
+        p.setOn("od_ds", true);
+        p.setRaw("delay_delay_time", 400);
+        p.moveBlock("delay", 1);
+        const auto back = gt1::Patch::fromTslFile(gt1::Patch::toTslFile({p}, "test"));
+        QCOMPARE(back.size(), 1);
+        const QJsonObject params = p.toTslParams();
+        const QJsonObject again = back.first().toTslParams();
+        for (auto it = params.begin(); it != params.end(); ++it)
+            QVERIFY2(again.value(it.key()) == it.value(), qPrintable(it.key()));
+        QCOMPARE(back.first().name(), p.name());
+        QVERIFY(back.first().chain() == p.chain());
+        QCOMPARE(params.value("delay_delay_time_h").toInt(), 3);
+        QCOMPARE(params.value("delay_delay_time_l").toInt(), 16);
+        QCOMPARE(params.value("patch_name1").toInt(), int('R'));
+    }
+
+    void refusesOtherFiles() {
+        QString error;
+        QVERIFY(gt1::Patch::fromTslFile(R"({"device":"GT-100","patchList":[]})", &error).isEmpty());
+        QVERIFY(!error.isEmpty());
+    }
+
+    void buildsAPatchFromARecipe() {
+        const QJsonObject recipe = QJsonDocument::fromJson(R"({ "patchName": "Purple Haze", "chain": [ {"block": "od_ds", "type": "RAT", "params": {"drive": 100, "tone": 10}}, {"block": "preamp", "type": "MS-1959 I", "params": {"gain": 70, "sp_type": "original"}}, {"block": "fx1", "type": "UNI-V", "params": {"rate": 40, "depth": 60}}, {"block": "reverb", "type": "Room", "params": {"time": 1.2, "effect_level": 20}} ]})").object();
+        const auto p = gt1::Patch::fromRecipe(recipe);
+        QCOMPARE(p.name(), QString("Purple Haze")); // as the recipe writes it
+        QCOMPARE(p.visibleOrder().mid(0, 4), QStringList({"od_ds", "preamp", "fx1", "reverb"}));
+        QVERIFY(p.isOn("fx1"));
+        QVERIFY(!p.isOn("delay"));
+        QCOMPARE(p.typeName("preamp"), QString("MS-1959 I"));
+        QCOMPARE(p.raw("preamp_a_gain"), 70);
+        QCOMPARE(p.raw("preamp_a_sp_type"), 1);
+        QCOMPARE(p.raw("fx1_uni_v_rate"), 40);
+        QCOMPARE(p.raw("reverb_time"), 11);
+    }
+
+    void everySuggestedPresetMaps() {
+        QFile file(":/data/presets.json");
+        QVERIFY(file.open(QIODevice::ReadOnly));
+        const QJsonArray presets = QJsonDocument::fromJson(file.readAll()).object().value("presets").toArray();
+        QVERIFY(presets.size() >= 40);
+        QStringList problems;
+        for (const auto &v : presets) {
+            const QJsonObject o = v.toObject();
+            for (const QString &p : gt1::Patch::recipeProblems(o))
+                problems << o.value("id").toString() + " " + p;
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join("; ")));
+    }
+
+    void keepsLowerCaseInNames() {
+        gt1::Patch p = gt1::Patch::initial();
+        p.setName("Like a Stone 1");
+        QCOMPARE(p.name(), QString("Like a Stone 1"));
+        QCOMPARE(p.toMemory(u01()).left(16), QByteArray("Like a Stone 1  "));
+        QCOMPARE(gt1::Patch::fromRecipe(QJsonObject{{"patchName", "Roads"}}).name(), QString("Roads"));
+        // No accents on the unit: the plain letter instead.
+        p.setName("Ação Ñandú");
+        QCOMPARE(p.name(), QString("Acao Nandu"));
+        QCOMPARE(gt1::Patch::toDisplayAscii("Sonífera Ilha ç Ç ü ß Æ ’ — ~"), QString("Sonifera Ilha c C u ss AE ' - -"));
+        QCOMPARE(gt1::Patch::toDisplayAscii("日本 🎸"), QString("?? ?"));
+    }
+
+    void flagsRecipesTheGt1CannotHold() {
+        const QJsonObject bad = QJsonDocument::fromJson(R"({"patchName":"WAY TOO LONG NAME HERE","chain":[{"block":"preamp","type":"Clean Twin","params":{"gain":500}},{"block":"preamp"},{"block":"delay","params":{"time":5000}}]})").object();
+        const QStringList problems = gt1::Patch::recipeProblems(bad);
+        QCOMPARE(problems.size(), 4);
+        QVERIFY(problems.filter("gain=500").size() == 1);
+        QVERIFY(problems.contains("preamp twice"));
+    }
+
+    // ── Patch model ───────────────────────────────────────────
+    void clampsAndResetsValues() {
+        PatchModel patch;
+        patch.setValue("preamp", "gain", 999);
+        QCOMPARE(patch.value("preamp", "gain"), 120);
+        patch.reset("preamp", "gain");
+        QCOMPARE(patch.value("preamp", "gain"), 30);
+        QCOMPARE(patch.focusParam(), QString("gain"));
+        QVERIFY(patch.dirty());
+    }
+
+    void togglesBlocks() {
+        PatchModel patch;
+        QVERIFY(patch.isOn("preamp"));
+        patch.toggle("preamp");
+        QVERIFY(!patch.isOn("preamp"));
+    }
+
+    void changesTypeAndParameters() {
+        PatchModel patch;
+        patch.setType("fx1", "PHASER");
+        const auto params = patch.block("fx1").value("params").toList();
+        QCOMPARE(params.first().toMap().value("key").toString(), QString("fx1_phaser_type"));
+        patch.setType("fx1", "UNI-V");
+        QCOMPARE(patch.block("fx1").value("params").toList().size(), 3);
+    }
+
+    // ── Pedal memory (capture of U01 "70s US HARD ROCK", 2026-12-06) ──
+    void readsPatchMemory() {
+        const QByteArray memory = u01();
+        QCOMPARE(memory.size(), gt1::PatchSize);
+        const auto p = gt1::Patch::fromMemory(memory);
+        QVERIFY(p.has_value());
+        QCOMPARE(p->name(), QString("70s US HARD ROCK"));
+        QCOMPARE(p->typeName("preamp"), QString("Stack Crunch"));
+        QCOMPARE(p->raw("preamp_a_gain"), 75);
+        QCOMPARE(p->typeName("od_ds"), QString("Crunch"));
+        QCOMPARE(p->typeName("reverb"), QString("Plate"));
+        QCOMPARE(p->raw("delay_delay_time"), 500);
+        const gt1::Patch::Chain chain{0, 1, 4, 8, 10, 14, 17, 5, 11, 15, 2, 13, 12, 6, 7, 9, 18, 3, 19, 16};
+        QCOMPARE(p->chain(), chain);
+    }
+
+    void writesPatchMemoryBackUnchanged() {
+        const QByteArray memory = u01();
+        // Every byte the table knows is read and written back as it was.
+        QCOMPARE(gt1::Patch::fromMemory(memory)->toMemory(memory), memory);
+        // Changes land where they belong.
+        gt1::Patch p = *gt1::Patch::fromMemory(memory);
+        p.setRaw("delay_delay_time", 300);
+        p.setName("NEW ONE");
+        const QByteArray out = p.toMemory(memory);
+        const int at = gt1::Patch::memoryOffset(gt1::ParamTable::instance().find("delay_delay_time")->address);
+        QCOMPARE(quint8(out[at]) * 128 + quint8(out[at + 1]), 300);
+        QCOMPARE(out.left(16), QByteArray("NEW ONE         "));
+    }
+
+    void everyParameterIsInsideTheWrittenAreas() {
+        QSet<int> written;
+        for (const auto &[offset, size] : gt1::PatchWrites)
+            for (int i = offset; i < offset + size; ++i)
+                written.insert(i);
+        QSet<int> used;
+        for (const auto &param : gt1::ParamTable::instance().all())
+            for (int i = 0; i < param.size; ++i) {
+                const int at = gt1::Patch::memoryOffset(param.address) + i;
+                QVERIFY2(written.contains(at), qPrintable(param.key));
+                QVERIFY2(!used.contains(at), qPrintable(param.key + " overlaps"));
+                used.insert(at);
+            }
+        // Never the user text areas.
+        for (int i = 0x580; i < 0x810; ++i)
+            QVERIFY(!written.contains(i));
+    }
+
+    void readsTheUserPatchNames() {
+        FakeGt1 gt1(u01());
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        device.start();
+        QTRY_COMPARE_WITH_TIMEOUT(device.userNames().value(98), QString("SLOT 99"), 5000);
+        QCOMPARE(device.userNames().size(), 99);
+        QCOMPARE(device.userNames().first(), QString("SLOT 1"));
+        QVERIFY(gt1.dt1.isEmpty());
+    }
+
+    void opensAUserPatch() {
+        FakeGt1 gt1(u01());
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        PatchModel model;
+        PedalSlots pedal(&device, &model);
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QSignalSpy opened(&pedal, &PedalSlots::opened);
+        pedal.open(4);
+        QTRY_COMPARE_WITH_TIMEOUT(opened.size(), 1, 5000);
+        QCOMPARE(model.name(), QString("SLOT 5"));
+        QCOMPARE(model.typeName("preamp"), QString("Stack Crunch"));
+        QVERIFY(gt1.dt1.isEmpty());
+    }
+
+    void writesAUserPatchWithABackup() {
+        QTemporaryDir dir;
+        FakeGt1 gt1(u01());
+        const QByteArray before = gt1.user[11];
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        PatchModel model;
+        model.loadRecipe(QVariantMap{{"patchName", "SATISFACTION"}, {"chain", QVariantList{QVariantMap{{"block", "od_ds"}, {"type", "RAT"}}}}});
+        PedalSlots pedal(&device, &model);
+        pedal.setBackupFolder(dir.path());
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QSignalSpy written(&pedal, &PedalSlots::written);
+        pedal.write(11);
+        QTRY_COMPARE_WITH_TIMEOUT(written.size(), 1, 10000);
+        QCOMPARE(written.first().at(1).toBool(), true);
+        QVERIFY2(!pedal.failed(), qPrintable(pedal.status()));
+
+        // The slot holds the edited patch, with the slot's other bytes kept.
+        const auto stored = gt1::Patch::fromMemory(gt1.user[11]);
+        QCOMPARE(stored->name(), QString("SATISFACTION"));
+        QCOMPARE(stored->typeName("od_ds"), QString("RAT"));
+        QCOMPARE(gt1.user[11], model.patch().toMemory(before));
+        QCOMPARE(device.userNames().at(11), QString("SATISFACTION"));
+        for (int i = 0; i < gt1::UserPatchCount; ++i)
+            if (i != 11)
+                QCOMPARE(gt1::Patch::fromMemory(gt1.user[i])->name(), QString("SLOT %1").arg(i + 1));
+
+        // Backup of what was there, in both forms.
+        const QStringList files = QDir(dir.path()).entryList(QDir::Files);
+        QCOMPARE(files.size(), 2);
+        QFile bin(dir.filePath(files.filter(".bin").first()));
+        QVERIFY(bin.open(QIODevice::ReadOnly));
+        QCOMPARE(bin.readAll(), before);
+        QVERIFY(files.filter(".tsl").first().contains("U12-SLOT_12"));
+
+        // Editor mode on first and off at the end; nothing outside the patch areas.
+        QCOMPARE(parse(gt1.dt1.first(), gt1::ModelId)->address, gt1::EditorMode);
+        QCOMPARE(parse(gt1.dt1.last(), gt1::ModelId)->payload, QByteArray(1, '\0'));
+        QVERIFY(!gt1.editorMode);
+        for (const QByteArray &m : gt1.dt1) {
+            const auto a = parse(m, gt1::ModelId)->address;
+            QVERIFY(a == gt1::EditorMode || a == gt1::PatchWrite || (a[0] == 0x60 && a[1] == 0));
+        }
+    }
+
+    void listsWhatTheUnitAdjusted() {
+        QTemporaryDir dir;
+        FakeGt1 gt1(u01());
+        const int gainSw = gt1::Patch::memoryOffset(gt1::ParamTable::instance().find("preamp_a_gain_sw")->address);
+        gt1.refused.insert(gainSw);
+        gt1.temp[gainSw] = 2;
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        PatchModel model;
+        model.setValue("preamp", "gainSw", 0);
+        PedalSlots pedal(&device, &model);
+        pedal.setBackupFolder(dir.path());
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QSignalSpy written(&pedal, &PedalSlots::written);
+        pedal.write(3);
+        QTRY_COMPARE_WITH_TIMEOUT(written.size(), 1, 10000);
+        QVERIFY2(written.first().at(1).toBool(), qPrintable(pedal.status()));
+        QCOMPARE(pedal.adjusted(), QStringList{"preamp a gain sw"});
+        QCOMPARE(int(gt1.user[3][gainSw]), 2); // stored what the unit accepted
+    }
+
+    void restoresABackup() {
+        QTemporaryDir dir;
+        FakeGt1 gt1(u01());
+        const QByteArray original = gt1.user[0];
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        PatchModel model;
+        PedalSlots pedal(&device, &model);
+        pedal.setBackupFolder(dir.path());
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QSignalSpy written(&pedal, &PedalSlots::written);
+        pedal.write(0);
+        QTRY_COMPARE_WITH_TIMEOUT(written.size(), 1, 10000);
+        QCOMPARE(gt1::Patch::fromMemory(gt1.user[0])->name(), QString("NEW PATCH"));
+
+        const QUrl backup = QUrl::fromLocalFile(pedal.lastBackup());
+        const QVariantMap info = pedal.inspectBackup(backup);
+        QVERIFY(info.value("ok").toBool());
+        QCOMPARE(info.value("label").toString(), QString("U01"));
+        QCOMPARE(info.value("name").toString(), QString("SLOT 1"));
+        QTest::qWait(1100); // backups are named by the second
+        pedal.restore(backup);
+        QTRY_COMPARE_WITH_TIMEOUT(written.size(), 2, 10000);
+        QVERIFY2(written.last().at(1).toBool(), qPrintable(pedal.status()));
+        QCOMPARE(gt1.user[0], original);
+        QCOMPARE(QDir(dir.path()).entryList(QDir::Files).size(), 4); // the restore made its own backup
+        QVERIFY(!pedal.inspectBackup(QUrl::fromLocalFile(dir.filePath("other.bin"))).value("ok").toBool());
+    }
+
+    void startsNewPatchesFromARealPatch() {
+        // Values the table only guesses come from a patch read from the unit.
+        const gt1::Patch fresh = gt1::Patch::initial();
+        const gt1::Patch real = *gt1::Patch::fromMemory(u01());
+        for (const char *key : {"eq_low_mid_freq", "preamp_a_mic_level", "fx1_harmonist_hr1c"})
+            QCOMPARE(fresh.raw(key), real.raw(key));
+        QCOMPARE(fresh.typeName("preamp"), QString("Clean Twin"));
+        QCOMPARE(fresh.name(), QString("NEW PATCH"));
+        QVERIFY(!fresh.isOn("od_ds"));
+    }
+
+    void reportsAWriteTheUnitDidNotStore() {
+        QTemporaryDir dir;
+        FakeGt1 gt1(u01());
+        gt1.ignoreWrites = true;
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        PatchModel model;
+        PedalSlots pedal(&device, &model);
+        pedal.setBackupFolder(dir.path());
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 5000);
+        QSignalSpy written(&pedal, &PedalSlots::written);
+        pedal.write(0);
+        QTRY_COMPARE_WITH_TIMEOUT(written.size(), 1, 10000);
+        QCOMPARE(written.first().at(1).toBool(), false);
+        QVERIFY(pedal.failed());
+        QVERIFY(!gt1.editorMode);
+    }
+
+    void savesAndOpensFiles() {
+        QTemporaryDir dir;
+        PatchModel patch;
+        patch.setName("SAVED");
+        patch.setValue("preamp", "gain", 77);
+        const QUrl url = QUrl::fromLocalFile(dir.path() + "/saved");
+        QVERIFY(patch.saveFile(url));
+        QVERIFY(!patch.dirty());
+        PatchModel other;
+        QVERIFY(other.openFile(QUrl::fromLocalFile(dir.path() + "/saved.tsl")));
+        QCOMPARE(other.name(), QString("SAVED"));
+        QCOMPARE(other.value("preamp", "gain"), 77);
+    }
+
+    // ── Theme and language ────────────────────────────────────
+    void themeFallsBack() {
+        QTemporaryDir dir;
+        Theme theme(dir.path());
+        QCOMPARE(theme.accent(), QString("#EE6A33"));
+    }
+
+    void themeReadsAccent() {
+        QTemporaryDir dir;
+        QDir(dir.path()).mkpath("theme");
+        write(dir.path() + "/theme/colors.toml", "accent = \"#112233\"\n");
+        Theme theme(dir.path());
+        QCOMPARE(theme.accent(), QString("#112233"));
+        QCOMPARE(theme.accentForeground(), QString("white"));
+    }
+
+    void translatorFollowsTheLanguageFile() {
+        QTemporaryDir dir;
+        write(dir.path() + "/language", "pt-BR\n");
+        write(dir.path() + "/pt.json", R"({"Save": "Guardar", "Open": "Abrir"})");
+        write(dir.path() + "/pt-BR.json", R"({"Save": "Salvar"})");
+        Translator translator(dir.path() + "/language", dir.path());
+        QCOMPARE(translator.language(), QString("pt-BR"));
+        QCOMPARE(translator.translate("Main", "Save"), QString("Salvar"));
+        QCOMPARE(translator.translate("Main", "Open"), QString("Abrir"));
+        QVERIFY(translator.translate("Main", "Quit").isNull());
+    }
+
+    void shippedCatalogsParse() {
+        for (const QString &code : {QString("en"), QString("pt-BR"), QString("fr"), QString("de"), QString("es"), QString("it")}) {
+            QFile file(QStringLiteral(SRCDIR "/../src/i18n/%1.json").arg(code));
+            QVERIFY2(file.open(QIODevice::ReadOnly), qPrintable(code));
+            QJsonParseError error;
+            QJsonDocument::fromJson(file.readAll(), &error);
+            QCOMPARE(error.error, QJsonParseError::NoError);
+        }
+    }
+};
+
+QTEST_MAIN(Gt1EditorTests)
+#include "gt1-editor_tests.moc"

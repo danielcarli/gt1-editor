@@ -1,0 +1,15 @@
+build/
+*.o
+moc_*
+qrc_*
+Makefile
+.qmake.stash
+pkgbuild/src/
+pkgbuild/pkg/
+pkgbuild/*.pkg.tar.*
+# Old Electron prototype: kept locally as a visual reference only.
+prototypes/
+# Visual inspiration downloaded from the web: not ours to publish.
+referencias/
+dist/
+*.pro.user

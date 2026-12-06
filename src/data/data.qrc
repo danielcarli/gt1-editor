@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/data">
+        <file>params.json</file>
+        <file>blocks.json</file>
+        <file>gear.json</file>
+        <file>presets.json</file>
+        <file>base-patch.bin</file>
+    </qresource>
+</RCC>

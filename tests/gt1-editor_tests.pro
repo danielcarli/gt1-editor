@@ -1,0 +1,11 @@
+QT += core gui testlib
+CONFIG += c++20 testcase
+TARGET = gt1-editor_tests
+TEMPLATE = app
+
+include(../gt1-core.pri)
+INCLUDEPATH += ../src
+
+HEADERS += ../src/app/library.h ../src/app/pedalslots.h ../src/app/patchmodel.h ../src/app/theme.h ../src/app/translator.h fakemidi.h
+SOURCES += gt1-editor_tests.cpp ../src/app/library.cpp ../src/app/pedalslots.cpp ../src/app/patchmodel.cpp ../src/app/theme.cpp ../src/app/translator.cpp
+DEFINES += SRCDIR=\\\"$$PWD\\\"

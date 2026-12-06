@@ -1,0 +1,3811 @@
+{
+ "note": "Suggested starting points, not official BOSS patches. Gear facts marked 'reportedly' are not confirmed; the Brazilian recipes were set by ear.",
+ "presets": [
+  {
+   "id": "satisfaction",
+   "song": "(I Can't Get No) Satisfaction",
+   "artist": "The Rolling Stones",
+   "year": 1965,
+   "guitarist": "Keith Richards",
+   "genre": "rock",
+   "patchName": "SATISFACTION",
+   "gear": {
+    "guitar": "Gibson Les Paul Standard with Bigsby (reportedly)",
+    "amp": "unclear (Fender amps reported at RCA Hollywood)",
+    "effects": [
+     "Gibson Maestro FZ-1 Fuzz-Tone"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "'60s Fuzz",
+     "params": {
+      "drive": 70,
+      "bottom": -5,
+      "tone": 20,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 35,
+      "bass": 50,
+      "middle": 55,
+      "treble": 55,
+      "presence": 45,
+      "level": 50,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Spring",
+     "params": {
+      "time": 1.2,
+      "pre_delay": 0,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Maestro FZ-1 fuzz into a clean amp: the thin, buzzy, horn-like fuzz that Keith meant as a guide for a brass section.",
+     "tips": "Play the riff on the A and D strings around the 2nd fret with even down-strokes."
+    },
+    "pt-BR": {
+     "tone": "Um fuzz Maestro FZ-1 num amp limpo: fuzz fino, zumbido e parecido com metais, que Keith pensou como guia para um naipe de sopros.",
+     "tips": "Toque o riff nas cordas Lá e Ré, perto da 2ª casa, com palhetadas para baixo regulares."
+    },
+    "fr": {
+     "tone": "Une fuzz Maestro FZ-1 dans un ampli clair : un fuzz fin, bourdonnant, façon cuivres, que Keith voyait comme un guide pour une section de cuivres.",
+     "tips": "Jouez le riff sur les cordes la et ré autour de la 2e case, attaques vers le bas régulières."
+    },
+    "de": {
+     "tone": "Ein Maestro-FZ-1-Fuzz in einen cleanen Amp: dünner, summender, bläserartiger Fuzz, den Keith als Vorlage für einen Bläsersatz gedacht hatte.",
+     "tips": "Riff auf A- und D-Saite um den 2. Bund mit gleichmäßigen Abschlägen."
+    },
+    "es": {
+     "tone": "Un fuzz Maestro FZ-1 en un ampli limpio: fuzz fino, zumbón y parecido a metales, que Keith pensó como guía para una sección de vientos.",
+     "tips": "Toca el riff en las cuerdas La y Re cerca del 2.º traste con púa hacia abajo pareja."
+    },
+    "it": {
+     "tone": "Un fuzz Maestro FZ-1 in un ampli pulito: fuzz sottile, ronzante, simile ai fiati, che Keith pensava come traccia per una sezione fiati.",
+     "tips": "Suona il riff sulle corde La e Re intorno al 2° tasto con pennate in giù regolari."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/(I_Can%27t_Get_No)_Satisfaction",
+    "https://en.wikipedia.org/wiki/Maestro_FZ-1_Fuzz-Tone"
+   ]
+  },
+  {
+   "id": "beatles-day-tripper",
+   "song": "Day Tripper",
+   "artist": "The Beatles",
+   "year": 1965,
+   "guitarist": "George Harrison / John Lennon",
+   "genre": "pop rock",
+   "patchName": "DAY TRIPPER",
+   "gear": {
+    "guitar": "Reportedly Gretsch Tennessean and Epiphone Casino (exact guitar on the riff unconfirmed)",
+    "amp": "Vox AC30 / AC100 era Vox amps",
+    "effects": [
+     "None (amp tone)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "VO Drive",
+     "params": {
+      "gain": 45,
+      "bass": 45,
+      "middle": 55,
+      "treble": 65,
+      "presence": 55,
+      "level": 60,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.8,
+      "pre_delay": 5,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A lightly driven Vox-style crunch with bright, woody mids; no pedals, just guitar into a pushed AC30.",
+     "tips": "Play the riff on the bridge pickup with firm downstrokes and let the amp break up on accents."
+    },
+    "pt-BR": {
+     "tone": "Crunch leve estilo Vox, com médios amadeirados e brilho; sem pedais, só guitarra num AC30 empurrado.",
+     "tips": "Toque o riff no captador da ponte com palhetadas firmes para baixo e deixe o amp saturar nos acentos."
+    },
+    "fr": {
+     "tone": "Un crunch léger façon Vox, aux médiums boisés et brillants ; pas de pédales, juste une guitare dans un AC30 poussé.",
+     "tips": "Jouez le riff sur le micro chevalet en aller fermes et laissez l'ampli saturer sur les accents."
+    },
+    "de": {
+     "tone": "Leicht angezerrter Vox-Crunch mit hellen, holzigen Mitten; keine Pedale, nur Gitarre in einen angeblasenen AC30.",
+     "tips": "Spiele das Riff am Steg-Pickup mit kräftigen Abschlägen und lass den Amp bei Akzenten zerren."
+    },
+    "es": {
+     "tone": "Crunch ligero estilo Vox, con medios amaderados y brillantes; sin pedales, solo guitarra a un AC30 empujado.",
+     "tips": "Toca el riff en la pastilla del puente con púas firmes hacia abajo y deja que el ampli sature en los acentos."
+    },
+    "it": {
+     "tone": "Crunch leggero in stile Vox, con medi legnosi e brillanti; niente pedali, solo chitarra in un AC30 spinto.",
+     "tips": "Suona il riff sul pickup al ponte con pennate decise in giù e lascia saturare l'ampli sugli accenti."
+    }
+   },
+   "sources": [
+    "https://www.guitarworld.com/features/the-beatles-guitar-bass-tones-legacy",
+    "https://www.rickresource.com/forum/viewtopic.php?p=51124",
+    "https://www.musicradar.com/news/guitars/the-beatles-fab-gear-25-key-pieces-of-kit-594134"
+   ]
+  },
+  {
+   "id": "purple-haze",
+   "song": "Purple Haze",
+   "artist": "The Jimi Hendrix Experience",
+   "year": 1967,
+   "guitarist": "Jimi Hendrix",
+   "genre": "psychedelic",
+   "patchName": "PURPLE HAZE",
+   "gear": {
+    "guitar": "Fender Stratocaster",
+    "amp": "Marshall 100W stack (reportedly a Super Lead)",
+    "effects": [
+     "Dallas Arbiter Fuzz Face",
+     "Roger Mayer Octavia (on the solo)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "'60s Fuzz",
+     "params": {
+      "drive": 90,
+      "bottom": 5,
+      "tone": 10,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 50,
+      "bass": 50,
+      "middle": 60,
+      "treble": 60,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.2,
+      "pre_delay": 10,
+      "effect_level": 20
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A germanium Fuzz Face pushing a loud Marshall: thick, woolly fuzz that cleans up when you roll the guitar volume back.",
+     "tips": "Use the bridge pickup for the riff and lower the guitar volume a little for the cleaner chords."
+    },
+    "pt-BR": {
+     "tone": "Um Fuzz Face de germânio empurrando um Marshall alto: fuzz grosso e aveludado que limpa quando você baixa o volume da guitarra.",
+     "tips": "Use o captador da ponte no riff e baixe um pouco o volume da guitarra para os acordes mais limpos."
+    },
+    "fr": {
+     "tone": "Une Fuzz Face au germanium qui pousse un Marshall à fond : un fuzz épais et laineux qui s'éclaircit quand on baisse le volume de la guitare.",
+     "tips": "Micro chevalet pour le riff, et baissez un peu le volume de la guitare pour les accords plus clairs."
+    },
+    "de": {
+     "tone": "Ein Germanium-Fuzz-Face vor einem lauten Marshall: dicker, wolliger Fuzz, der aufklart, wenn man das Gitarrenvolumen zurückdreht.",
+     "tips": "Steg-Pickup für das Riff; für die saubereren Akkorde das Volumen an der Gitarre etwas zurücknehmen."
+    },
+    "es": {
+     "tone": "Un Fuzz Face de germanio empujando un Marshall a todo volumen: fuzz grueso y lanoso que se limpia al bajar el volumen de la guitarra.",
+     "tips": "Usa la pastilla del puente para el riff y baja un poco el volumen de la guitarra para los acordes más limpios."
+    },
+    "it": {
+     "tone": "Un Fuzz Face al germanio che spinge un Marshall ad alto volume: fuzz spesso e lanoso che si pulisce abbassando il volume della chitarra.",
+     "tips": "Pickup al ponte per il riff; abbassa un po' il volume della chitarra per gli accordi più puliti."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Purple_Haze",
+    "https://equipboard.com/pros/jimi-hendrix"
+   ]
+  },
+  {
+   "id": "sunshine-of-your-love",
+   "song": "Sunshine of Your Love",
+   "artist": "Cream",
+   "year": 1967,
+   "guitarist": "Eric Clapton",
+   "genre": "blues rock",
+   "patchName": "SUNSHINE LOVE",
+   "gear": {
+    "guitar": "1964 Gibson SG 'The Fool'",
+    "amp": "Marshall 100W stack (reportedly JTM45/100)",
+    "effects": [
+     "none; 'woman tone' from neck pickup with guitar tone rolled off"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "MS-1959 I",
+     "params": {
+      "gain": 80,
+      "bass": 60,
+      "middle": 70,
+      "treble": 30,
+      "presence": 25,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "eq",
+     "type": null,
+     "params": {
+      "low_gain": 0,
+      "low_mid_gain": 2,
+      "high_mid_gain": 0,
+      "high_gain": -8,
+      "level": 0
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "Clapton's 'woman tone': a cranked Marshall with the neck humbucker and the tone knob rolled almost off, for a fat, vocal, sustaining lead.",
+     "tips": "Play on the neck pickup with the guitar tone knob near zero and the volume full up."
+    },
+    "pt-BR": {
+     "tone": "O 'woman tone' de Clapton: um Marshall no talo com o humbucker do braço e o tone quase zerado, para um lead gordo, vocal e com sustain.",
+     "tips": "Toque no captador do braço com o tone da guitarra quase no zero e o volume no máximo."
+    },
+    "fr": {
+     "tone": "Le « woman tone » de Clapton : un Marshall poussé, micro manche et potard de tonalité presque fermé, pour un lead gras, vocal et soutenu.",
+     "tips": "Jouez sur le micro manche, tonalité de la guitare presque à zéro et volume à fond."
+    },
+    "de": {
+     "tone": "Claptons 'Woman Tone': ein aufgerissener Marshall mit Hals-Humbucker und fast zugedrehter Tonblende für einen fetten, singenden Lead mit viel Sustain.",
+     "tips": "Hals-Pickup, Tonregler der Gitarre fast auf null, Volumen voll auf."
+    },
+    "es": {
+     "tone": "El 'woman tone' de Clapton: un Marshall al máximo con la pastilla del mástil y el tono casi cerrado, para un solo gordo, vocal y con sustain.",
+     "tips": "Toca con la pastilla del mástil, el tono de la guitarra casi a cero y el volumen al máximo."
+    },
+    "it": {
+     "tone": "Il 'woman tone' di Clapton: un Marshall tirato con l'humbucker al manico e il tono quasi chiuso, per un lead grasso, vocale e con sustain.",
+     "tips": "Suona sul pickup al manico con il tono della chitarra quasi a zero e il volume al massimo."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sunshine_of_Your_Love",
+    "https://en.wikipedia.org/wiki/The_Fool_(guitar)"
+   ]
+  },
+  {
+   "id": "whole-lotta-love",
+   "song": "Whole Lotta Love",
+   "artist": "Led Zeppelin",
+   "year": 1969,
+   "guitarist": "Jimmy Page",
+   "genre": "hard rock",
+   "patchName": "WHOLE LOTTA LOVE",
+   "gear": {
+    "guitar": "1959 Gibson Les Paul Standard",
+    "amp": "Vox Super Beatle with Rickenbacker Transonic cabinets (per Page; Marshall also reported)",
+    "effects": [
+     "studio echo/reverb on the breakdown"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "VO Drive",
+     "params": {
+      "gain": 65,
+      "bass": 55,
+      "middle": 60,
+      "treble": 55,
+      "presence": 45,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Plate",
+     "params": {
+      "time": 1.8,
+      "pre_delay": 20,
+      "effect_level": 20
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Les Paul into a pushed Vox-style amp: a raw, mid-forward crunch that lets each note of the riff bark.",
+     "tips": "Bridge pickup, palm-mute lightly and let the open E ring between the riff notes."
+    },
+    "pt-BR": {
+     "tone": "Uma Les Paul num amp tipo Vox forçado: crunch cru e com médios à frente, que faz cada nota do riff latir.",
+     "tips": "Captador da ponte, abafe levemente com a palma e deixe o Mi solto soar entre as notas do riff."
+    },
+    "fr": {
+     "tone": "Une Les Paul dans un ampli type Vox poussé : un crunch brut et médium qui fait aboyer chaque note du riff.",
+     "tips": "Micro chevalet, palm mute léger, et laissez sonner le mi à vide entre les notes du riff."
+    },
+    "de": {
+     "tone": "Eine Les Paul in einen angezerrten Vox-artigen Amp: roher, mittiger Crunch, bei dem jeder Ton des Riffs bellt.",
+     "tips": "Steg-Pickup, leicht abdämpfen und die leere E-Saite zwischen den Riff-Tönen klingen lassen."
+    },
+    "es": {
+     "tone": "Una Les Paul en un ampli tipo Vox apretado: crunch crudo y con medios al frente que hace ladrar cada nota del riff.",
+     "tips": "Pastilla del puente, apagado de palma suave y deja sonar el Mi al aire entre las notas del riff."
+    },
+    "it": {
+     "tone": "Una Les Paul in un ampli tipo Vox spinto: crunch grezzo e mediososo che fa abbaiare ogni nota del riff.",
+     "tips": "Pickup al ponte, palm mute leggero e lascia suonare il Mi a vuoto tra le note del riff."
+    }
+   },
+   "sources": [
+    "https://www.guitarworld.com/news/jimmy-page-reveals-the-amp-he-really-used-to-record-whole-lotta-love",
+    "https://en.wikipedia.org/wiki/Whole_Lotta_Love"
+   ]
+  },
+  {
+   "id": "paranoid",
+   "song": "Paranoid",
+   "artist": "Black Sabbath",
+   "year": 1970,
+   "guitarist": "Tony Iommi",
+   "genre": "metal",
+   "patchName": "PARANOID",
+   "gear": {
+    "guitar": "Gibson SG Special (1965 'Monkey' SG)",
+    "amp": "Laney Supergroup 100W",
+    "effects": [
+     "Dallas Rangemaster treble booster"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Treble Boost",
+     "params": {
+      "drive": 80,
+      "bottom": 5,
+      "tone": 0,
+      "effect_level": 70
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Stack Crunch",
+     "params": {
+      "gain": 70,
+      "bass": 55,
+      "middle": 65,
+      "treble": 55,
+      "presence": 45,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 30,
+      "release": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A treble booster slamming a Laney stack: the original heavy-metal crunch, gritty and midrange-heavy rather than scooped.",
+     "tips": "Bridge pickup, tight down-strokes on the E-string pedal riff."
+    },
+    "pt-BR": {
+     "tone": "Um treble booster socando um Laney: o crunch original do heavy metal, sujo e cheio de médios, sem médios cavados.",
+     "tips": "Captador da ponte e palhetadas para baixo firmes no riff da corda Mi."
+    },
+    "fr": {
+     "tone": "Un treble booster qui sature une tête Laney : le crunch originel du heavy metal, granuleux et riche en médiums, pas creusé.",
+     "tips": "Micro chevalet, attaques vers le bas bien serrées sur le riff en mi."
+    },
+    "de": {
+     "tone": "Ein Treble-Booster, der ein Laney-Topteil anbläst: der Ur-Crunch des Heavy Metal, rau und mittenbetont statt ausgehöhlt.",
+     "tips": "Steg-Pickup, straffe Abschläge auf dem E-Saiten-Riff."
+    },
+    "es": {
+     "tone": "Un treble booster empujando un Laney: el crunch original del heavy metal, áspero y con medios, sin vaciar.",
+     "tips": "Pastilla del puente y púa hacia abajo firme en el riff sobre el Mi."
+    },
+    "it": {
+     "tone": "Un treble booster che spinge un Laney: il crunch originale dell'heavy metal, ruvido e ricco di medi, non scavato.",
+     "tips": "Pickup al ponte, pennate in giù decise sul riff sul Mi."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Paranoid_(Black_Sabbath_song)",
+    "https://equipboard.com/pros/tony-iommi"
+   ]
+  },
+  {
+   "id": "smoke-on-the-water",
+   "song": "Smoke on the Water",
+   "artist": "Deep Purple",
+   "year": 1972,
+   "guitarist": "Ritchie Blackmore",
+   "genre": "hard rock",
+   "patchName": "SMOKE ON WATER",
+   "gear": {
+    "guitar": "Fender Stratocaster",
+    "amp": "Marshall Major 200W (modified)",
+    "effects": [
+     "Hornby Skewes treble booster (reportedly)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Treble Boost",
+     "params": {
+      "drive": 50,
+      "bottom": 0,
+      "tone": 10,
+      "effect_level": 70
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 55,
+      "bass": 45,
+      "middle": 65,
+      "treble": 60,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Strat hitting a loud Marshall through a treble booster: bright, cutting crunch with a clear attack on the fourths.",
+     "tips": "Play the riff with the fingers or a pick on the D and G strings, bridge pickup."
+    },
+    "pt-BR": {
+     "tone": "Uma Strat num Marshall alto com treble booster: crunch brilhante e cortante, com ataque claro nas quartas.",
+     "tips": "Toque o riff nas cordas Ré e Sol com dedos ou palheta, captador da ponte."
+    },
+    "fr": {
+     "tone": "Une Strat dans un Marshall fort via un treble booster : crunch brillant et tranchant, attaque nette sur les quartes.",
+     "tips": "Jouez le riff sur les cordes ré et sol, aux doigts ou au médiator, micro chevalet."
+    },
+    "de": {
+     "tone": "Eine Strat über einen Treble-Booster in einen lauten Marshall: heller, durchsetzungsstarker Crunch mit klarem Anschlag auf den Quarten.",
+     "tips": "Riff auf D- und G-Saite, mit Fingern oder Plektrum, Steg-Pickup."
+    },
+    "es": {
+     "tone": "Una Strat en un Marshall fuerte con treble booster: crunch brillante y cortante con ataque claro en las cuartas.",
+     "tips": "Toca el riff en las cuerdas Re y Sol, con dedos o púa, pastilla del puente."
+    },
+    "it": {
+     "tone": "Una Strat in un Marshall a volume con treble booster: crunch brillante e tagliente, attacco chiaro sulle quarte.",
+     "tips": "Suona il riff sulle corde Re e Sol, con dita o plettro, pickup al ponte."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Smoke_on_the_Water",
+    "https://equipboard.com/pros/ritchie-blackmore"
+   ]
+  },
+  {
+   "id": "bohemian-rhapsody",
+   "song": "Bohemian Rhapsody (solo)",
+   "artist": "Queen",
+   "year": 1975,
+   "guitarist": "Brian May",
+   "genre": "rock",
+   "patchName": "BO RHAPSODY",
+   "gear": {
+    "guitar": "'Red Special' (home-built, Burns Tri-Sonic pickups)",
+    "amp": "Vox AC30",
+    "effects": [
+     "treble booster (homemade, Rangemaster-style)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Treble Boost",
+     "params": {
+      "drive": 70,
+      "bottom": 0,
+      "tone": 10,
+      "effect_level": 70
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "VO Lead",
+     "params": {
+      "gain": 60,
+      "bass": 50,
+      "middle": 60,
+      "treble": 55,
+      "presence": 45,
+      "level": 50,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Plate",
+     "params": {
+      "time": 2.0,
+      "pre_delay": 20,
+      "effect_level": 25
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A treble booster into a cranked Vox AC30: a smooth, singing, violin-like lead with lots of midrange.",
+     "tips": "May picks with a sixpence coin; try the neck and middle pickups together for the solo."
+    },
+    "pt-BR": {
+     "tone": "Um treble booster num Vox AC30 no talo: lead suave e cantado, quase de violino, com muitos médios.",
+     "tips": "May palheta com uma moeda; experimente os captadores do braço e do meio juntos no solo."
+    },
+    "fr": {
+     "tone": "Un treble booster dans un Vox AC30 poussé : un lead doux et chantant, presque un violon, riche en médiums.",
+     "tips": "May joue avec une pièce de six pence ; essayez micros manche et milieu ensemble pour le solo."
+    },
+    "de": {
+     "tone": "Ein Treble-Booster in einen aufgerissenen Vox AC30: weicher, singender, fast geigenartiger Lead mit viel Mitten.",
+     "tips": "May spielt mit einer Sixpence-Münze; für das Solo Hals- und Mittel-Pickup kombinieren."
+    },
+    "es": {
+     "tone": "Un treble booster en un Vox AC30 al máximo: solo suave y cantado, casi como un violín, con muchos medios.",
+     "tips": "May toca con una moneda de seis peniques; prueba las pastillas del mástil y central juntas en el solo."
+    },
+    "it": {
+     "tone": "Un treble booster in un Vox AC30 tirato: lead morbido e cantato, quasi un violino, con tanti medi.",
+     "tips": "May suona con una moneta da sixpence; prova pickup al manico e centrale insieme per l'assolo."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
+    "https://en.wikipedia.org/wiki/Red_Special",
+    "https://equipboard.com/pros/brian-may"
+   ]
+  },
+  {
+   "id": "eagles-hotel-california-solo",
+   "song": "Hotel California",
+   "artist": "Eagles",
+   "year": 1976,
+   "guitarist": "Don Felder / Joe Walsh",
+   "genre": "soft rock",
+   "patchName": "HOTEL CALIFORNIA",
+   "gear": {
+    "guitar": "Don Felder: 1959 Gibson Les Paul; Joe Walsh: Fender Telecaster",
+    "amp": "Felder: a pair of small Orange amps (per producer Bill Szymczyk); Walsh: Fender Deluxes",
+    "effects": [
+     "Echoplex (reported)",
+     "Boss CE-1 chorus (reported, unconfirmed)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "Orange Rocker",
+     "params": {
+      "gain": 55,
+      "bass": 50,
+      "middle": 65,
+      "treble": 55,
+      "presence": 45,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Tape Echo",
+     "params": {
+      "time": 380,
+      "feedback": 20,
+      "effect_level": 30,
+      "high_cut": "4.00k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Plate",
+     "params": {
+      "time": 2.0,
+      "pre_delay": 20,
+      "effect_level": 25
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A singing, medium-gain Les Paul through small Orange amps, with a touch of tape echo for the harmonized solo lines.",
+     "tips": "Use the neck humbucker, lots of controlled vibrato, and roll the volume back slightly for the cleaner fills."
+    },
+    "pt-BR": {
+     "tone": "Les Paul cantando com ganho médio em amps Orange pequenos, com um toque de eco de fita para as linhas harmonizadas do solo.",
+     "tips": "Use o humbucker do braço, vibrato controlado e baixe um pouco o volume para os fills mais limpos."
+    },
+    "fr": {
+     "tone": "Une Les Paul chantante à gain moyen dans de petits amplis Orange, avec une pointe d'écho à bande pour les lignes de solo harmonisées.",
+     "tips": "Utilisez le humbucker manche, beaucoup de vibrato contrôlé, et baissez un peu le volume pour les fills plus clairs."
+    },
+    "de": {
+     "tone": "Singende Les Paul mit mittlerem Gain durch kleine Orange-Amps, mit etwas Tape-Echo für die harmonisierten Sololinien.",
+     "tips": "Nutze den Hals-Humbucker, kontrolliertes Vibrato und dreh das Volume für cleanere Fills leicht zurück."
+    },
+    "es": {
+     "tone": "Les Paul cantarina con ganancia media en amplis Orange pequeños, con un toque de eco de cinta para las líneas armonizadas del solo.",
+     "tips": "Usa el humbucker del mástil, mucho vibrato controlado y baja un poco el volumen para los rellenos más limpios."
+    },
+    "it": {
+     "tone": "Una Les Paul che canta a medio gain in piccoli ampli Orange, con un tocco di eco a nastro per le linee armonizzate dell'assolo.",
+     "tips": "Usa l'humbucker al manico, vibrato controllato e abbassa un po' il volume per i fill più puliti."
+    }
+   },
+   "sources": [
+    "https://www.guitarworld.com/artists/guitarists/the-eagles-hotel-california-guitar-gear",
+    "https://reverb.com/news/the-gear-of-the-eagles",
+    "https://www.guitarworld.com/news/joe-walsh-hotel-california-leads"
+   ]
+  },
+  {
+   "id": "fleetwood-mac-go-your-own-way",
+   "song": "Go Your Own Way",
+   "artist": "Fleetwood Mac",
+   "year": 1977,
+   "guitarist": "Lindsey Buckingham",
+   "genre": "soft rock",
+   "patchName": "GO YOUR OWN WAY",
+   "gear": {
+    "guitar": "Rick Turner-modified Fender Stratocaster with Alembic Stratoblaster boost",
+    "amp": "Hiwatt Custom 100",
+    "effects": [
+     "Alembic Stratoblaster (onboard boost, gain maxed)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Treble Boost",
+     "params": {
+      "drive": 70,
+      "bottom": 0,
+      "tone": 10,
+      "effect_level": 70
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Stack Crunch",
+     "params": {
+      "gain": 50,
+      "bass": 45,
+      "middle": 60,
+      "treble": 60,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Strat slammed by an onboard boost into a loud, clean-headroom British amp: thick, biting, mid-forward distortion.",
+     "tips": "Hybrid-pick the chords with your fingers for Buckingham's snap; drive comes from the boost more than the amp."
+    },
+    "pt-BR": {
+     "tone": "Strat empurrada por um booster interno num amp britânico de muito headroom: distorção encorpada, mordida e com médios à frente.",
+     "tips": "Toque os acordes com dedos e palheta para o estalo de Buckingham; a saturação vem mais do booster que do amp."
+    },
+    "fr": {
+     "tone": "Une Strat poussée par un booster intégré dans un ampli anglais à forte réserve : une saturation épaisse, mordante, aux médiums en avant.",
+     "tips": "Jouez les accords en hybride doigts/médiator pour le claquant de Buckingham ; le grain vient surtout du booster."
+    },
+    "de": {
+     "tone": "Eine Strat, per eingebautem Booster in einen lauten britischen Amp mit viel Headroom getrieben: dicke, bissige, mittige Zerre.",
+     "tips": "Spiele die Akkorde hybrid mit Fingern und Plektrum; die Zerre kommt mehr vom Booster als vom Amp."
+    },
+    "es": {
+     "tone": "Una Strat empujada por un booster interno a un ampli británico con mucho headroom: distorsión gruesa, mordiente y con medios al frente.",
+     "tips": "Toca los acordes en híbrido dedos/púa para el chasquido de Buckingham; la saturación viene más del booster que del ampli."
+    },
+    "it": {
+     "tone": "Una Strat spinta da un booster interno in un ampli britannico con molto headroom: distorsione corposa, mordente e con medi in avanti.",
+     "tips": "Suona gli accordi in ibrido dita/plettro; la saturazione viene più dal booster che dall'ampli."
+    }
+   },
+   "sources": [
+    "https://www.guitarplayer.com/guitarists/lindsey-buckingham-on-joining-fleetwood-mac-with-stevie-nicks-and-cutting-their-breakthrough-hit-album-ive-never-felt-any-need-to-try-to-fit-into-anyone-elses-shoes-i-just-do-what-i-do",
+    "https://equipboard.com/albums/fleetwood-mac-rumours",
+    "https://en.wikipedia.org/wiki/Go_Your_Own_Way"
+   ]
+  },
+  {
+   "id": "bee-gees-stayin-alive",
+   "song": "Stayin' Alive",
+   "artist": "Bee Gees",
+   "year": 1977,
+   "guitarist": "Alan Kendall / Barry Gibb",
+   "genre": "pop",
+   "patchName": "STAYIN ALIVE",
+   "gear": {
+    "guitar": "Unconfirmed for the session (Kendall reportedly played a Fender Stratocaster live)",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Studio compression"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 50,
+      "attack": 50,
+      "tone": 5,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 25,
+      "bass": 40,
+      "middle": 50,
+      "treble": 60,
+      "presence": 55,
+      "level": 60,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "fx1",
+     "type": "PHASER",
+     "params": {
+      "rate": 20,
+      "depth": 30,
+      "manual": 50,
+      "reso": 20,
+      "effect_level": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.8,
+      "pre_delay": 5,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A clean, compressed disco 'chicken scratch' tone; a light phaser (a creative addition) adds 70s motion to the cyclic riff.",
+     "tips": "Lock the muted scratch strokes to the hi-hat at about 104 BPM; turn the phaser off for a drier take."
+    },
+    "pt-BR": {
+     "tone": "Clean comprimido de 'chicken scratch' disco; um phaser leve (adição criativa) dá movimento setentista ao riff cíclico.",
+     "tips": "Encaixe as palhetadas abafadas no chimbal a cerca de 104 BPM; desligue o phaser para um som mais seco."
+    },
+    "fr": {
+     "tone": "Un clair compressé de « chicken scratch » disco ; un léger phaser (ajout créatif) apporte le mouvement seventies au riff cyclique.",
+     "tips": "Calez les grattés étouffés sur le charleston à environ 104 BPM ; coupez le phaser pour un son plus sec."
+    },
+    "de": {
+     "tone": "Cleaner, komprimierter Disco-'Chicken Scratch'; ein leichter Phaser (kreative Ergänzung) bringt 70er-Bewegung ins zyklische Riff.",
+     "tips": "Leg die gedämpften Scratch-Anschläge auf die Hi-Hat bei ca. 104 BPM; Phaser aus für einen trockeneren Sound."
+    },
+    "es": {
+     "tone": "Clean comprimido de 'chicken scratch' disco; un phaser ligero (añadido creativo) da movimiento setentero al riff cíclico.",
+     "tips": "Encaja los rasgueos apagados con el charles a unos 104 BPM; apaga el phaser para un sonido más seco."
+    },
+    "it": {
+     "tone": "Clean compresso da 'chicken scratch' disco; un phaser leggero (aggiunta creativa) dà movimento anni '70 al riff ciclico.",
+     "tips": "Aggancia le pennate stoppate al charleston a circa 104 BPM; spegni il phaser per un suono più asciutto."
+    }
+   },
+   "sources": [
+    "https://www.soundonsound.com/techniques/classic-tracks-bee-gees-stayin-alive",
+    "https://en.wikipedia.org/wiki/Alan_Kendall",
+    "https://www.mixonline.com/recording/classic-tracks/classic-tracks-bee-gees-stayin-alive-375614"
+   ]
+  },
+  {
+   "id": "eruption",
+   "song": "Eruption",
+   "artist": "Van Halen",
+   "year": 1978,
+   "guitarist": "Eddie Van Halen",
+   "genre": "hard rock",
+   "patchName": "ERUPTION",
+   "gear": {
+    "guitar": "'Frankenstrat' (Strat-style with a single PAF humbucker)",
+    "amp": "Marshall 1959 Super Lead 100W (voltage lowered with a Variac)",
+    "effects": [
+     "MXR Phase 90",
+     "Univox EC-80 echo (Echoplex also cited)",
+     "studio reverb"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 80,
+      "bass": 55,
+      "middle": 60,
+      "treble": 65,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "fx1",
+     "type": "PHASER",
+     "params": {
+      "rate": 25,
+      "depth": 60,
+      "reso": 30,
+      "effect_level": 50
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Tape Echo",
+     "params": {
+      "time": 250,
+      "feedback": 20,
+      "effect_level": 30,
+      "high_cut": "5.00k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 2.5,
+      "pre_delay": 20,
+      "effect_level": 35
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "The 'brown sound': a cranked Plexi-style Marshall at reduced voltage, a slow phaser and a short echo inside a big room.",
+     "tips": "Bridge humbucker; for the tapping section, keep the left hand muting the unused strings."
+    },
+    "pt-BR": {
+     "tone": "O 'brown sound': Marshall tipo Plexi no talo com voltagem reduzida, phaser lento e eco curto numa sala grande.",
+     "tips": "Humbucker da ponte; no tapping, use a mão esquerda para abafar as cordas que não estão em uso."
+    },
+    "fr": {
+     "tone": "Le « brown sound » : un Marshall type Plexi à fond sous tension réduite, un phaser lent et un écho court dans une grande salle.",
+     "tips": "Humbucker chevalet ; pendant le tapping, étouffez les cordes inutilisées avec la main gauche."
+    },
+    "de": {
+     "tone": "Der 'Brown Sound': ein aufgerissener Plexi-Marshall mit reduzierter Spannung, langsamer Phaser und kurzes Echo in großem Raum.",
+     "tips": "Steg-Humbucker; beim Tapping die ungenutzten Saiten mit der Greifhand abdämpfen."
+    },
+    "es": {
+     "tone": "El 'brown sound': un Marshall tipo Plexi al máximo con voltaje reducido, phaser lento y eco corto en una sala grande.",
+     "tips": "Humbucker del puente; en el tapping, apaga con la mano izquierda las cuerdas que no usas."
+    },
+    "it": {
+     "tone": "Il 'brown sound': un Marshall tipo Plexi tirato a tensione ridotta, phaser lento ed eco corta in una grande stanza.",
+     "tips": "Humbucker al ponte; nel tapping smorza con la mano sinistra le corde non usate."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Eruption_(instrumental)",
+    "https://equipboard.com/pros/eddie-van-halen"
+   ]
+  },
+  {
+   "id": "sultans-of-swing",
+   "song": "Sultans of Swing",
+   "artist": "Dire Straits",
+   "year": 1978,
+   "guitarist": "Mark Knopfler",
+   "genre": "rock",
+   "patchName": "SULTANS SWING",
+   "gear": {
+    "guitar": "1961 Fender Stratocaster",
+    "amp": "Fender Vibrolux on the demo/live (album amp disputed; Twin Reverb also cited)",
+    "effects": [
+     "possibly a compressor (unconfirmed)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 30,
+      "attack": 60,
+      "tone": 5,
+      "level": 50
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 30,
+      "bass": 45,
+      "middle": 55,
+      "treble": 65,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Spring",
+     "params": {
+      "time": 1.5,
+      "pre_delay": 0,
+      "effect_level": 20
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Strat in the in-between position into a clean Fender amp: glassy, quacky and dynamic, all in the fingerpicking.",
+     "tips": "Select the neck+middle position and fingerpick with thumb and two fingers, no pick."
+    },
+    "pt-BR": {
+     "tone": "Uma Strat na posição intermediária num Fender limpo: cristalino, anasalado e dinâmico, tudo no dedilhado.",
+     "tips": "Use a posição braço+meio e toque com polegar e dois dedos, sem palheta."
+    },
+    "fr": {
+     "tone": "Une Strat en position intermédiaire dans un Fender clair : cristallin, nasillard et dynamique, tout est dans le jeu aux doigts.",
+     "tips": "Position manche+milieu, et jouez avec le pouce et deux doigts, sans médiator."
+    },
+    "de": {
+     "tone": "Eine Strat in der Zwischenposition in einen cleanen Fender: glasig, quäkig und dynamisch, alles mit den Fingern gespielt.",
+     "tips": "Hals+Mitte wählen und mit Daumen und zwei Fingern zupfen, ohne Plektrum."
+    },
+    "es": {
+     "tone": "Una Strat en posición intermedia en un Fender limpio: cristalino, nasal y dinámico, todo en el fingerpicking.",
+     "tips": "Posición mástil+central y toca con pulgar y dos dedos, sin púa."
+    },
+    "it": {
+     "tone": "Una Strat in posizione intermedia in un Fender pulito: cristallino, nasale e dinamico, tutto nel fingerpicking.",
+     "tips": "Posizione manico+centrale e suona con pollice e due dita, senza plettro."
+    }
+   },
+   "sources": [
+    "https://guitarworld.com/artists/mark-knopfler-discusses-his-61-strat-and-sultans-swing",
+    "https://mk-guitar.com/?p=860",
+    "https://en.wikipedia.org/wiki/Sultans_of_Swing"
+   ]
+  },
+  {
+   "id": "earth-wind-and-fire-september",
+   "song": "September",
+   "artist": "Earth, Wind & Fire",
+   "year": 1978,
+   "guitarist": "Al McKay / Johnny Graham",
+   "genre": "soul",
+   "patchName": "SEPTEMBER",
+   "gear": {
+    "guitar": "Al McKay: Fender Telecaster for grooves, Gibson ES-335 (reported; not confirmed for this track)",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Studio compression"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 45,
+      "attack": 55,
+      "tone": 10,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 25,
+      "bass": 35,
+      "middle": 55,
+      "treble": 65,
+      "presence": 55,
+      "level": 60,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.7,
+      "pre_delay": 0,
+      "effect_level": 10
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A bright, snappy, compressed single-coil clean that locks in with the horns and bass as a rhythmic 'pocket' part.",
+     "tips": "Play short muted 16th-note chord chanks near the bridge; the groove matters more than the notes."
+    },
+    "pt-BR": {
+     "tone": "Clean de single-coil brilhante, estalado e comprimido, que encaixa com metais e baixo como parte rítmica de 'pocket'.",
+     "tips": "Toque acordes curtos e abafados em semicolcheias perto da ponte; o groove importa mais que as notas."
+    },
+    "fr": {
+     "tone": "Un clair single-coil brillant, claquant et compressé, qui se cale avec les cuivres et la basse comme partie rythmique « pocket ».",
+     "tips": "Jouez des accords courts étouffés en doubles croches près du chevalet ; le groove compte plus que les notes."
+    },
+    "de": {
+     "tone": "Heller, knackiger, komprimierter Single-Coil-Clean, der als rhythmischer 'Pocket'-Part mit Bläsern und Bass verzahnt.",
+     "tips": "Spiele kurze, gedämpfte Sechzehntel-Akkorde nahe am Steg; der Groove zählt mehr als die Töne."
+    },
+    "es": {
+     "tone": "Clean de bobina simple brillante, chasqueante y comprimido, que encaja con vientos y bajo como parte rítmica de 'pocket'.",
+     "tips": "Toca acordes cortos y apagados en semicorcheas cerca del puente; el groove importa más que las notas."
+    },
+    "it": {
+     "tone": "Clean single-coil brillante, schioccante e compresso, che si incastra con fiati e basso come parte ritmica 'pocket'.",
+     "tips": "Suona accordi brevi e stoppati in sedicesimi vicino al ponte; il groove conta più delle note."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Al_McKay",
+    "https://www.vintageguitar.com/40025/earth-wind-fires-thats-the-way-of-the-world",
+    "https://equipboard.com/pros/al-mckay"
+   ]
+  },
+  {
+   "id": "comfortably-numb",
+   "song": "Comfortably Numb (solo)",
+   "artist": "Pink Floyd",
+   "year": 1979,
+   "guitarist": "David Gilmour",
+   "genre": "psychedelic",
+   "patchName": "COMFORTABLY NUMB",
+   "gear": {
+    "guitar": "Fender Stratocaster 'Black Strat' (bridge pickup)",
+    "amp": "Hiwatt DR103 with Yamaha RA-200 rotary speaker",
+    "effects": [
+     "Electro-Harmonix Big Muff Pi (Ram's Head)",
+     "MXR Dyna Comp (reportedly)",
+     "digital delay"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 40,
+      "attack": 50,
+      "tone": 0,
+      "level": 50
+     }
+    },
+    {
+     "block": "od_ds",
+     "type": "Muff Fuzz",
+     "params": {
+      "drive": 70,
+      "bottom": 10,
+      "tone": 5,
+      "effect_level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 35,
+      "bass": 50,
+      "middle": 55,
+      "treble": 60,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 25,
+      "release": 40
+     }
+    },
+    {
+     "block": "fx1",
+     "type": "ROTARY",
+     "params": {
+      "rate": 30,
+      "depth": 40,
+      "effect_level": 30
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 480,
+      "feedback": 25,
+      "effect_level": 35,
+      "high_cut": "6.30k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 2.5,
+      "pre_delay": 20,
+      "effect_level": 30
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Big Muff into a clean, loud Hiwatt with delay and a touch of rotary speaker: huge sustaining lead that sings without getting harsh.",
+     "tips": "Bridge pickup, wide slow bends and plenty of vibrato; let the delay fill the gaps."
+    },
+    "pt-BR": {
+     "tone": "Um Big Muff num Hiwatt limpo e alto, com delay e um toque de caixa rotativa: lead enorme e cantado, sem ficar áspero.",
+     "tips": "Captador da ponte, bends largos e lentos e bastante vibrato; deixe o delay preencher os espaços."
+    },
+    "fr": {
+     "tone": "Une Big Muff dans un Hiwatt clair et fort, avec delay et une pointe de haut-parleur rotatif : un lead énorme qui chante sans agresser.",
+     "tips": "Micro chevalet, bends larges et lents, beaucoup de vibrato ; laissez le delay remplir les silences."
+    },
+    "de": {
+     "tone": "Ein Big Muff in einen cleanen, lauten Hiwatt mit Delay und etwas Rotary: riesiger, singender Lead, der nie harsch klingt.",
+     "tips": "Steg-Pickup, weite, langsame Bendings und viel Vibrato; das Delay füllt die Pausen."
+    },
+    "es": {
+     "tone": "Un Big Muff en un Hiwatt limpio y fuerte, con delay y un toque de altavoz rotativo: solo enorme que canta sin sonar áspero.",
+     "tips": "Pastilla del puente, bends amplios y lentos y mucho vibrato; deja que el delay llene los huecos."
+    },
+    "it": {
+     "tone": "Un Big Muff in un Hiwatt pulito e potente, con delay e un tocco di rotary: lead enorme che canta senza diventare aspro.",
+     "tips": "Pickup al ponte, bending ampi e lenti e tanto vibrato; lascia che il delay riempia gli spazi."
+    }
+   },
+   "sources": [
+    "https://guitarworld.com/features/the-secrets-behind-david-gilmours-tone-on-pink-floyds-comfortably-numb",
+    "https://reverb.com/news/how-to-nail-gilmours-comfortably-numb-solo",
+    "https://en.wikipedia.org/wiki/Comfortably_Numb"
+   ]
+  },
+  {
+   "id": "police-message-in-a-bottle",
+   "song": "Message in a Bottle",
+   "artist": "The Police",
+   "year": 1979,
+   "guitarist": "Andy Summers",
+   "genre": "new wave",
+   "patchName": "MSG IN A BOTTLE",
+   "gear": {
+    "guitar": "Modified early-'60s Fender Telecaster",
+    "amp": "Marshall 1959 Super Lead (some accounts say Fender Twin Reverb)",
+    "effects": [
+     "Electro-Harmonix Electric Mistress (chorus-like setting)",
+     "Echoplex EP-3 (single repeat)",
+     "MXR Dyna Comp"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 40,
+      "attack": 50,
+      "tone": 5,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "MS-1959 I",
+     "params": {
+      "gain": 30,
+      "bass": 45,
+      "middle": 55,
+      "treble": 65,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "fx1",
+     "type": "FLANGER",
+     "params": {
+      "rate": 25,
+      "depth": 40,
+      "manual": 55,
+      "reso": 20,
+      "effect_level": 50
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Tape Echo",
+     "params": {
+      "time": 380,
+      "feedback": 5,
+      "effect_level": 30,
+      "high_cut": "5.00k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A sparkling, slightly compressed Tele into a clean-ish Marshall, swirled by a chorus-style flanger and a single tape-echo slap.",
+     "tips": "Use the neck or middle Tele position and let the wide add9 arpeggios ring into each other."
+    },
+    "pt-BR": {
+     "tone": "Tele brilhante e levemente comprimida num Marshall quase limpo, com flanger em modo chorus e um único eco de fita.",
+     "tips": "Use o captador do braço ou a posição do meio e deixe os arpejos add9 abertos soarem juntos."
+    },
+    "fr": {
+     "tone": "Une Tele scintillante et légèrement compressée dans un Marshall presque clair, avec un flanger façon chorus et un seul écho à bande.",
+     "tips": "Utilisez la position manche ou milieu et laissez sonner les arpèges add9 ouverts les uns dans les autres."
+    },
+    "de": {
+     "tone": "Glitzernde, leicht komprimierte Tele in einen fast cleanen Marshall, mit chorusartigem Flanger und einem einzelnen Tape-Echo.",
+     "tips": "Nutze Hals- oder Mittelposition und lass die weiten add9-Arpeggien ineinander klingen."
+    },
+    "es": {
+     "tone": "Una Tele brillante y algo comprimida en un Marshall casi limpio, con flanger en modo chorus y un solo eco de cinta.",
+     "tips": "Usa la pastilla del mástil o la posición media y deja sonar juntos los arpegios add9 abiertos."
+    },
+    "it": {
+     "tone": "Una Tele brillante e leggermente compressa in un Marshall quasi pulito, con flanger in stile chorus e una sola eco a nastro.",
+     "tips": "Usa il pickup al manico o la posizione centrale e lascia suonare insieme gli arpeggi add9 aperti."
+    }
+   },
+   "sources": [
+    "https://www.guitarplayer.com/gear/andy-summers-message-in-a-bottle",
+    "https://www.guitarworld.com/gear/tonal-recall-the-police-andy-summers",
+    "https://line6.com/tone-templates-diagrams/andy-summers--message-in-a-bottle.html"
+   ]
+  },
+  {
+   "id": "back-in-black",
+   "song": "Back in Black",
+   "artist": "AC/DC",
+   "year": 1980,
+   "guitarist": "Angus Young",
+   "genre": "hard rock",
+   "patchName": "BACK IN BLACK",
+   "gear": {
+    "guitar": "Gibson SG Standard",
+    "amp": "Marshall Super Lead 100W (JMP 1959)",
+    "effects": [
+     "none (Schaffer-Vega wireless reportedly used live as a boost)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 55,
+      "bass": 50,
+      "middle": 65,
+      "treble": 65,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.8,
+      "pre_delay": 5,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "No pedals: an SG straight into a cranked Marshall at moderate gain, so the riff stays punchy, open and articulate.",
+     "tips": "Bridge pickup; dig in for the chords and lighten your pick attack on the single-note fills."
+    },
+    "pt-BR": {
+     "tone": "Sem pedais: uma SG direto num Marshall no talo com ganho moderado, para o riff ficar com pegada, aberto e definido.",
+     "tips": "Captador da ponte; ataque forte nos acordes e mais leve nas frases de notas soltas."
+    },
+    "fr": {
+     "tone": "Sans pédale : une SG directement dans un Marshall poussé, gain modéré, pour un riff percutant, ouvert et précis.",
+     "tips": "Micro chevalet ; attaquez fort les accords et allégez le médiator sur les petites phrases."
+    },
+    "de": {
+     "tone": "Ohne Pedale: eine SG direkt in einen aufgerissenen Marshall mit moderatem Gain, damit das Riff knackig, offen und klar bleibt.",
+     "tips": "Steg-Pickup; Akkorde hart anschlagen, Einzelton-Fills leichter."
+    },
+    "es": {
+     "tone": "Sin pedales: una SG directa a un Marshall al máximo con ganancia moderada, para que el riff suene contundente, abierto y definido.",
+     "tips": "Pastilla del puente; ataca fuerte los acordes y suaviza la púa en los rellenos de notas sueltas."
+    },
+    "it": {
+     "tone": "Niente pedali: una SG dritta in un Marshall tirato con gain moderato, così il riff resta incisivo, aperto e definito.",
+     "tips": "Pickup al ponte; attacca forte gli accordi e alleggerisci il plettro sui fill a note singole."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Back_in_Black_(song)",
+    "https://equipboard.com/pros/angus-young"
+   ]
+  },
+  {
+   "id": "michael-jackson-billie-jean",
+   "song": "Billie Jean",
+   "artist": "Michael Jackson",
+   "year": 1982,
+   "guitarist": "David Williams",
+   "genre": "pop",
+   "patchName": "BILLIE JEAN",
+   "gear": {
+    "guitar": "Reportedly a James Tyler / Strat-style guitar",
+    "amp": "Unconfirmed for the 1982 session (later lessons show Fender Twin-style and Vox AC30 tones)",
+    "effects": [
+     "Compression (studio)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 50,
+      "attack": 45,
+      "tone": 5,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 25,
+      "bass": 35,
+      "middle": 55,
+      "treble": 60,
+      "presence": 50,
+      "level": 60,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.6,
+      "pre_delay": 0,
+      "effect_level": 10
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A tight, compressed clean single-coil tone for the muted, staccato 16th-note chord stabs that sit under the bass line.",
+     "tips": "Play very short, palm-muted stabs on the middle/neck pickups and keep the volume low in the mix."
+    },
+    "pt-BR": {
+     "tone": "Clean de single-coil firme e comprimido para as palhetadas curtas e abafadas em semicolcheias sob a linha de baixo.",
+     "tips": "Toque ataques bem curtos e abafados nos captadores do meio/braço e mantenha o volume discreto."
+    },
+    "fr": {
+     "tone": "Un son clair single-coil serré et compressé pour les accords étouffés et staccato en doubles croches sous la ligne de basse.",
+     "tips": "Jouez des attaques très courtes et étouffées sur les micros milieu/manche et restez discret dans le mix."
+    },
+    "de": {
+     "tone": "Straffer, komprimierter Single-Coil-Clean für die gedämpften Staccato-Sechzehntel-Akkorde unter der Basslinie.",
+     "tips": "Spiele sehr kurze, abgedämpfte Anschläge auf Mittel-/Hals-Pickup und halte die Lautstärke zurück."
+    },
+    "es": {
+     "tone": "Clean de bobina simple ajustado y comprimido para los acordes cortos y apagados en semicorcheas bajo la línea de bajo.",
+     "tips": "Toca golpes muy cortos y apagados en las pastillas del medio/mástil y mantén el volumen bajo."
+    },
+    "it": {
+     "tone": "Clean single-coil stretto e compresso per gli accordi stoppati e staccati in sedicesimi sotto la linea di basso.",
+     "tips": "Suona colpi brevissimi e stoppati sui pickup centrale/manico e tieni il volume basso nel mix."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/David_Williams_(guitarist)",
+    "https://www.musicradar.com/tuition/guitars/michael-jacksons-guitarist-how-to-play-funk-guitar-video-lesson-212178",
+    "https://mixdownmag.com.au/features/in-focus-james-tyler-guitars/"
+   ]
+  },
+  {
+   "id": "toto-rosanna",
+   "song": "Rosanna",
+   "artist": "Toto",
+   "year": 1982,
+   "guitarist": "Steve Lukather",
+   "genre": "soft rock",
+   "patchName": "ROSANNA",
+   "gear": {
+    "guitar": "Unconfirmed for the session (humbucker-equipped guitar likely)",
+    "amp": "Reportedly modified Marshalls around Toto IV (earlier: modded Fender Deluxe)",
+    "effects": [
+     "Studio delay",
+     "Chorus"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "MS-1959 I+II",
+     "params": {
+      "gain": 80,
+      "bass": 45,
+      "middle": 65,
+      "treble": 60,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 30,
+      "release": 40
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 420,
+      "feedback": 25,
+      "effect_level": 25,
+      "high_cut": "6.30k"
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo1",
+     "params": {
+      "mode": "Stereo1",
+      "rate": 20,
+      "depth": 30,
+      "effect_level": 25
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Plate",
+     "params": {
+      "time": 2.0,
+      "pre_delay": 20,
+      "effect_level": 20
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A smooth, saturated, mid-heavy hot-rodded Marshall lead with stereo delay and a hint of chorus: the polished '80s session sound.",
+     "tips": "Use the bridge humbucker for the solo and lean on wide bends with fast, even vibrato."
+    },
+    "pt-BR": {
+     "tone": "Lead de Marshall modificado, saturado, suave e com médios fortes, com delay estéreo e um toque de chorus: o som de estúdio polido dos anos 80.",
+     "tips": "Use o humbucker da ponte no solo e abuse de bends largos com vibrato rápido e uniforme."
+    },
+    "fr": {
+     "tone": "Un lead Marshall modifié, saturé, doux et riche en médiums, avec délai stéréo et une pointe de chorus : le son studio léché des années 80.",
+     "tips": "Utilisez le humbucker chevalet pour le solo et misez sur de larges bends avec un vibrato rapide et régulier."
+    },
+    "de": {
+     "tone": "Weicher, gesättigter, mittenbetonter Lead aus einem getunten Marshall mit Stereo-Delay und etwas Chorus: der polierte 80er-Studiosound.",
+     "tips": "Nimm für das Solo den Steg-Humbucker und setz auf weite Bendings mit schnellem, gleichmäßigem Vibrato."
+    },
+    "es": {
+     "tone": "Lead de Marshall modificado, saturado, suave y con mucho medio, con delay estéreo y un toque de chorus: el sonido de estudio pulido de los 80.",
+     "tips": "Usa el humbucker del puente para el solo y apóyate en bends amplios con vibrato rápido y uniforme."
+    },
+    "it": {
+     "tone": "Lead da Marshall modificato, saturo, morbido e ricco di medi, con delay stereo e un tocco di chorus: il suono da studio levigato anni '80.",
+     "tips": "Usa l'humbucker al ponte per l'assolo e punta su bending ampi con vibrato rapido e regolare."
+    }
+   },
+   "sources": [
+    "https://www.guitarworld.com/artists/hear-steve-lukathers-isolated-guitar-totos-rosanna",
+    "https://www.bonedo.de/artikel/die-besten-gitarren-soli-toto-rosanna-workshop",
+    "https://forum.kemper-amps.com/forum/thread/62246-steve-lukather-rosanna",
+    "https://www.musicradar.com/news/i-guess-im-a-rock-guy-trying-to-play-jazz-steve-lukather-talks-rosanna-eddie-van-halen-and-his-new-solo-album"
+   ]
+  },
+  {
+   "id": "pride-and-joy",
+   "song": "Pride and Joy",
+   "artist": "Stevie Ray Vaughan and Double Trouble",
+   "year": 1983,
+   "guitarist": "Stevie Ray Vaughan",
+   "genre": "blues rock",
+   "patchName": "PRIDE AND JOY",
+   "gear": {
+    "guitar": "Fender Stratocaster 'Number One' (heavy strings, tuned to Eb)",
+    "amp": "Fender Vibroverb (reportedly paired with a Dumble)",
+    "effects": [
+     "Ibanez TS-808 Tube Screamer"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 30,
+      "bottom": 5,
+      "tone": 10,
+      "effect_level": 75
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 55,
+      "bass": 50,
+      "middle": 55,
+      "treble": 60,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "1x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Spring",
+     "params": {
+      "time": 2.0,
+      "pre_delay": 0,
+      "effect_level": 25
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Tube Screamer at low drive into a loud blackface Fender: fat, glassy Strat tone that is just breaking up and reacts to how hard you play.",
+     "tips": "Use the neck pickup, heavy strings and a hard attack; tune down a half step to Eb."
+    },
+    "pt-BR": {
+     "tone": "Um Tube Screamer com pouco drive num Fender blackface alto: som de Strat gordo e cristalino, no limite da saturação, que responde à força da palhetada.",
+     "tips": "Use o captador do braço, cordas grossas e ataque forte; afine meio tom abaixo, em Mi bemol."
+    },
+    "fr": {
+     "tone": "Une Tube Screamer peu saturée dans un Fender blackface fort : un son de Strat gras et cristallin, juste à la limite, qui réagit à l'attaque.",
+     "tips": "Micro manche, cordes épaisses et attaque franche ; accordez un demi-ton plus bas, en mi bémol."
+    },
+    "de": {
+     "tone": "Ein Tube Screamer mit wenig Drive in einen lauten Blackface-Fender: fetter, glasiger Strat-Ton an der Zerrgrenze, der auf den Anschlag reagiert.",
+     "tips": "Hals-Pickup, dicke Saiten und harter Anschlag; einen Halbton tiefer auf Es stimmen."
+    },
+    "es": {
+     "tone": "Un Tube Screamer con poco drive en un Fender blackface fuerte: sonido de Strat gordo y cristalino, al borde de la saturación, que responde a tu ataque.",
+     "tips": "Pastilla del mástil, cuerdas gruesas y ataque fuerte; afina medio tono abajo, en Mi bemol."
+    },
+    "it": {
+     "tone": "Un Tube Screamer con poco drive in un Fender blackface ad alto volume: suono Strat grasso e cristallino, al limite della saturazione, che risponde all'attacco.",
+     "tips": "Pickup al manico, corde grosse e attacco deciso; accorda mezzo tono sotto, in Mi bemolle."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pride_and_Joy_(Stevie_Ray_Vaughan_song)",
+    "https://equipboard.com/pros/stevie-ray-vaughan"
+   ]
+  },
+  {
+   "id": "prince-purple-rain",
+   "song": "Purple Rain",
+   "artist": "Prince and The Revolution",
+   "year": 1984,
+   "guitarist": "Prince",
+   "genre": "pop rock",
+   "patchName": "PURPLE RAIN",
+   "gear": {
+    "guitar": "Reportedly a Rickenbacker for the main chorused part; Hohner MadCat Tele-style is his signature guitar of the era",
+    "amp": "Mesa/Boogie Mark-series",
+    "effects": [
+     "Boss CE-1 Chorus Ensemble (reported)",
+     "Boss pedals (BF-2, DD-3)",
+     "Large reverb"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "Natural Clean",
+     "params": {
+      "gain": 30,
+      "bass": 50,
+      "middle": 50,
+      "treble": 60,
+      "presence": 50,
+      "level": 60,
+      "sp_type": "ORIGINAL"
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo1",
+     "params": {
+      "mode": "Stereo1",
+      "rate": 30,
+      "depth": 60,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Analog",
+     "params": {
+      "time": 450,
+      "feedback": 20,
+      "effect_level": 20
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall2",
+     "params": {
+      "time": 4.0,
+      "pre_delay": 40,
+      "effect_level": 40
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A lush, wide clean tone: deep CE-1-style chorus and a long hall reverb around slow, ringing arpeggios.",
+     "tips": "Let every chord ring and pick softly; for the outro solo add an OD/DS boost and raise the preamp gain."
+    },
+    "pt-BR": {
+     "tone": "Clean amplo e exuberante: chorus profundo estilo CE-1 e reverb de hall longo sobre arpejos lentos e abertos.",
+     "tips": "Deixe cada acorde soar e palhete suave; para o solo final, ligue um OD/DS e aumente o gain do preamp."
+    },
+    "fr": {
+     "tone": "Un son clair large et luxuriant : chorus profond façon CE-1 et longue réverbe hall autour d'arpèges lents qui sonnent.",
+     "tips": "Laissez sonner chaque accord et attaquez doucement ; pour le solo final, ajoutez un OD/DS et montez le gain."
+    },
+    "de": {
+     "tone": "Üppiger, breiter Clean-Sound: tiefer CE-1-Chorus und langer Hall um langsame, klingende Arpeggien.",
+     "tips": "Lass jeden Akkord ausklingen und schlage sanft an; für das Outro-Solo einen OD/DS dazuschalten und Gain erhöhen."
+    },
+    "es": {
+     "tone": "Clean amplio y exuberante: chorus profundo estilo CE-1 y reverb hall larga sobre arpegios lentos que resuenan.",
+     "tips": "Deja sonar cada acorde y ataca suave; para el solo final añade un OD/DS y sube el gain del previo."
+    },
+    "it": {
+     "tone": "Clean ampio e lussureggiante: chorus profondo stile CE-1 e lungo riverbero hall su arpeggi lenti e risonanti.",
+     "tips": "Lascia suonare ogni accordo e plettra piano; per l'assolo finale aggiungi un OD/DS e alza il gain."
+    }
+   },
+   "sources": [
+    "https://mixdownmag.com.au/features/rig-rundown-princes-purple-rain/",
+    "https://www.guitarworld.com/news/wendy-melvoin-greatest-riffs-vertex",
+    "https://reverb.com/news/dreaming-in-paisley-the-royal-gear-of-prince-rogers-nelson",
+    "https://equipboard.com/pros/prince-guitar"
+   ]
+  },
+  {
+   "id": "smiths-how-soon-is-now",
+   "song": "How Soon Is Now?",
+   "artist": "The Smiths",
+   "year": 1984,
+   "guitarist": "Johnny Marr",
+   "genre": "indie",
+   "patchName": "HOW SOON IS NOW",
+   "gear": {
+    "guitar": "1963 Epiphone Casino tuned up to F# (some accounts cite a Les Paul for parts); borrowed '50s Telecaster for slide",
+    "amp": "Fender Twin Reverb (re-amped through four Twins)",
+    "effects": [
+     "Amp tremolo (Twin vibrato channel)",
+     "Amp reverb"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 40,
+      "bass": 45,
+      "middle": 50,
+      "treble": 60,
+      "presence": 50,
+      "level": 60,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "fx1",
+     "type": "TREMOLO",
+     "params": {
+      "rate": 65,
+      "depth": 100,
+      "effect_level": 100
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Spring",
+     "params": {
+      "time": 2.5,
+      "pre_delay": 10,
+      "effect_level": 35
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A slightly pushed Fender Twin with a deep, fast, choppy tremolo and spring reverb, layered into a wall of pulsing guitar.",
+     "tips": "Set the tremolo speed to the song's pulse (about 16ths at 95 BPM) and play the riff with slide on top."
+    },
+    "pt-BR": {
+     "tone": "Fender Twin levemente forçado com tremolo profundo, rápido e picotado e reverb de mola, em camadas de guitarra pulsante.",
+     "tips": "Ajuste a velocidade do tremolo ao pulso da música (semicolcheias a ~95 BPM) e toque o riff com slide por cima."
+    },
+    "fr": {
+     "tone": "Un Fender Twin légèrement poussé avec un trémolo profond, rapide et haché et une réverbe à ressort, en mur de guitares pulsantes.",
+     "tips": "Réglez la vitesse du trémolo sur le tempo (doubles croches à ~95 BPM) et jouez le riff au bottleneck par-dessus."
+    },
+    "de": {
+     "tone": "Leicht angefahrener Fender Twin mit tiefem, schnellem, zerhacktem Tremolo und Federhall, geschichtet zu einer pulsierenden Gitarrenwand.",
+     "tips": "Stelle das Tremolo-Tempo auf den Song-Puls (Sechzehntel bei ~95 BPM) und spiele das Riff mit Slide darüber."
+    },
+    "es": {
+     "tone": "Fender Twin algo empujado con trémolo profundo, rápido y entrecortado y reverb de muelle, en capas de guitarra pulsante.",
+     "tips": "Ajusta la velocidad del trémolo al pulso de la canción (semicorcheas a ~95 BPM) y toca el riff con slide encima."
+    },
+    "it": {
+     "tone": "Fender Twin leggermente spinto con tremolo profondo, veloce e frastagliato e riverbero a molla, in un muro di chitarre pulsanti.",
+     "tips": "Regola la velocità del tremolo sul battito del brano (sedicesimi a ~95 BPM) e suona il riff con lo slide sopra."
+    }
+   },
+   "sources": [
+    "https://www.guitarworld.com/features/the-secrets-behind-johnny-marrs-tone-on-the-smiths-how-soon-is-now",
+    "https://reverb.com/news/johnny-marr-on-the-most-important-guitars-of-his-career",
+    "https://www.groundguitar.com/johnny-marr/johnny-marrs-fender-twin-reverb/"
+   ]
+  },
+  {
+   "id": "paralamas-oculos",
+   "song": "Óculos",
+   "artist": "Os Paralamas do Sucesso",
+   "year": 1984,
+   "guitarist": "Herbert Vianna",
+   "genre": "brazilian rock",
+   "patchName": "OCULOS",
+   "gear": {
+    "guitar": "Unconfirmed for the recording (Herbert Vianna is associated with Fender Stratocaster and Gibson guitars)",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Chorus / delay in the Police-influenced new wave style (by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 35,
+      "attack": 55,
+      "tone": 10,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "JC-120",
+     "params": {
+      "gain": 30,
+      "bass": 40,
+      "middle": 50,
+      "treble": 65,
+      "presence": 55,
+      "level": 60,
+      "sp_type": "ORIGINAL"
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 300,
+      "feedback": 20,
+      "effect_level": 20,
+      "high_cut": "6.30k"
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo1",
+     "params": {
+      "mode": "Stereo1",
+      "rate": 30,
+      "depth": 45,
+      "effect_level": 45
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A bright, chorused new-wave clean with a short echo, in the Andy Summers-influenced ska/rock style of early Paralamas (recipe by ear).",
+     "tips": "Play the offbeat chord stabs short and crisp, and let the single-note fills ring."
+    },
+    "pt-BR": {
+     "tone": "Clean new wave brilhante com chorus e eco curto, no estilo ska/rock influenciado por Andy Summers dos primeiros Paralamas (receita de ouvido).",
+     "tips": "Toque os acordes no contratempo curtos e secos, e deixe os fills de nota única soarem."
+    },
+    "fr": {
+     "tone": "Un clair new wave brillant avec chorus et écho court, dans le style ska/rock influencé par Andy Summers des débuts des Paralamas (réglage à l'oreille).",
+     "tips": "Jouez les accords à contretemps courts et nets, et laissez sonner les fills à une note."
+    },
+    "de": {
+     "tone": "Heller New-Wave-Clean mit Chorus und kurzem Echo, im von Andy Summers beeinflussten Ska/Rock-Stil der frühen Paralamas (nach Gehör).",
+     "tips": "Spiele die Offbeat-Akkorde kurz und knackig und lass die Einzelton-Fills klingen."
+    },
+    "es": {
+     "tone": "Clean new wave brillante con chorus y eco corto, en el estilo ska/rock influido por Andy Summers de los primeros Paralamas (receta de oído).",
+     "tips": "Toca los acordes a contratiempo cortos y nítidos, y deja sonar los rellenos de una nota."
+    },
+    "it": {
+     "tone": "Clean new wave brillante con chorus ed eco corto, nello stile ska/rock influenzato da Andy Summers dei primi Paralamas (ricetta a orecchio).",
+     "tips": "Suona gli accordi in levare brevi e netti, e lascia suonare i fill a nota singola."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Herbert_Vianna",
+    "https://www.metropoles.com/metropoles-music/de-reggae-a-hard-rock-o-legado-de-herbert-vianna-na-guitarra",
+    "https://equipboard.com/pros/herbert-vianna"
+   ]
+  },
+  {
+   "id": "titas-sonifera-ilha",
+   "song": "Sonífera Ilha",
+   "artist": "Titãs",
+   "year": 1984,
+   "guitarist": "Tony Bellotto / Marcelo Fromer",
+   "genre": "brazilian rock",
+   "patchName": "SONIFERA ILHA",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Clean new-wave tone with short ambience (by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 40,
+      "attack": 55,
+      "tone": 10,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "JC-120",
+     "params": {
+      "gain": 30,
+      "bass": 40,
+      "middle": 50,
+      "treble": 65,
+      "presence": 55,
+      "level": 60,
+      "sp_type": "ORIGINAL"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Spring",
+     "params": {
+      "time": 1.5,
+      "pre_delay": 10,
+      "effect_level": 20
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A bright, compressed, choppy clean for the reggae-tinged new-wave rhythm of Titãs' first hit (recipe by ear).",
+     "tips": "Play short upstroke chops on the offbeats and mute the strings between them."
+    },
+    "pt-BR": {
+     "tone": "Clean brilhante, comprimido e picotado para a levada new wave com toque de reggae do primeiro sucesso dos Titãs (receita de ouvido).",
+     "tips": "Toque palhetadas curtas para cima nos contratempos e abafe as cordas entre elas."
+    },
+    "fr": {
+     "tone": "Un clair brillant, compressé et haché pour la rythmique new wave teintée de reggae du premier tube des Titãs (réglage à l'oreille).",
+     "tips": "Jouez des coups courts vers le haut sur les contretemps et étouffez les cordes entre eux."
+    },
+    "de": {
+     "tone": "Heller, komprimierter, zerhackter Clean für den reggae-gefärbten New-Wave-Rhythmus des ersten Titãs-Hits (nach Gehör).",
+     "tips": "Spiele kurze Aufschläge auf den Offbeats und dämpfe die Saiten dazwischen ab."
+    },
+    "es": {
+     "tone": "Clean brillante, comprimido y entrecortado para el ritmo new wave con toque reggae del primer éxito de Titãs (receta de oído).",
+     "tips": "Toca golpes cortos hacia arriba en los contratiempos y apaga las cuerdas entre ellos."
+    },
+    "it": {
+     "tone": "Clean brillante, compresso e frastagliato per il ritmo new wave dal sapore reggae del primo successo dei Titãs (ricetta a orecchio).",
+     "tips": "Suona brevi pennate in su sui levari e stoppa le corde tra l'una e l'altra."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Son%C3%ADfera_Ilha",
+    "https://en.wikipedia.org/wiki/Tony_Bellotto",
+    "https://www.endino.com/titas/self-titled.html"
+   ]
+  },
+  {
+   "id": "tears-for-fears-everybody-wants-to-rule-the-world",
+   "song": "Everybody Wants to Rule the World",
+   "artist": "Tears for Fears",
+   "year": 1985,
+   "guitarist": "Roland Orzabal / Neil Taylor",
+   "genre": "new wave",
+   "patchName": "RULE THE WORLD",
+   "gear": {
+    "guitar": "Roland Orzabal's walnut Fender Stratocaster (riff in drop-D); Neil Taylor played the outro solo (guitar unconfirmed)",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Chorus/ambience (studio)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 40,
+      "attack": 50,
+      "tone": 5,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 30,
+      "bass": 40,
+      "middle": 50,
+      "treble": 60,
+      "presence": 55,
+      "level": 60,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo1",
+     "params": {
+      "mode": "Stereo1",
+      "rate": 25,
+      "depth": 40,
+      "effect_level": 40
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Plate",
+     "params": {
+      "time": 1.8,
+      "pre_delay": 20,
+      "effect_level": 25
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A polished, lightly compressed Strat clean with subtle chorus and plate reverb for the shuffling drop-D riff.",
+     "tips": "Tune the low E down to D and keep the shuffle feel relaxed; for the outro solo add an OD/DS."
+    },
+    "pt-BR": {
+     "tone": "Clean de Strat polido e levemente comprimido, com chorus sutil e reverb plate para o riff em drop-D com swing.",
+     "tips": "Afine a sexta corda em Ré e mantenha o swing relaxado; para o solo final, ligue um OD/DS."
+    },
+    "fr": {
+     "tone": "Un clair de Strat soigné et légèrement compressé, avec chorus subtil et réverbe plate pour le riff shuffle en drop-D.",
+     "tips": "Accordez le mi grave en ré et gardez un shuffle détendu ; pour le solo final, ajoutez un OD/DS."
+    },
+    "de": {
+     "tone": "Polierter, leicht komprimierter Strat-Clean mit dezentem Chorus und Plate-Hall für das Shuffle-Riff in Drop-D.",
+     "tips": "Stimme die tiefe E-Saite auf D und spiele den Shuffle locker; fürs Outro-Solo einen OD/DS zuschalten."
+    },
+    "es": {
+     "tone": "Clean de Strat pulido y algo comprimido, con chorus sutil y reverb plate para el riff shuffle en drop-D.",
+     "tips": "Afina la sexta cuerda en Re y mantén el shuffle relajado; para el solo final añade un OD/DS."
+    },
+    "it": {
+     "tone": "Clean di Strat curato e leggermente compresso, con chorus delicato e riverbero plate per il riff shuffle in drop-D.",
+     "tips": "Accorda il Mi basso in Re e tieni lo shuffle rilassato; per l'assolo finale aggiungi un OD/DS."
+    }
+   },
+   "sources": [
+    "https://www.guitarplayer.com/guitarists/how-a-simple-guitar-hook-inspired-tears-for-fears-biggest-hit-i-tuned-the-e-string-down-to-d-and-came-up-with-this-riff",
+    "https://guitarplayer.com/players/behind-everybody-wants-to-rule-the-world",
+    "https://www.mixonline.com/recording/classic-tracks/classic-tracks-tears-fears-everybody-wants-rule-world-365857"
+   ]
+  },
+  {
+   "id": "bon-jovi-livin-on-a-prayer",
+   "song": "Livin' on a Prayer",
+   "artist": "Bon Jovi",
+   "year": 1986,
+   "guitarist": "Richie Sambora",
+   "genre": "pop rock",
+   "patchName": "LIVIN ON PRAYER",
+   "gear": {
+    "guitar": "Most likely a Kramer (Sambora signature / Jersey Star style), unconfirmed",
+    "amp": "Marshall or Marshall-style (unconfirmed)",
+    "effects": [
+     "Talk box (excluded from this preset)",
+     "Chorus",
+     "Delay"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Tubescreamer",
+     "params": {
+      "drive": 15,
+      "bottom": 0,
+      "tone": 5,
+      "effect_level": 70
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Stack Crunch",
+     "params": {
+      "gain": 75,
+      "bass": 50,
+      "middle": 60,
+      "treble": 60,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 35,
+      "release": 40
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 360,
+      "feedback": 20,
+      "effect_level": 20,
+      "high_cut": "6.30k"
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo1",
+     "params": {
+      "mode": "Stereo1",
+      "rate": 25,
+      "depth": 35,
+      "effect_level": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Plate",
+     "params": {
+      "time": 1.8,
+      "pre_delay": 20,
+      "effect_level": 20
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A boosted '80s Marshall crunch with a touch of chorus and delay for the chugging main riff (the talk-box part is not modeled).",
+     "tips": "Palm-mute the riff on the bridge humbucker and open up the chords in the chorus."
+    },
+    "pt-BR": {
+     "tone": "Crunch de Marshall anos 80 com boost, toque de chorus e delay para o riff principal (o talk box não é simulado).",
+     "tips": "Abafe o riff com a palma no humbucker da ponte e abra os acordes no refrão."
+    },
+    "fr": {
+     "tone": "Un crunch Marshall années 80 boosté, avec une pointe de chorus et de délai pour le riff principal (la talk box n'est pas reproduite).",
+     "tips": "Étouffez le riff à la paume sur le humbucker chevalet et ouvrez les accords au refrain."
+    },
+    "de": {
+     "tone": "Geboosteter 80er-Marshall-Crunch mit etwas Chorus und Delay für das stampfende Hauptriff (die Talkbox wird nicht nachgebildet).",
+     "tips": "Dämpfe das Riff am Steg-Humbucker ab und lass die Akkorde im Refrain offen klingen."
+    },
+    "es": {
+     "tone": "Crunch Marshall ochentero con boost, un toque de chorus y delay para el riff principal (el talk box no se simula).",
+     "tips": "Apaga el riff con la palma en el humbucker del puente y abre los acordes en el estribillo."
+    },
+    "it": {
+     "tone": "Crunch Marshall anni '80 boostato, con un tocco di chorus e delay per il riff principale (il talk box non è simulato).",
+     "tips": "Stoppa il riff col palmo sull'humbucker al ponte e apri gli accordi nel ritornello."
+    }
+   },
+   "sources": [
+    "https://www.musicradar.com/artists/when-i-brought-up-the-talk-box-everybody-in-the-band-started-laughing-at-me-but-when-it-actually-worked-it-became-an-integral-part-of-that-hit-song-how-bon-jovi-created-their-signature-rock-anthem-with-a-hit-doctor-and-a-goofy-guitar-effect",
+    "https://equipboard.com/pros/richie-sambora",
+    "https://en.wikipedia.org/wiki/Richie_Sambora"
+   ]
+  },
+  {
+   "id": "legiao-urbana-tempo-perdido",
+   "song": "Tempo Perdido",
+   "artist": "Legião Urbana",
+   "year": 1986,
+   "guitarist": "Dado Villa-Lobos",
+   "genre": "brazilian rock",
+   "patchName": "TEMPO PERDIDO",
+   "gear": {
+    "guitar": "Unconfirmed (Dado Villa-Lobos electric; Renato Russo on acoustic)",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Chorus and delay in the post-punk style (by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 35,
+      "bass": 45,
+      "middle": 50,
+      "treble": 60,
+      "presence": 50,
+      "level": 60,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Analog",
+     "params": {
+      "time": 430,
+      "feedback": 30,
+      "effect_level": 25
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo2",
+     "params": {
+      "mode": "Stereo2",
+      "rate": 25,
+      "depth": 55,
+      "effect_level": 50
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 2.2,
+      "pre_delay": 20,
+      "effect_level": 25
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A post-punk clean with deep chorus, analog-style delay and hall reverb for the ringing arpeggiated chords (recipe by ear).",
+     "tips": "Pick the arpeggios steadily and let open strings ring over the acoustic rhythm."
+    },
+    "pt-BR": {
+     "tone": "Clean pós-punk com chorus profundo, delay estilo analógico e reverb hall para os arpejos abertos (receita de ouvido).",
+     "tips": "Palhete os arpejos de forma constante e deixe as cordas soltas soarem sobre o violão."
+    },
+    "fr": {
+     "tone": "Un clair post-punk avec chorus profond, délai analogique et réverbe hall pour les accords arpégés qui sonnent (réglage à l'oreille).",
+     "tips": "Jouez les arpèges régulièrement et laissez les cordes à vide sonner sur la guitare acoustique."
+    },
+    "de": {
+     "tone": "Post-Punk-Clean mit tiefem Chorus, analogem Delay und Hall für die klingenden Arpeggio-Akkorde (nach Gehör).",
+     "tips": "Spiele die Arpeggien gleichmäßig und lass die Leersaiten über der Akustikgitarre klingen."
+    },
+    "es": {
+     "tone": "Clean post-punk con chorus profundo, delay estilo analógico y reverb hall para los acordes arpegiados (receta de oído).",
+     "tips": "Toca los arpegios de forma constante y deja sonar las cuerdas al aire sobre la acústica."
+    },
+    "it": {
+     "tone": "Clean post-punk con chorus profondo, delay in stile analogico e riverbero hall per gli accordi arpeggiati (ricetta a orecchio).",
+     "tips": "Arpeggia in modo costante e lascia suonare le corde a vuoto sopra la chitarra acustica."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tempo_Perdido_(Legi%C3%A3o_Urbana_song)",
+    "https://en.wikipedia.org/wiki/Dado_Villa-Lobos",
+    "https://en.wikipedia.org/wiki/Dois_(album)"
+   ]
+  },
+  {
+   "id": "sweet-child-o-mine",
+   "song": "Sweet Child o' Mine",
+   "artist": "Guns N' Roses",
+   "year": 1987,
+   "guitarist": "Slash",
+   "genre": "hard rock",
+   "patchName": "SWEET CHILD",
+   "gear": {
+    "guitar": "Les Paul replica by Kris Derrig (Seymour Duncan Alnico II Pro pickups)",
+    "amp": "Marshall JCM800 2203 (rented, reportedly modified)",
+    "effects": [
+     "Dunlop Cry Baby wah (solo)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "Stack Crunch",
+     "params": {
+      "gain": 70,
+      "bass": 50,
+      "middle": 65,
+      "treble": 55,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 25,
+      "release": 30
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 350,
+      "feedback": 15,
+      "effect_level": 20,
+      "high_cut": "6.30k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.2,
+      "pre_delay": 10,
+      "effect_level": 20
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Les Paul with low-output Alnico II humbuckers into a hot Marshall: warm, round crunch that still lets every note of the arpeggio ring.",
+     "tips": "Play the intro on the neck pickup, then switch to the bridge for the heavier parts."
+    },
+    "pt-BR": {
+     "tone": "Uma Les Paul com humbuckers Alnico II de baixa saída num Marshall quente: crunch redondo e quente que deixa cada nota do arpejo soar.",
+     "tips": "Toque a introdução no captador do braço e passe para a ponte nas partes mais pesadas."
+    },
+    "fr": {
+     "tone": "Une Les Paul avec humbuckers Alnico II peu puissants dans un Marshall chaud : un crunch rond et chaleureux où chaque note de l'arpège sonne.",
+     "tips": "Intro sur le micro manche, puis micro chevalet pour les parties plus lourdes."
+    },
+    "de": {
+     "tone": "Eine Les Paul mit schwachen Alnico-II-Humbuckern in einen heißen Marshall: warmer, runder Crunch, in dem jeder Ton des Arpeggios klingt.",
+     "tips": "Intro auf dem Hals-Pickup, für die härteren Teile auf den Steg umschalten."
+    },
+    "es": {
+     "tone": "Una Les Paul con humbuckers Alnico II de baja salida en un Marshall caliente: crunch redondo y cálido donde suena cada nota del arpegio.",
+     "tips": "Toca la intro con la pastilla del mástil y cambia al puente para las partes más pesadas."
+    },
+    "it": {
+     "tone": "Una Les Paul con humbucker Alnico II a bassa uscita in un Marshall caldo: crunch rotondo e caldo in cui ogni nota dell'arpeggio risuona.",
+     "tips": "Suona l'intro sul pickup al manico e passa al ponte per le parti più pesanti."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sweet_Child_o%27_Mine",
+    "https://equipboard.com/pros/slash"
+   ]
+  },
+  {
+   "id": "u2-where-the-streets-have-no-name",
+   "song": "Where the Streets Have No Name",
+   "artist": "U2",
+   "year": 1987,
+   "guitarist": "The Edge",
+   "genre": "pop rock",
+   "patchName": "STREETS NO NAME",
+   "gear": {
+    "guitar": "Fender Stratocaster (reportedly)",
+    "amp": "Vox AC30",
+    "effects": [
+     "Dotted-eighth digital delay (Korg SDD-3000 / TC 2290 reported)",
+     "MXR Dyna Comp (reported)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 35,
+      "attack": 60,
+      "tone": 10,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "VO Drive",
+     "params": {
+      "gain": 30,
+      "bass": 40,
+      "middle": 50,
+      "treble": 70,
+      "presence": 60,
+      "level": 60,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 357,
+      "feedback": 30,
+      "effect_level": 70,
+      "high_cut": "FLAT"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 2.5,
+      "pre_delay": 20,
+      "effect_level": 25
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "Chiming AC30 clean edge with a loud dotted-eighth delay (about 357 ms at 126 BPM) that turns plain eighth notes into a galloping sixteenth pattern.",
+     "tips": "Pick steady muted eighths on the bridge Strat pickup; the delay fills the gaps, so keep your timing tight."
+    },
+    "pt-BR": {
+     "tone": "Brilho de AC30 levemente sujo com delay de colcheia pontuada alto (cerca de 357 ms a 126 BPM) que transforma colcheias simples em semicolcheias galopantes.",
+     "tips": "Palhete colcheias abafadas constantes no captador da ponte; o delay preenche os espaços, então mantenha o tempo firme."
+    },
+    "fr": {
+     "tone": "Un AC30 cristallin à la limite de la saturation avec un délai à la croche pointée bien fort (environ 357 ms à 126 BPM) qui transforme des croches en galop de doubles.",
+     "tips": "Jouez des croches étouffées régulières au micro chevalet ; le délai remplit les trous, donc restez bien en place."
+    },
+    "de": {
+     "tone": "Glockiger AC30-Grenzbereich mit lautem punktiertem Achtel-Delay (ca. 357 ms bei 126 BPM), das einfache Achtel in galoppierende Sechzehntel verwandelt.",
+     "tips": "Spiele gleichmäßige gedämpfte Achtel am Steg-Pickup; das Delay füllt die Lücken, also bleib exakt im Timing."
+    },
+    "es": {
+     "tone": "Brillo de AC30 al borde de la saturación con un delay de corchea con puntillo fuerte (unos 357 ms a 126 BPM) que convierte corcheas en semicorcheas al galope.",
+     "tips": "Toca corcheas apagadas constantes en la pastilla del puente; el delay rellena los huecos, así que cuida el tempo."
+    },
+    "it": {
+     "tone": "Clean squillante da AC30 al limite del crunch con un delay a croma puntata ben alto (circa 357 ms a 126 BPM) che trasforma le crome in semicrome al galoppo.",
+     "tips": "Suona crome stoppate regolari sul pickup al ponte; il delay riempie i vuoti, quindi tieni il tempo preciso."
+    }
+   },
+   "sources": [
+    "https://amnesta.net/edge_delay/streets.html",
+    "https://line6.com/tone-templates-diagrams/the-edge--where-the-streets-have-no-name.html",
+    "https://www.musicradar.com/news/u2-edge-interview-rig-tour-guitars",
+    "https://www.guitarworld.com/gw-archive/u2s-edge-discusses-gear-and-joshua-tree-1987-guitar-world-interview"
+   ]
+  },
+  {
+   "id": "cure-just-like-heaven",
+   "song": "Just Like Heaven",
+   "artist": "The Cure",
+   "year": 1987,
+   "guitarist": "Robert Smith / Porl Thompson",
+   "genre": "new wave",
+   "patchName": "JUST LIKE HEAVEN",
+   "gear": {
+    "guitar": "Porl Thompson: Gibson ES-345 (reported); Robert Smith: Fender Bass VI / Jazzmaster-style (era rig)",
+    "amp": "Roland JC-120 associated with Smith (not confirmed for this track)",
+    "effects": [
+     "Boss CH-1 chorus",
+     "Boss BF-2 flanger",
+     "Boss DD-3 delay"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "JC-120",
+     "params": {
+      "gain": 35,
+      "bass": 45,
+      "middle": 50,
+      "treble": 65,
+      "presence": 55,
+      "level": 60,
+      "sp_type": "ORIGINAL"
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 320,
+      "feedback": 20,
+      "effect_level": 20,
+      "high_cut": "6.30k"
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo2",
+     "params": {
+      "mode": "Stereo2",
+      "rate": 35,
+      "depth": 65,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Hall1",
+     "params": {
+      "time": 2.0,
+      "pre_delay": 20,
+      "effect_level": 25
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A bright, chorused solid-state clean with a short delay: shimmering single-note lines over jangling chords.",
+     "tips": "Play the descending lead melody on the higher strings with a light touch and let the chorus do the motion."
+    },
+    "pt-BR": {
+     "tone": "Clean transistorizado brilhante com chorus e delay curto: linhas de nota única cintilantes sobre acordes tilintantes.",
+     "tips": "Toque a melodia descendente nas cordas agudas com leveza e deixe o chorus criar o movimento."
+    },
+    "fr": {
+     "tone": "Un clair transistor brillant avec chorus et délai court : des lignes à une note scintillantes sur des accords cristallins.",
+     "tips": "Jouez la mélodie descendante sur les cordes aiguës avec légèreté et laissez le chorus créer le mouvement."
+    },
+    "de": {
+     "tone": "Heller, chorusreicher Transistor-Clean mit kurzem Delay: schimmernde Einzelton-Linien über klingelnden Akkorden.",
+     "tips": "Spiele die absteigende Melodie leicht auf den hohen Saiten und lass den Chorus die Bewegung machen."
+    },
+    "es": {
+     "tone": "Clean transistorizado brillante con chorus y delay corto: líneas de una nota brillantes sobre acordes tintineantes.",
+     "tips": "Toca la melodía descendente en las cuerdas agudas con suavidad y deja que el chorus aporte el movimiento."
+    },
+    "it": {
+     "tone": "Clean a transistor brillante con chorus e delay corto: linee a nota singola scintillanti su accordi tintinnanti.",
+     "tips": "Suona la melodia discendente sulle corde acute con tocco leggero e lascia al chorus il movimento."
+    }
+   },
+   "sources": [
+    "https://line6.com/tone-templates-diagrams/porl-thompson--just-like-heaven.html",
+    "https://equipboard.com/albums/the-cure-kiss-me-kiss-me-kiss-me",
+    "https://reverb.com/news/how-to-sound-like-the-cure-potent-pairings",
+    "https://equipboard.com/robert-smith"
+   ]
+  },
+  {
+   "id": "enter-sandman",
+   "song": "Enter Sandman",
+   "artist": "Metallica",
+   "year": 1991,
+   "guitarist": "James Hetfield",
+   "genre": "metal",
+   "patchName": "ENTER SANDMAN",
+   "gear": {
+    "guitar": "ESP Explorer-style with EMG pickups (reportedly)",
+    "amp": "Mesa/Boogie Mark IIC+ blended with a modified Marshall",
+    "effects": [
+     "noise gate",
+     "studio EQ/compression"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "BG Lead",
+     "params": {
+      "gain": 75,
+      "bass": 60,
+      "middle": 45,
+      "treble": 65,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 50,
+      "release": 20
+     }
+    },
+    {
+     "block": "eq",
+     "type": null,
+     "params": {
+      "low_gain": 3,
+      "low_mid_gain": 0,
+      "high_mid_gain": -3,
+      "high_gain": 2,
+      "level": 0
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.8,
+      "pre_delay": 5,
+      "effect_level": 10
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Mesa Mark-style lead channel with tight lows and a gate: heavy, chunky palm mutes with real midrange weight.",
+     "tips": "Bridge pickup, strict down-picking and firm palm mutes on the low E."
+    },
+    "pt-BR": {
+     "tone": "Canal lead tipo Mesa Mark com graves firmes e noise gate: palm mutes pesados e encorpados, com médios de verdade.",
+     "tips": "Captador da ponte, palhetada só para baixo e palm mute firme no Mi grave."
+    },
+    "fr": {
+     "tone": "Un canal lead type Mesa Mark avec des basses serrées et un gate : des palm mutes lourds et épais avec du vrai médium.",
+     "tips": "Micro chevalet, aller strict vers le bas et palm mute appuyé sur le mi grave."
+    },
+    "de": {
+     "tone": "Ein Mesa-Mark-artiger Lead-Kanal mit straffen Bässen und Gate: schwere, fette Palm-Mutes mit echtem Mittengewicht.",
+     "tips": "Steg-Pickup, konsequente Abschläge und kräftiges Palm-Muting auf der tiefen E-Saite."
+    },
+    "es": {
+     "tone": "Canal lead tipo Mesa Mark con graves apretados y puerta de ruido: palm mutes pesados y con cuerpo, con medios de verdad.",
+     "tips": "Pastilla del puente, púa estrictamente hacia abajo y palm mute firme en el Mi grave."
+    },
+    "it": {
+     "tone": "Canale lead tipo Mesa Mark con bassi stretti e gate: palm mute pesanti e corposi con medi veri.",
+     "tips": "Pickup al ponte, pennate solo in giù e palm mute deciso sul Mi basso."
+    }
+   },
+   "sources": [
+    "https://www.groundguitar.com/james-hetfield-guitars-and-gear/james-hetfields-mesa-boogie-mark-iic/",
+    "https://reverb.com/news/producer-bob-rock-looks-back-on-recording-metallicas-black-album",
+    "https://en.wikipedia.org/wiki/Enter_Sandman"
+   ]
+  },
+  {
+   "id": "smells-like-teen-spirit",
+   "song": "Smells Like Teen Spirit",
+   "artist": "Nirvana",
+   "year": 1991,
+   "guitarist": "Kurt Cobain",
+   "genre": "grunge",
+   "patchName": "TEEN SPIRIT",
+   "gear": {
+    "guitar": "Fender Mustang (reportedly; Jaguar and Strat also in the studio, humbucker-modified)",
+    "amp": "Mesa/Boogie Studio Preamp, Crown power amp, Marshall 4x12 cabs",
+    "effects": [
+     "Boss DS-1 Distortion",
+     "Electro-Harmonix Small Clone chorus (pre-chorus/verse)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Distortion",
+     "params": {
+      "drive": 75,
+      "bottom": 5,
+      "tone": 0,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Natural Clean",
+     "params": {
+      "gain": 40,
+      "bass": 55,
+      "middle": 50,
+      "treble": 55,
+      "presence": 45,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 40,
+      "release": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Boss DS-1 into a clean Mesa preamp: buzzy, fat power chords that explode in the chorus.",
+     "tips": "Bridge humbucker for the chorus; for the quiet verses, turn the distortion off and add the CHORUS block."
+    },
+    "pt-BR": {
+     "tone": "Um Boss DS-1 num pré Mesa limpo: power chords gordos e zumbidos que explodem no refrão.",
+     "tips": "Humbucker da ponte no refrão; nas estrofes calmas, desligue a distorção e ligue o bloco CHORUS."
+    },
+    "fr": {
+     "tone": "Une Boss DS-1 dans un préampli Mesa clair : des power chords gras et bourdonnants qui explosent au refrain.",
+     "tips": "Humbucker chevalet au refrain ; pour les couplets calmes, coupez la distorsion et activez le bloc CHORUS."
+    },
+    "de": {
+     "tone": "Ein Boss DS-1 in eine cleane Mesa-Vorstufe: fette, sägende Powerchords, die im Refrain explodieren.",
+     "tips": "Steg-Humbucker im Refrain; für die leisen Strophen die Verzerrung aus- und den CHORUS-Block einschalten."
+    },
+    "es": {
+     "tone": "Un Boss DS-1 en un previo Mesa limpio: power chords gordos y zumbantes que explotan en el estribillo.",
+     "tips": "Humbucker del puente en el estribillo; en las estrofas tranquilas apaga la distorsión y activa el bloque CHORUS."
+    },
+    "it": {
+     "tone": "Un Boss DS-1 in un preamp Mesa pulito: power chord grassi e ronzanti che esplodono nel ritornello.",
+     "tips": "Humbucker al ponte nel ritornello; nelle strofe tranquille spegni la distorsione e attiva il blocco CHORUS."
+    }
+   },
+   "sources": [
+    "https://guitarworld.com/features/the-secrets-behind-kurt-cobains-guitar-tone-on-nirvanas-smells-like-teen-spirit",
+    "https://en.wikipedia.org/wiki/Smells_Like_Teen_Spirit"
+   ]
+  },
+  {
+   "id": "under-the-bridge",
+   "song": "Under the Bridge",
+   "artist": "Red Hot Chili Peppers",
+   "year": 1991,
+   "guitarist": "John Frusciante",
+   "genre": "alternative",
+   "patchName": "UNDER BRIDGE",
+   "gear": {
+    "guitar": "Fender Stratocaster (late-'50s/early-'60s, reportedly; Jaguar on overdubs)",
+    "amp": "Marshall Major / Marshall Super Bass (reportedly); small Fender practice amp on some overdubs",
+    "effects": [
+     "MXR Dyna Comp (reportedly on the intro)",
+     "DOD stereo chorus (reportedly)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 35,
+      "attack": 60,
+      "tone": 5,
+      "level": 50
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Natural Clean",
+     "params": {
+      "gain": 35,
+      "bass": 45,
+      "middle": 60,
+      "treble": 60,
+      "presence": 55,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo1",
+     "params": {
+      "rate": 25,
+      "depth": 35,
+      "effect_level": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.2,
+      "pre_delay": 10,
+      "effect_level": 20
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Strat into a clean Marshall with light compression and a hint of chorus: chimey, warm double-stops and arpeggios.",
+     "tips": "Use the neck or neck+middle position and mix strummed chord fragments with thumb-fretted bass notes."
+    },
+    "pt-BR": {
+     "tone": "Uma Strat num Marshall limpo com compressão leve e um toque de chorus: notas duplas e arpejos brilhantes e quentes.",
+     "tips": "Use o captador do braço ou braço+meio e misture acordes parciais com baixos feitos com o polegar."
+    },
+    "fr": {
+     "tone": "Une Strat dans un Marshall clair avec légère compression et une pointe de chorus : doubles notes et arpèges carillonnants et chauds.",
+     "tips": "Position manche ou manche+milieu ; mêlez fragments d'accords et basses jouées au pouce."
+    },
+    "de": {
+     "tone": "Eine Strat in einen cleanen Marshall mit leichter Kompression und etwas Chorus: glockige, warme Doppelgriffe und Arpeggios.",
+     "tips": "Hals- oder Hals+Mitte-Position; Akkordfragmente mit Daumen-Basstönen mischen."
+    },
+    "es": {
+     "tone": "Una Strat en un Marshall limpio con compresión suave y un toque de chorus: dobles notas y arpegios brillantes y cálidos.",
+     "tips": "Usa la pastilla del mástil o mástil+central y mezcla fragmentos de acordes con bajos pisados con el pulgar."
+    },
+    "it": {
+     "tone": "Una Strat in un Marshall pulito con compressione leggera e un filo di chorus: bicordi e arpeggi squillanti e caldi.",
+     "tips": "Pickup al manico o manico+centrale; alterna frammenti di accordi e bassi suonati col pollice."
+    }
+   },
+   "sources": [
+    "https://mixdownmag.com.au/features/gear-rundown-red-hot-chili-peppers-blood-sugar-sex-magik/",
+    "https://www.groundguitar.com/john-frusciante-gear",
+    "https://en.wikipedia.org/wiki/Under_the_Bridge"
+   ]
+  },
+  {
+   "id": "alive",
+   "song": "Alive",
+   "artist": "Pearl Jam",
+   "year": 1991,
+   "guitarist": "Mike McCready",
+   "genre": "grunge",
+   "patchName": "ALIVE",
+   "gear": {
+    "guitar": "Fender Stratocaster (reportedly; McCready also played a Les Paul in this era)",
+    "amp": "Marshall (reportedly; exact studio amp undocumented)",
+    "effects": [
+     "none documented"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Blues OD",
+     "params": {
+      "drive": 35,
+      "bottom": 0,
+      "tone": 5,
+      "effect_level": 65
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Stack Crunch",
+     "params": {
+      "gain": 60,
+      "bass": 50,
+      "middle": 60,
+      "treble": 60,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 380,
+      "feedback": 15,
+      "effect_level": 15,
+      "high_cut": "5.00k"
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.3,
+      "pre_delay": 10,
+      "effect_level": 20
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Strat into a pushed Marshall-style amp: a raw, open '70s-flavoured lead that McCready modelled on Ace Frehley.",
+     "tips": "Bridge pickup, lots of repeated pentatonic phrases and wide finger vibrato."
+    },
+    "pt-BR": {
+     "tone": "Uma Strat num amp tipo Marshall forçado: lead cru e aberto, com sabor anos 70, inspirado em Ace Frehley.",
+     "tips": "Captador da ponte, muitas frases pentatônicas repetidas e vibrato largo."
+    },
+    "fr": {
+     "tone": "Une Strat dans un ampli type Marshall poussé : un lead brut et ouvert aux saveurs seventies, inspiré d'Ace Frehley.",
+     "tips": "Micro chevalet, phrases pentatoniques répétées et vibrato large."
+    },
+    "de": {
+     "tone": "Eine Strat in einen angezerrten Marshall-artigen Amp: roher, offener Lead mit 70er-Flair, nach dem Vorbild von Ace Frehley.",
+     "tips": "Steg-Pickup, viele wiederholte Pentatonik-Phrasen und breites Vibrato."
+    },
+    "es": {
+     "tone": "Una Strat en un ampli tipo Marshall apretado: solo crudo y abierto con sabor setentero, inspirado en Ace Frehley.",
+     "tips": "Pastilla del puente, muchas frases pentatónicas repetidas y vibrato amplio."
+    },
+    "it": {
+     "tone": "Una Strat in un ampli tipo Marshall spinto: lead grezzo e aperto dal sapore anni '70, ispirato ad Ace Frehley.",
+     "tips": "Pickup al ponte, tante frasi pentatoniche ripetute e vibrato ampio."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Alive_(Pearl_Jam_song)",
+    "https://www.guitarworld.com/features/mike-mccready-pearl-jam-15-tracks"
+   ]
+  },
+  {
+   "id": "killing-in-the-name",
+   "song": "Killing in the Name",
+   "artist": "Rage Against the Machine",
+   "year": 1992,
+   "guitarist": "Tom Morello",
+   "genre": "metal",
+   "patchName": "KILLING NAME",
+   "gear": {
+    "guitar": "Fender Telecaster-style, tuned drop D",
+    "amp": "Marshall JCM800 2205 50W (boost channel) into a Peavey 4x12",
+    "effects": [
+     "DigiTech WH-1 Whammy",
+     "Dunlop Cry Baby wah",
+     "Ibanez flanger / MXR Phase 90 (intro, reported)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "Stack Crunch",
+     "params": {
+      "gain": 80,
+      "bass": 55,
+      "middle": 65,
+      "treble": 60,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 40,
+      "release": 25
+     }
+    },
+    {
+     "block": "pedal_fx",
+     "type": "Pedal Bend",
+     "params": {}
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A JCM800 on its boost channel with no pedal distortion: tight, punchy drop-D riffs, plus a Whammy for the octave-up solo.",
+     "tips": "Tune to drop D; use the expression pedal with Pedal Bend set to +1 octave for the solo."
+    },
+    "pt-BR": {
+     "tone": "Um JCM800 no canal boost, sem pedal de distorção: riffs em drop D firmes e com pegada, mais um Whammy para o solo uma oitava acima.",
+     "tips": "Afine em drop D; use o pedal de expressão com o Pedal Bend em +1 oitava no solo."
+    },
+    "fr": {
+     "tone": "Un JCM800 sur son canal boost, sans pédale de saturation : riffs en drop D serrés et percutants, et un Whammy pour le solo à l'octave.",
+     "tips": "Accordez en drop D ; pour le solo, utilisez la pédale d'expression avec Pedal Bend réglé à +1 octave."
+    },
+    "de": {
+     "tone": "Ein JCM800 im Boost-Kanal ohne Zerrpedal: straffe, druckvolle Drop-D-Riffs plus Whammy für das Oktav-Solo.",
+     "tips": "Auf Drop D stimmen; fürs Solo das Expressionpedal mit Pedal Bend auf +1 Oktave nutzen."
+    },
+    "es": {
+     "tone": "Un JCM800 en su canal boost, sin pedal de distorsión: riffs en drop D apretados y contundentes, y un Whammy para el solo una octava arriba.",
+     "tips": "Afina en drop D; en el solo usa el pedal de expresión con Pedal Bend a +1 octava."
+    },
+    "it": {
+     "tone": "Un JCM800 sul canale boost, senza pedali di distorsione: riff in drop D stretti e incisivi, più un Whammy per l'assolo all'ottava.",
+     "tips": "Accorda in drop D; nell'assolo usa il pedale d'espressione con Pedal Bend a +1 ottava."
+    }
+   },
+   "sources": [
+    "https://gearnews.com/the-guitar-tone-of-killing-in-the-name-guitar/",
+    "https://mixdownmag.com.au/features/gear-rundown-tom-morello/",
+    "https://en.wikipedia.org/wiki/Killing_in_the_Name"
+   ]
+  },
+  {
+   "id": "creep",
+   "song": "Creep",
+   "artist": "Radiohead",
+   "year": 1992,
+   "guitarist": "Jonny Greenwood",
+   "genre": "alternative",
+   "patchName": "CREEP",
+   "gear": {
+    "guitar": "Fender Telecaster Plus (Lace Sensor pickups)",
+    "amp": "Fender Eighty-Five (solid state)",
+    "effects": [
+     "Marshall ShredMaster distortion"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "GuV DS",
+     "params": {
+      "drive": 100,
+      "bottom": 5,
+      "tone": 10,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 30,
+      "bass": 50,
+      "middle": 55,
+      "treble": 55,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "1x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 40,
+      "release": 25
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A Marshall ShredMaster cranked into a plain Fender combo: an aggressive, fizzy burst that slams in after the clean verses.",
+     "tips": "Do the 'ka-chunk' with two muted dead strums right before the chorus; turn the OD/DS off for the verses."
+    },
+    "pt-BR": {
+     "tone": "Um Marshall ShredMaster no máximo num combo Fender simples: estouro agressivo e chiado que entra depois das estrofes limpas.",
+     "tips": "Faça o 'ka-chunk' com duas batidas abafadas antes do refrão; desligue o OD/DS nas estrofes."
+    },
+    "fr": {
+     "tone": "Une Marshall ShredMaster à fond dans un simple combo Fender : une explosion agressive et grésillante après les couplets clairs.",
+     "tips": "Faites le « ka-chunk » avec deux grattés étouffés juste avant le refrain ; coupez l'OD/DS pour les couplets."
+    },
+    "de": {
+     "tone": "Ein voll aufgedrehter Marshall ShredMaster in einen einfachen Fender-Combo: aggressiver, sirrender Ausbruch nach den cleanen Strophen.",
+     "tips": "Das 'Ka-Chunk' mit zwei abgedämpften Anschlägen direkt vor dem Refrain; OD/DS in den Strophen ausschalten."
+    },
+    "es": {
+     "tone": "Un Marshall ShredMaster al máximo en un combo Fender sencillo: estallido agresivo y chisporroteante tras las estrofas limpias.",
+     "tips": "Haz el 'ka-chunk' con dos rasgueos apagados justo antes del estribillo; apaga el OD/DS en las estrofas."
+    },
+    "it": {
+     "tone": "Un Marshall ShredMaster al massimo in un semplice combo Fender: un'esplosione aggressiva e frizzante dopo le strofe pulite.",
+     "tips": "Fai il 'ka-chunk' con due pennate stoppate prima del ritornello; spegni l'OD/DS nelle strofe."
+    }
+   },
+   "sources": [
+    "https://mixdownmag.com.au/features/columns/gear-rundown-jonny-greenwood/",
+    "https://reverb.com/news/potent-pairings-the-sound-of-radiohead",
+    "https://en.wikipedia.org/wiki/Creep_(Radiohead_song)"
+   ]
+  },
+  {
+   "id": "black-hole-sun",
+   "song": "Black Hole Sun",
+   "artist": "Soundgarden",
+   "year": 1994,
+   "guitarist": "Chris Cornell & Kim Thayil",
+   "genre": "grunge",
+   "patchName": "BLACK HOLE SUN",
+   "gear": {
+    "guitar": "Gretsch Silver Jet (Cornell, per producer Michael Beinhorn)",
+    "amp": "Leslie 16 rotating speaker; Mesa/Boogie Dual Rectifier reportedly for heavier parts",
+    "effects": [
+     "Leslie 16 rotary speaker"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "Combo Crunch",
+     "params": {
+      "gain": 25,
+      "bass": 50,
+      "middle": 55,
+      "treble": 55,
+      "presence": 45,
+      "level": 50,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "fx1",
+     "type": "ROTARY",
+     "params": {
+      "rate": 45,
+      "depth": 70,
+      "effect_level": 80
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.3,
+      "pre_delay": 10,
+      "effect_level": 20
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "Clean arpeggios played through a Leslie rotating speaker: a warbling, seasick shimmer that defines the verses.",
+     "tips": "Tune to drop D and pick the arpeggios evenly so the rotary swirl does the work."
+    },
+    "pt-BR": {
+     "tone": "Arpejos limpos tocados através de uma caixa Leslie: um brilho ondulante e enjoado que define as estrofes.",
+     "tips": "Afine em drop D e palhete os arpejos de forma regular para o rotary fazer o trabalho."
+    },
+    "fr": {
+     "tone": "Des arpèges clairs joués à travers une cabine Leslie : un scintillement ondulant et nauséeux qui définit les couplets.",
+     "tips": "Accordez en drop D et jouez les arpèges régulièrement pour laisser le rotary travailler."
+    },
+    "de": {
+     "tone": "Cleane Arpeggios über einen Leslie-Rotationslautsprecher: ein schwankendes, leicht seekrankes Schimmern, das die Strophen prägt.",
+     "tips": "Auf Drop D stimmen und die Arpeggios gleichmäßig spielen, damit der Rotary-Effekt wirkt."
+    },
+    "es": {
+     "tone": "Arpegios limpios tocados a través de un Leslie: un brillo ondulante y mareante que define las estrofas.",
+     "tips": "Afina en drop D y toca los arpegios de forma pareja para que el rotary haga el trabajo."
+    },
+    "it": {
+     "tone": "Arpeggi puliti suonati attraverso un Leslie: un luccichio ondeggiante e un po' nauseante che definisce le strofe.",
+     "tips": "Accorda in drop D e suona gli arpeggi in modo regolare, lascia lavorare il rotary."
+    }
+   },
+   "sources": [
+    "https://guitarworld.com/gear/the-secrets-behind-chris-cornells-tone-on-soundgardens-black-hole-sun",
+    "https://en.wikipedia.org/wiki/Black_Hole_Sun"
+   ]
+  },
+  {
+   "id": "skank-garota-nacional",
+   "song": "Garota Nacional",
+   "artist": "Skank",
+   "year": 1996,
+   "guitarist": "Samuel Rosa",
+   "genre": "brazilian rock",
+   "patchName": "GAROTA NACIONAL",
+   "gear": {
+    "guitar": "Unconfirmed",
+    "amp": "Unconfirmed",
+    "effects": [
+     "Light crunch (by ear)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "Boss Comp",
+     "params": {
+      "sustain": 35,
+      "attack": 55,
+      "tone": 5,
+      "level": 55
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Deluxe Crunch",
+     "params": {
+      "gain": 40,
+      "bass": 45,
+      "middle": 55,
+      "treble": 60,
+      "presence": 50,
+      "level": 55,
+      "sp_type": "1x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A punchy, lightly crunchy combo tone for the upbeat pop-reggae rhythm that sits with the horn section (recipe by ear).",
+     "tips": "Keep the offbeat strums tight and short; roll the guitar volume down a bit for a cleaner verse."
+    },
+    "pt-BR": {
+     "tone": "Timbre de combo encorpado e levemente crunch para a levada pop-reggae animada junto aos metais (receita de ouvido).",
+     "tips": "Mantenha as batidas no contratempo curtas e firmes; baixe um pouco o volume da guitarra para uma estrofe mais limpa."
+    },
+    "fr": {
+     "tone": "Un son de combo percutant et légèrement crunch pour la rythmique pop-reggae enjouée avec les cuivres (réglage à l'oreille).",
+     "tips": "Gardez les grattés à contretemps courts et serrés ; baissez un peu le volume de la guitare pour un couplet plus clair."
+    },
+    "de": {
+     "tone": "Druckvoller, leicht angezerrter Combo-Sound für den fröhlichen Pop-Reggae-Rhythmus mit den Bläsern (nach Gehör).",
+     "tips": "Halte die Offbeat-Anschläge kurz und straff; dreh das Gitarrenvolume für cleanere Strophen etwas zurück."
+    },
+    "es": {
+     "tone": "Tono de combo con pegada y algo de crunch para el ritmo pop-reggae alegre junto a los vientos (receta de oído).",
+     "tips": "Mantén los rasgueos a contratiempo cortos y firmes; baja un poco el volumen de la guitarra para una estrofa más limpia."
+    },
+    "it": {
+     "tone": "Suono di combo incisivo e leggermente crunch per il ritmo pop-reggae allegro insieme ai fiati (ricetta a orecchio).",
+     "tips": "Tieni le pennate in levare brevi e strette; abbassa un po' il volume della chitarra per una strofa più pulita."
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Skank_(band)",
+    "https://en.wikipedia.org/wiki/Samuel_Rosa_(musician)"
+   ]
+  },
+  {
+   "id": "everlong",
+   "song": "Everlong",
+   "artist": "Foo Fighters",
+   "year": 1997,
+   "guitarist": "Dave Grohl",
+   "genre": "alternative",
+   "patchName": "EVERLONG",
+   "gear": {
+    "guitar": "Gibson Trini Lopez / ES-335-style semi-hollow (reportedly)",
+    "amp": "Vox AC30 and/or Mesa/Boogie (commonly cited; studio amp unconfirmed)",
+    "effects": [
+     "none documented"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "R-Fier Vintage",
+     "params": {
+      "gain": 55,
+      "bass": 55,
+      "middle": 55,
+      "treble": 60,
+      "presence": 50,
+      "level": 50,
+      "sp_type": "4x12\""
+     }
+    },
+    {
+     "block": "ns",
+     "type": null,
+     "params": {
+      "threshold": 35,
+      "release": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.0,
+      "pre_delay": 10,
+      "effect_level": 15
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A semi-hollow humbucker guitar into a medium-gain amp: thick, droning drop-D chords with open strings ringing over the riff.",
+     "tips": "Tune to drop D and let the open D and high strings ring; ride the guitar volume for the quiet sections."
+    },
+    "pt-BR": {
+     "tone": "Uma semiacústica com humbuckers num amp de ganho médio: acordes em drop D grossos e contínuos, com cordas soltas soando sobre o riff.",
+     "tips": "Afine em drop D e deixe as cordas soltas soarem; controle o volume da guitarra nas partes calmas."
+    },
+    "fr": {
+     "tone": "Une demi-caisse à humbuckers dans un ampli à gain moyen : des accords en drop D épais et bourdonnants, cordes à vide qui sonnent sur le riff.",
+     "tips": "Accordez en drop D, laissez sonner les cordes à vide et dosez le volume de la guitare dans les passages calmes."
+    },
+    "de": {
+     "tone": "Eine Halbresonanz-Gitarre mit Humbuckern in einen Amp mit mittlerem Gain: dicke, dröhnende Drop-D-Akkorde mit klingenden Leersaiten.",
+     "tips": "Auf Drop D stimmen, Leersaiten klingen lassen und das Gitarrenvolumen in leisen Teilen zurücknehmen."
+    },
+    "es": {
+     "tone": "Una semihueca con humbuckers en un ampli de ganancia media: acordes en drop D gruesos y continuos, con cuerdas al aire sonando sobre el riff.",
+     "tips": "Afina en drop D y deja sonar las cuerdas al aire; baja el volumen de la guitarra en las partes suaves."
+    },
+    "it": {
+     "tone": "Una semiacustica con humbucker in un ampli a gain medio: accordi in drop D spessi e continui, con corde a vuoto che suonano sul riff.",
+     "tips": "Accorda in drop D, lascia suonare le corde a vuoto e dosa il volume della chitarra nelle parti tranquille."
+    }
+   },
+   "sources": [
+    "https://guitar.com/features/artist-rigs/the-guitar-gear-used-on-the-foo-fighters-the-colour-and-the-shape",
+    "https://en.wikipedia.org/wiki/Everlong"
+   ]
+  },
+  {
+   "id": "coldplay-yellow",
+   "song": "Yellow",
+   "artist": "Coldplay",
+   "year": 2000,
+   "guitarist": "Jonny Buckland",
+   "genre": "indie",
+   "patchName": "YELLOW",
+   "gear": {
+    "guitar": "Reportedly a Fender Jaguar (later live: Telecaster Thinline)",
+    "amp": "Unconfirmed for the recording (Fender amps / Vox AC30 reported in his rig)",
+    "effects": [
+     "Overdrive",
+     "Reverb"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Blues OD",
+     "params": {
+      "drive": 35,
+      "bottom": 0,
+      "tone": 5,
+      "effect_level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "VO Drive",
+     "params": {
+      "gain": 40,
+      "bass": 45,
+      "middle": 55,
+      "treble": 60,
+      "presence": 50,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Plate",
+     "params": {
+      "time": 2.2,
+      "pre_delay": 20,
+      "effect_level": 30
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A warm, loosely overdriven offset-guitar tone with a roomy plate reverb: big, open chords rather than tight riffing.",
+     "tips": "Strum the open-string chord shapes hard and let them ring; ease off for the verses."
+    },
+    "pt-BR": {
+     "tone": "Timbre de guitarra offset quente e levemente saturado, com reverb plate espaçoso: acordes grandes e abertos.",
+     "tips": "Toque os acordes com cordas soltas com força e deixe soar; alivie nas estrofes."
+    },
+    "fr": {
+     "tone": "Un son de guitare offset chaud et légèrement saturé avec une réverbe plate ample : de grands accords ouverts plutôt qu'un riff serré.",
+     "tips": "Grattez fort les accords avec cordes à vide et laissez-les sonner ; allégez sur les couplets."
+    },
+    "de": {
+     "tone": "Warmer, locker angezerrter Offset-Gitarrensound mit räumigem Plate-Hall: große, offene Akkorde statt enger Riffs.",
+     "tips": "Schlage die Akkorde mit Leersaiten kräftig an und lass sie klingen; in den Strophen zurücknehmen."
+    },
+    "es": {
+     "tone": "Tono de guitarra offset cálido y algo saturado con reverb plate amplia: acordes grandes y abiertos más que riffs cerrados.",
+     "tips": "Rasguea fuerte los acordes con cuerdas al aire y déjalos sonar; suaviza en las estrofas."
+    },
+    "it": {
+     "tone": "Suono di chitarra offset caldo e leggermente saturato con riverbero plate ampio: grandi accordi aperti più che riff stretti.",
+     "tips": "Strumma forte gli accordi con corde a vuoto e lasciali suonare; alleggerisci nelle strofe."
+    }
+   },
+   "sources": [
+    "https://www.pmtonline.co.uk/blog/the-sound-of-coldplay/",
+    "https://equipboard.com/jonny-buckland-coldplay",
+    "https://en.wikipedia.org/wiki/Jonny_Buckland"
+   ]
+  },
+  {
+   "id": "seven-nation-army",
+   "song": "Seven Nation Army",
+   "artist": "The White Stripes",
+   "year": 2003,
+   "guitarist": "Jack White",
+   "genre": "alternative",
+   "patchName": "SEVEN NATION",
+   "gear": {
+    "guitar": "Early-'60s Kay K6533 hollowbody archtop",
+    "amp": "Sears Silvertone 1485 (6x10 cabinet)",
+    "effects": [
+     "DigiTech Whammy (octave down)",
+     "Electro-Harmonix Big Muff Pi (heavier sections)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "fx1",
+     "type": "PITCH SHIFTER",
+     "params": {
+      "pitch": -12,
+      "effect_level": 100,
+      "direct_mix": 0
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Tweed",
+     "params": {
+      "gain": 55,
+      "bass": 60,
+      "middle": 55,
+      "treble": 50,
+      "presence": 40,
+      "level": 50,
+      "sp_type": "4x10\""
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 0.8,
+      "pre_delay": 5,
+      "effect_level": 12
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A hollowbody through a Whammy set an octave down into a gritty old Silvertone: the riff sounds like a fuzzy bass guitar.",
+     "tips": "Play the riff on the A string; add the Muff Fuzz OD/DS type for the loud choruses."
+    },
+    "pt-BR": {
+     "tone": "Uma semiacústica oca com Whammy uma oitava abaixo num Silvertone antigo e sujo: o riff soa como um baixo com fuzz.",
+     "tips": "Toque o riff na corda Lá; ligue o OD/DS Muff Fuzz nos refrões altos."
+    },
+    "fr": {
+     "tone": "Une hollowbody dans un Whammy réglé à l'octave basse puis dans un vieux Silvertone granuleux : le riff sonne comme une basse fuzz.",
+     "tips": "Jouez le riff sur la corde de la ; ajoutez le type OD/DS Muff Fuzz pour les refrains forts."
+    },
+    "de": {
+     "tone": "Eine Hollowbody über ein Whammy eine Oktave tiefer in einen rauen alten Silvertone: das Riff klingt wie ein fuzziger Bass.",
+     "tips": "Riff auf der A-Saite spielen; für die lauten Refrains den OD/DS-Typ Muff Fuzz zuschalten."
+    },
+    "es": {
+     "tone": "Una hollowbody con Whammy una octava abajo en un viejo Silvertone sucio: el riff suena como un bajo con fuzz.",
+     "tips": "Toca el riff en la cuerda La; añade el tipo OD/DS Muff Fuzz en los estribillos fuertes."
+    },
+    "it": {
+     "tone": "Una hollowbody nel Whammy un'ottava sotto e poi in un vecchio Silvertone sporco: il riff suona come un basso fuzz.",
+     "tips": "Suona il riff sulla corda La; aggiungi il tipo OD/DS Muff Fuzz nei ritornelli forti."
+    }
+   },
+   "sources": [
+    "https://www.guitarworld.com/gear/secrets-behind-jack-white-guitar-sound-white-stripes-seven-nation-army",
+    "https://guitar.com/features/artist-rigs/the-gear-used-by-jack-white-on-the-white-stripes-elephant",
+    "https://en.wikipedia.org/wiki/Seven_Nation_Army"
+   ]
+  },
+  {
+   "id": "killers-mr-brightside",
+   "song": "Mr. Brightside",
+   "artist": "The Killers",
+   "year": 2004,
+   "guitarist": "Dave Keuning",
+   "genre": "indie",
+   "patchName": "MR BRIGHTSIDE",
+   "gear": {
+    "guitar": "Ibanez Destroyer",
+    "amp": "Fender Hot Rod DeVille",
+    "effects": [
+     "Electro-Harmonix Big Muff (used when writing the riff)",
+     "Delay / chorus ambience (reconstruction)"
+    ]
+   },
+   "chain": [
+    {
+     "block": "preamp",
+     "type": "Deluxe Crunch",
+     "params": {
+      "gain": 60,
+      "bass": 45,
+      "middle": 55,
+      "treble": 60,
+      "presence": 55,
+      "level": 55,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Standard",
+     "params": {
+      "time": 300,
+      "feedback": 20,
+      "effect_level": 20,
+      "high_cut": "6.30k"
+     }
+    },
+    {
+     "block": "chorus",
+     "type": "Stereo1",
+     "params": {
+      "mode": "Stereo1",
+      "rate": 15,
+      "depth": 35,
+      "effect_level": 30
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Room",
+     "params": {
+      "time": 1.2,
+      "pre_delay": 10,
+      "effect_level": 20
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A humbucker guitar into a cranked Fender-style drive channel, with slow chorus and short delay for the urgent, shimmering 8th-note riff.",
+     "tips": "Tune down a half step and alternate-pick the riff evenly on the bridge pickup."
+    },
+    "pt-BR": {
+     "tone": "Guitarra humbucker num canal de drive estilo Fender no talo, com chorus lento e delay curto para o riff urgente e cintilante em colcheias.",
+     "tips": "Afine meio tom abaixo e toque o riff com palhetada alternada uniforme no captador da ponte."
+    },
+    "fr": {
+     "tone": "Une guitare à humbuckers dans un canal drive façon Fender bien poussé, avec chorus lent et délai court pour le riff urgent et scintillant en croches.",
+     "tips": "Accordez un demi-ton plus bas et jouez le riff en aller-retour régulier sur le micro chevalet."
+    },
+    "de": {
+     "tone": "Humbucker-Gitarre in einen aufgedrehten Fender-Drive-Kanal, mit langsamem Chorus und kurzem Delay für das drängende, schimmernde Achtel-Riff.",
+     "tips": "Stimme einen Halbton tiefer und spiele das Riff gleichmäßig mit Wechselschlag am Steg-Pickup."
+    },
+    "es": {
+     "tone": "Guitarra de humbuckers en un canal drive estilo Fender a tope, con chorus lento y delay corto para el riff urgente y brillante en corcheas.",
+     "tips": "Afina medio tono abajo y toca el riff con púa alterna uniforme en la pastilla del puente."
+    },
+    "it": {
+     "tone": "Chitarra con humbucker in un canale drive in stile Fender a manetta, con chorus lento e delay corto per il riff urgente e scintillante in crome.",
+     "tips": "Accorda mezzo tono sotto e suona il riff in pennata alternata regolare sul pickup al ponte."
+    }
+   },
+   "sources": [
+    "https://www.guitarplayer.com/players/dave-keunings-top-five-career-defining-tracks",
+    "https://musicradar.com/news/the-making-of-mr-brightside-killers",
+    "https://www.musicradar.com/tuition/guitars/weekend-riff-the-killers-mr-brightside-603380"
+   ]
+  },
+  {
+   "id": "john-mayer-gravity",
+   "song": "Gravity",
+   "artist": "John Mayer",
+   "year": 2006,
+   "guitarist": "John Mayer",
+   "genre": "pop",
+   "patchName": "GRAVITY",
+   "gear": {
+    "guitar": "Fender Stratocaster (Black1 era, reportedly)",
+    "amp": "Dumble Steel String Singer / Two-Rock (exact studio amp debated)",
+    "effects": [
+     "Klon Centaur (reported in rig)",
+     "Reverb",
+     "Delay"
+    ]
+   },
+   "chain": [
+    {
+     "block": "od_ds",
+     "type": "Blues OD",
+     "params": {
+      "drive": 20,
+      "bottom": 0,
+      "tone": 5,
+      "effect_level": 65
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Clean Twin",
+     "params": {
+      "gain": 45,
+      "bass": 45,
+      "middle": 55,
+      "treble": 55,
+      "presence": 45,
+      "level": 60,
+      "sp_type": "2x12\""
+     }
+    },
+    {
+     "block": "delay",
+     "type": "Analog",
+     "params": {
+      "time": 420,
+      "feedback": 15,
+      "effect_level": 15
+     }
+    },
+    {
+     "block": "reverb",
+     "type": "Spring",
+     "params": {
+      "time": 2.5,
+      "pre_delay": 10,
+      "effect_level": 30
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A big, glassy Strat clean pushed to the edge of breakup by a transparent overdrive, with spring reverb and a faint delay.",
+     "tips": "Use the neck or position 4, dig in for grit and back off for clean; slow, wide vibrato is key."
+    },
+    "pt-BR": {
+     "tone": "Clean de Strat grande e cristalino, levado ao limite da saturação por um overdrive transparente, com reverb de mola e delay sutil.",
+     "tips": "Use o captador do braço ou a posição 4, ataque forte para sujar e suave para limpar; vibrato lento e largo é essencial."
+    },
+    "fr": {
+     "tone": "Un clair de Strat ample et cristallin, poussé à la limite de la saturation par un overdrive transparent, avec réverbe à ressort et léger délai.",
+     "tips": "Utilisez le manche ou la position 4, attaquez fort pour salir et doucement pour clarifier ; un vibrato lent et large est essentiel."
+    },
+    "de": {
+     "tone": "Großer, gläserner Strat-Clean an der Zerrgrenze durch einen transparenten Overdrive, mit Federhall und leichtem Delay.",
+     "tips": "Hals- oder Position 4, hart anschlagen für Biss, sanft für clean; langsames, breites Vibrato ist entscheidend."
+    },
+    "es": {
+     "tone": "Clean de Strat grande y cristalino, llevado al borde de la saturación por un overdrive transparente, con reverb de muelle y delay sutil.",
+     "tips": "Usa la pastilla del mástil o la posición 4, ataca fuerte para ensuciar y suave para limpiar; vibrato lento y amplio."
+    },
+    "it": {
+     "tone": "Clean di Strat ampio e cristallino, spinto al limite della saturazione da un overdrive trasparente, con riverbero a molla e delay leggero.",
+     "tips": "Usa il pickup al manico o la posizione 4, attacca forte per sporcare e piano per pulire; vibrato lento e largo."
+    }
+   },
+   "sources": [
+    "https://www.guitarworld.com/features/john-mayers-guitar-gear-era-by-era",
+    "https://www.tone3000.com/blog/john-mayer-guitar-tone-neural-amp-modeler-nam-dumble",
+    "https://equipboard.com/john-mayer"
+   ]
+  },
+  {
+   "id": "daft-punk-get-lucky",
+   "song": "Get Lucky",
+   "artist": "Daft Punk feat. Pharrell Williams",
+   "year": 2013,
+   "guitarist": "Nile Rodgers",
+   "genre": "funk",
+   "patchName": "GET LUCKY",
+   "gear": {
+    "guitar": "1960 Fender Stratocaster 'The Hitmaker'",
+    "amp": "Recorded largely direct into the console (DI), reportedly with Neve-style compression",
+    "effects": [
+     "Studio compression"
+    ]
+   },
+   "chain": [
+    {
+     "block": "comp",
+     "type": "D-Comp",
+     "params": {
+      "sustain": 55,
+      "attack": 40,
+      "tone": 10,
+      "level": 60
+     }
+    },
+    {
+     "block": "preamp",
+     "type": "Full Range",
+     "params": {
+      "gain": 15,
+      "bass": 40,
+      "middle": 50,
+      "treble": 65,
+      "presence": 60,
+      "level": 60,
+      "sp_type": "Off"
+     }
+    },
+    {
+     "block": "eq",
+     "type": null,
+     "params": {
+      "low_gain": -4,
+      "low_mid_gain": -2,
+      "high_mid_gain": 3,
+      "high_gain": 2,
+      "level": 0
+     }
+    }
+   ],
+   "text": {
+    "en": {
+     "tone": "A dry, compressed, direct-to-console Strat: snappy and percussive, with no amp grit and no ambience.",
+     "tips": "Use the neck-and-middle position, keep your strumming hand moving in 16ths and choke chords with the fretting hand."
+    },
+    "pt-BR": {
+     "tone": "Strat seca e comprimida, direto na mesa: estalada e percussiva, sem sujeira de amp e sem ambiência.",
+     "tips": "Use a posição braço+meio, mantenha a mão direita em semicolcheias constantes e abafe os acordes com a mão esquerda."
+    },
+    "fr": {
+     "tone": "Une Strat sèche et compressée, directe en console : claquante et percussive, sans grain d'ampli ni ambiance.",
+     "tips": "Utilisez la position manche+milieu, gardez la main droite en doubles croches continues et étouffez les accords avec la main gauche."
+    },
+    "de": {
+     "tone": "Trockene, komprimierte Strat direkt ins Pult: knackig und perkussiv, ohne Amp-Zerre und ohne Hall.",
+     "tips": "Nutze Hals+Mitte, lass die Schlaghand durchgehend in Sechzehnteln laufen und dämpfe Akkorde mit der Greifhand ab."
+    },
+    "es": {
+     "tone": "Strat seca y comprimida, directa a la consola: chasqueante y percusiva, sin suciedad de ampli ni ambiente.",
+     "tips": "Usa la posición mástil+medio, mantén la mano derecha en semicorcheas constantes y apaga los acordes con la mano izquierda."
+    },
+    "it": {
+     "tone": "Strat secca e compressa, diretta in console: schioccante e percussiva, senza grana d'ampli né ambiente.",
+     "tips": "Usa la posizione manico+centrale, tieni la mano destra in sedicesimi costanti e stoppa gli accordi con la sinistra."
+    }
+   },
+   "sources": [
+    "https://www.guitarworld.com/features/the-secrets-behind-nile-rodgers-tone-on-chics-le-freak",
+    "https://www.musicradar.com/news/daft-punk-nile-rodgers-get-lucky",
+    "https://en.wikipedia.org/wiki/The_Hitmaker",
+    "https://gearspace.com/threads/loud-clean-guitar.847495/post-9163092"
+   ]
+  }
+ ]
+}

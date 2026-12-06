@@ -1,0 +1,102 @@
+# Progresso
+
+Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, lista de patches da GT-1 e gravação em slot de usuário.** Falta testar a primeira gravação na pedaleira real.
+
+## Log
+
+### 2026-12-06
+- Plano criado (`docs/PLANO.md`), junto com `AGENTS.md` e o esqueleto de `docs/protocol/`.
+- Ambiente: Omarchy (Arch), Node v26.14.0, npm 11.21.3.
+- A GT-1 não estava conectada; `amidi -l` vazio. A Fase 0 precisa da pedaleira ligada por USB.
+
+- GT-1 conectada: `hw:1,0,0`, USB `0582:01d6`.
+- Identity Reply recebido. **Device ID `00`** (não `10`) e **model ID `00 00 00 30`** confirmados.
+- RQ1 de 16 bytes respondido em `10 00 00 00`, `20 00 00 00` e `60 00 00 00` (nomes de patch). Capturas em `docs/protocol/captures/2026-12-06-fase0.md`; script `scripts/rq1.sh` (só leitura).
+
+- `60 00 00 00` respondeu "TWEED CLEAN" enquanto o visor mostrava TWEED CLEAN: forte candidato a patch temporário.
+- **App v0.1 (primeira versão da interface):**
+  - Scaffold: electron-vite 6, **Electron 41.10.7** (pedido do dono), TypeScript strict, ESLint com regras de camadas, Vitest (17 testes).
+  - MIDI: transporte ALSA rawmidi direto em `/dev/snd/midiC*D*`, sem módulo nativo (ver Registro de decisões).
+    Pegadinha resolvida: o ALSA só liga a entrada USB-MIDI na primeira leitura; sem ler antes de escrever, a primeira resposta se perdia.
+  - Protocolo: `platform/roland` (RQ1/DT1, checksum, endereços 7 bits), parser de stream MIDI, testes com as capturas reais.
+  - `Gt1DeviceService`: hotplug (varredura a cada 2 s), Identity Request, leitura do nome do patch, polling de 1 s, monitor MIDI. **Só leitura:** nunca envia DT1.
+  - UI baseada nas imagens de `referencias/`: cadeia de sinal em cartões, cada bloco desenhado como hardware (cabeçote, pedal, eco de fita, matriz de reverb, curva de EQ, curva de gate, fader de volume), leitura grande do valor, monitor MIDI.
+  - Os knobs editam **apenas localmente**: nenhum parâmetro tem endereço confirmado. A aparência do cabeçote (tweed/black/stack) sai do nome do patch até o tipo de preamp ser mapeado.
+- Ambiente: o `install.js` do pacote `electron` cai com SIGILL (Node 26 + CPU Ivy Bridge). Use `npm install --ignore-scripts && npm run setup:electron`.
+
+### 2026-12-06 (tarde): troca para Qt
+- Confirmado com a pedaleira: `60 00 00 00` acompanha o patch atual (TWEED CLEAN → "Like a Stone 1" ao trocar na GT-1).
+- **Nova stack: Qt Quick + C++20 + RtMidi** (ver PLANO, Registro de decisões). Protótipo Electron em `prototypes/electron/`.
+- Portado: protocolo Roland, serviço do dispositivo (hotplug, identificação, leitura do nome, polling, fila de pedidos), monitor MIDI, todos os visuais (cabeçote, pedais, fita, reverb, EQ, gate, volume), knobs e faders, painel de valor, layout que se adapta à meia tela.
+- Testes Qt: 21 passando (`bin/test`), incluindo pedaleira simulada com as capturas reais e remontagem de respostas divididas.
+- Verificado com a GT-1 real pelo modo `--screenshot` (offscreen): conecta, identifica e mostra o patch.
+- Integração Omarchy: acento do tema ao vivo, idioma (pt-BR), atalhos de teclado (`?` mostra todos).
+- **Pesquisa do mapa de endereços concluída (rascunho, nada confirmado no hardware ainda):** `docs/protocol/research/gt1-map-draft.md`.
+  Fontes: GT-1 FxFloorBoard (GPL; cabeçalho do `midi.xml` diz "All rights reserved": usar só como fatos, com fonte), Open GT-1 Web Editor (AGPL), manuais oficiais da BOSS.
+  Cobre: layout da memória (temp `60 00…`, 99 usuários em `10 nn…`, 99 presets em `20 nn…`), gravação (`7F 00 00 01` modo editor + `7F 00 01 04`), seleção de patch (`00 01 00 00`), cadeia (`60 00 07 20`, 20 bytes), todos os parâmetros e tipos, formato `.tsl`.
+  Contradições a testar (§8 e §10 do rascunho): IDs da cadeia (fontes divergem em 9 de 20), numeração na troca de patch, bloco `60 00 11 xx`, foot volume.
+  Scripts de extração em `docs/protocol/research/tools/`.
+
+### 2026-12-06 (noite)
+- Cadeia de sinal: botão `?` em cada bloco. Passar o mouse mostra o que o bloco é e para que serve; clicar deixa o balão aberto (Esc ou clique fora fecha). Textos em `ChainTile.qml`, traduzidos em `pt-BR.json`.
+
+### 2026-12-06 (v0.3)
+- **Cadeia lida da GT-1 (só leitura):** RQ1 em `60 00 07 20` (20 bytes) com o patch "ROUND & ROUND" devolveu `[0,1,4,8,10,14,17,11,15,2,13,5,7,6,12,9,18,3,19,16]`. Bate com os IDs da fonte S2 do rascunho (0 COMP, 2 PREAMP A, 15 OD/DS…). Falta conferir a ordem na tela MEMORY EDIT.
+- **Tabelas de dados** geradas do rascunho por `scripts/gen-params.py` e `scripts/gen-blocks.py`: `src/data/params.json` (925 parâmetros, faixas e nomes de valores) e `src/data/blocks.json` (13 blocos, 108 tipos).
+- **Editor de presets** (`gt1::Patch`, `PatchModel`): novo, abrir e salvar `.tsl` (formato do BOSS Tone Studio, ida e volta testada), nome de 16 caracteres, escolher o tipo de cada bloco, parâmetros com valores reais, arrastar blocos na cadeia (`{` `}` no teclado). **Nada é enviado à pedaleira.**
+- **Ajuda** (aba e `F1`): os 125 tipos da GT-1 (amps, caixas, drives, efeitos…) com ilustração própria, o equipamento real que inspirou cada um e textos curtos: o que é, quando usar, como soa (`src/data/gear.json`). O `?` aparece também no seletor de tipo.
+- **Presets sugeridos** (aba): 44 clássicos de rock e pop com guitarrista, equipamento original, cadeia sugerida na GT-1, dica e fontes; "Abrir no editor" monta o patch (`src/data/presets.json`).
+- **Idiomas:** inglês, português, francês, alemão, espanhol e italiano (`src/i18n/*.json`, também no `.desktop`). Segue o idioma do Omarchy.
+- **Licença:** GPL-3.0-or-later (`LICENSE`, PKGBUILD, README, NOTICE).
+- Testes: 30 passando.
+- Ressalvas: algumas URLs de fonte foram montadas por padrão e não abertas; atribuições de equipamento marcadas "reportedly" não são confirmadas; as receitas brasileiras foram feitas de ouvido; as traduções não foram revisadas por nativos; os campos de equipamento dos presets (guitarra, amp, efeitos) estão só em inglês.
+
+### 2026-12-06 (gravação na GT-1)
+- **Leituras na pedaleira (só leitura)**, em `docs/protocol/captures/2026-12-06-patch-memory.md`:
+  - Os 99 nomes de usuário foram lidos.
+  - O patch completo tem 2202 posições, de `60 00 00 00` a `11 19`, em respostas de até 241 bytes.
+  - O temporário é igual ao slot selecionado.
+  - Os 925 parâmetros estão dentro da faixa.
+- **Barra lateral:** os patches U01–U99 aparecem com o nome, e o que está tocando fica destacado. Clicar abre o patch no editor.
+- **Gravar na GT-1…:**
+  - Escolher o slot e confirmar ("Substituir U12 · NOME").
+  - Antes de gravar, backup do slot em `~/.local/share/gt1-editor/backups/` (`.tsl` e `.bin`).
+  - Depois: modo editor, patch no temporário, `patch_write`, releitura do slot e comparação byte a byte, modo editor desligado.
+  - Os bytes que o editor não conhece são mantidos como estavam no slot.
+  - Os patches P não são oferecidos.
+- Fila MIDI: 50 ms entre mensagens (fonte S2). Os nomes são lidos um por vez e a leitura para na primeira falha.
+- Testes: 37 passando. Incluem uma GT-1 simulada com memória e o U01 real: ler e reescrever não muda nenhum byte; gravar com backup; falha detectada quando a pedaleira não grava.
+
+### 2026-12-06 (correções da gravação e presets)
+- **Diagnóstico da primeira gravação real (U01):** a gravação chegou, mas 153 valores do "patch novo" não foram aceitos pela GT-1, e a conferência acusou diferença. Detalhes em `docs/protocol/captures/2026-12-06-patch-memory.md`. O U01 tem backup.
+- **Restaurar backup:**
+  - "Restaurar backup…" na barra lateral, ou "Desfazer" logo depois de gravar.
+  - Grava o `.bin` de volta byte a byte, com confirmação e novo backup antes.
+- **Patch novo a partir de um patch real da GT-1** (`src/data/base-patch.bin`, o U01 de fábrica lido hoje). Os presets sugeridos usam a mesma base.
+- **Gravação em 3 passos:**
+  1. Enviar para o temporário e reler o que a GT-1 aceitou.
+  2. `patch_write` no slot.
+  3. Conferir o slot contra o que foi aceito, ignorando o FV level (hipótese: segue o pedal).
+  - Os parâmetros que a GT-1 ajustou aparecem na tela.
+- **Presets revisados para a GT-1:** a checagem das receitas confere tipos, nomes (16 caracteres ASCII), blocos repetidos e se cada valor cabe na faixa da GT-1. Os 44 presets passam (692 valores). Agora é teste.
+- Correção: cor do texto dos pedais (`Stompbox.qml`, erro de `slice` no log).
+- Testes: 41 passando.
+
+### 2026-12-06 (nomes e restauração)
+- **Restauração confirmada na GT-1:** o U01 voltou a ser "70s US HARD ROCK", idêntico byte a byte ao backup (lido depois pelo sequenciador ALSA).
+- Nomes de patch: o editor não converte mais para maiúsculas, porque a GT-1 aceita minúsculas (ASCII `20`–`7D`, ex.: U03 "Like a Stone 1"). Acentos continuam virando `?`.
+- Corrigido o binding loop do diálogo "Descartar alterações?".
+- Testes: 42 passando.
+
+### 2026-12-06 (nomes sem acento)
+- Nomes de patch: os acentos viram a letra simples ("á" → "a", "ç" → "c", "Ñ" → "N", "ß" → "ss"), aspas curvas e travessões viram ASCII, e o que sobra vira "?" (`Patch::toDisplayAscii`). O campo de nome converte enquanto você digita.
+- O que a GT-1 também mostra (nomes de patch, tipos, parâmetros) nunca tem acento nem é traduzido, para as duas telas ficarem iguais. Verificado nos dados: 0 caracteres fora do ASCII.
+- Presets sugeridos: o detalhe mostra "Na GT-1: NOME", exatamente como no visor.
+- Ajuda: nova seção "Nomes na GT-1", com exemplos calculados pela mesma função do editor.
+- Testes: 42 passando.
+
+## Próximos passos
+1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado).
+2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.
+3. "Ouvir na GT-1": enviar o patch só para o temporário, sem gravar.
+4. Revisão das traduções por falantes nativos.

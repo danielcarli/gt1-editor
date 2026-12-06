@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=GT-1 Editor
+Name[pt_BR]=Editor GT-1
+Name[fr]=Éditeur GT-1
+Name[de]=GT-1 Editor
+Name[es]=Editor GT-1
+Name[it]=Editor GT-1
+Comment=Edit patches on the BOSS GT-1 pedal
+Comment[pt_BR]=Edite patches da pedaleira BOSS GT-1
+Comment[fr]=Modifier les patches de la pédale BOSS GT-1
+Comment[de]=Patches des BOSS GT-1 bearbeiten
+Comment[es]=Edita patches de la pedalera BOSS GT-1
+Comment[it]=Modifica le patch della pedaliera BOSS GT-1
+Exec=gt1-editor
+Icon=gt1-editor
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+StartupWMClass=gt1-editor

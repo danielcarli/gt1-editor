@@ -1,0 +1,181 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "pedalslots.h"
+
+#include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QRegularExpression>
+#include <QSaveFile>
+#include <QStandardPaths>
+
+#include "app/patchmodel.h"
+#include "core/gt1device.h"
+#include "core/gt1patch.h"
+#include "core/gt1protocol.h"
+#include "core/rolandsysex.h"
+
+PedalSlots::PedalSlots(Gt1Device *device, PatchModel *patch, QObject *parent)
+    : QObject(parent), m_device(device), m_patch(patch) {
+    connect(m_device, &Gt1Device::userNamesChanged, this, &PedalSlots::slotsChanged);
+    connect(m_device, &Gt1Device::changed, this, &PedalSlots::slotsChanged);
+}
+
+QString PedalSlots::label(int index) const {
+    return QStringLiteral("U%1").arg(index + 1, 2, 10, QChar('0'));
+}
+
+QVariantList PedalSlots::userSlots() const {
+    QVariantList list;
+    const QStringList names = m_device->userNames();
+    for (int i = 0; i < names.size(); ++i)
+        list.append(QVariantMap{{"index", i}, {"label", label(i)}, {"name", names.at(i)}});
+    return list;
+}
+
+// Every name read, so the list the owner picks from is complete.
+bool PedalSlots::available() const {
+    return m_device->isConnected() && m_device->userNamesComplete();
+}
+
+QString PedalSlots::backupFolder() const {
+    if (!m_backupFolder.isEmpty())
+        return m_backupFolder;
+    return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/backups");
+}
+
+void PedalSlots::setStatus(const QString &status, bool busy, bool failed) {
+    m_status = status;
+    m_busy = busy;
+    m_failed = failed;
+    emit statusChanged();
+}
+
+void PedalSlots::refresh() {
+    m_device->readUserNames();
+}
+
+void PedalSlots::open(int index) {
+    if (m_busy || !available() || index < 0 || index >= gt1::UserPatchCount)
+        return;
+    setStatus(tr("Reading %1…").arg(label(index)), true);
+    m_device->readPatch(gt1::userPatch(index), false, [this, index](bool ok, const QByteArray &memory) {
+        const auto patch = ok ? gt1::Patch::fromMemory(memory) : std::nullopt;
+        if (!patch) {
+            setStatus(tr("Could not read %1").arg(label(index)), false, true);
+            return;
+        }
+        m_patch->loadPatch(*patch);
+        setStatus(tr("Opened %1 from the GT-1").arg(label(index)), false);
+        emit opened(index);
+    });
+}
+
+// Two files per backup: the .tsl opens in the editor (and in BOSS TONE STUDIO);
+// the .bin keeps every byte of the slot, including ones the editor does not know.
+QString PedalSlots::saveBackup(int index, const QByteArray &memory, QString *error) {
+    const auto patch = gt1::Patch::fromMemory(memory);
+    if (!patch) {
+        *error = tr("Could not read %1").arg(label(index));
+        return {};
+    }
+    QDir dir(backupFolder());
+    if (!dir.mkpath(QStringLiteral("."))) {
+        *error = tr("Could not create %1").arg(dir.path());
+        return {};
+    }
+    QString safe = patch->name();
+    safe.replace(QRegularExpression(QStringLiteral("[^A-Za-z0-9._-]+")), QStringLiteral("_"));
+    const QString base = dir.filePath(QStringLiteral("%1-%2-%3")
+                                          .arg(QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss")),
+                                               label(index), safe));
+    const auto save = [](const QString &path, const QByteArray &data) {
+        QSaveFile file(path);
+        return file.open(QIODevice::WriteOnly) && file.write(data) == data.size() && file.commit();
+    };
+    if (!save(base + QStringLiteral(".tsl"), gt1::Patch::toTslFile({*patch}, label(index)))
+        || !save(base + QStringLiteral(".bin"), memory)) {
+        *error = tr("Could not save the backup in %1").arg(dir.path());
+        return {};
+    }
+    return base + QStringLiteral(".tsl");
+}
+
+void PedalSlots::write(int index) {
+    store(index, [this](const QByteArray &current) {
+        // Unknown bytes keep what the slot had.
+        return m_patch->patch().toMemory(current);
+    });
+}
+
+static QString binFor(const QUrl &url) {
+    QString path = url.isLocalFile() ? url.toLocalFile() : url.toString();
+    if (path.endsWith(QStringLiteral(".tsl")))
+        path.chop(4), path += QStringLiteral(".bin");
+    return path;
+}
+
+QVariantMap PedalSlots::inspectBackup(const QUrl &url) const {
+    const QString path = binFor(url);
+    const QString file = QFileInfo(path).fileName();
+    const auto match = QRegularExpression(QStringLiteral("-U(\\d\\d)-")).match(file);
+    QFile f(path);
+    if (!match.hasMatch() || !f.open(QIODevice::ReadOnly))
+        return {{"ok", false}, {"error", tr("Not a backup made by this editor: %1").arg(file)}};
+    const QByteArray memory = f.readAll();
+    const int index = match.captured(1).toInt() - 1;
+    if (memory.size() != gt1::PatchSize || index < 0 || index >= gt1::UserPatchCount)
+        return {{"ok", false}, {"error", tr("Not a backup made by this editor: %1").arg(file)}};
+    return {{"ok", true}, {"index", index}, {"label", label(index)},
+            {"name", roland::ascii(memory.left(gt1::PatchNameSize)).trimmed()}, {"file", file}};
+}
+
+void PedalSlots::restore(const QUrl &url) {
+    const QVariantMap info = inspectBackup(url);
+    if (!info.value("ok").toBool()) {
+        setStatus(info.value("error").toString(), false, true);
+        emit written(-1, false);
+        return;
+    }
+    QFile f(binFor(url));
+    if (!f.open(QIODevice::ReadOnly))
+        return;
+    const QByteArray saved = f.readAll();
+    store(info.value("index").toInt(), [saved](const QByteArray &) { return saved; });
+}
+
+void PedalSlots::store(int index, std::function<QByteArray(const QByteArray &)> memoryFor) {
+    if (m_busy || !available() || index < 0 || index >= gt1::UserPatchCount)
+        return;
+    const QString slot = label(index);
+    m_adjusted.clear();
+    setStatus(tr("Backing up %1…").arg(slot), true);
+    m_device->readPatch(gt1::userPatch(index), false, [this, index, slot, memoryFor](bool ok, const QByteArray &current) {
+        if (!ok) {
+            setStatus(tr("Could not read %1; nothing was written").arg(slot), false, true);
+            emit written(index, false);
+            return;
+        }
+        QString error;
+        const QString backup = saveBackup(index, current, &error);
+        if (backup.isEmpty()) {
+            setStatus(error + QStringLiteral(" · ") + tr("nothing was written"), false, true);
+            emit written(index, false);
+            return;
+        }
+        m_lastBackup = backup;
+        setStatus(tr("Writing %1…").arg(slot), true);
+        m_device->writeUserPatch(index, memoryFor(current), [this, index, slot](const Gt1Device::WriteResult &r) {
+            m_adjusted.clear();
+            for (const QString &key : gt1::Patch::keysAt(r.adjusted))
+                m_adjusted << QString(key).replace('_', ' ');
+            if (!r.ok)
+                setStatus(r.error, false, true);
+            else if (m_adjusted.isEmpty())
+                setStatus(tr("Saved to %1 and checked").arg(slot), false);
+            else
+                setStatus(tr("Saved to %1 and checked · the GT-1 adjusted %n parameters", nullptr, int(m_adjusted.size())).arg(slot), false);
+            emit written(index, r.ok);
+        });
+    });
+}

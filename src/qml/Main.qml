@@ -1,0 +1,347 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Controls.Material
+import QtQuick.Layouts
+import QtQuick.Dialogs
+
+ApplicationWindow {
+    id: win
+    width: 1342
+    height: 760
+    minimumWidth: 560
+    minimumHeight: 520
+    visible: true
+    title: "gt1-editor"
+    color: Pal.bg
+
+    Material.theme: Material.Dark
+    Material.accent: theme.accent
+
+    readonly property bool narrow: width < 960
+    readonly property bool short_: height < 800
+    property bool helpVisible: false
+    property string tab: "editor" // editor, presets, help
+    // Single-key shortcuts must not fire while typing a name or a search.
+    readonly property bool typing: activeFocusItem !== null && activeFocusItem.hasOwnProperty("cursorPosition")
+
+    // Runs `action` now, or after the user agrees to drop unsaved changes.
+    property var pendingAction: null
+    function guarded(action) {
+        if (!patch.dirty) { action(); return }
+        pendingAction = action
+        discardDialog.open()
+    }
+    function savePatch() {
+        if (patch.fileUrl.toString() !== "") patch.saveFile(patch.fileUrl)
+        else saveDialog.open()
+    }
+
+    readonly property var stateText: ({
+        searching: qsTr("Looking for the GT-1"),
+        connecting: qsTr("Connecting"),
+        connected: qsTr("Connected"),
+        error: qsTr("Error")
+    })
+    function errorText(e) {
+        if (!e) return ""
+        if (/busy|EBUSY/i.test(e)) return qsTr("MIDI port in use by another program")
+        return e
+    }
+
+    // Keyboard first: arrows or numbers pick a block, T toggles it, ? shows help.
+    function selectOffset(delta) {
+        const ids = patch.blocks.map(b => b.id)
+        const i = ids.indexOf(patch.selected)
+        patch.selected = ids[(i + delta + ids.length) % ids.length]
+    }
+    Shortcut { sequence: "?"; context: Qt.ApplicationShortcut; enabled: !win.typing; onActivated: win.helpVisible = !win.helpVisible }
+    Shortcut { sequence: "Esc"; context: Qt.ApplicationShortcut; enabled: win.helpVisible; onActivated: win.helpVisible = false }
+    Shortcut { sequence: "Q"; context: Qt.ApplicationShortcut; enabled: !win.typing; onActivated: Qt.quit() }
+    Shortcut { sequence: "]"; context: Qt.ApplicationShortcut; enabled: !win.typing; onActivated: win.selectOffset(1) }
+    Shortcut { sequence: "["; context: Qt.ApplicationShortcut; enabled: !win.typing; onActivated: win.selectOffset(-1) }
+    Shortcut { sequence: "T"; context: Qt.ApplicationShortcut; enabled: !win.typing; onActivated: patch.toggle(patch.selected) }
+    Shortcut { sequence: "R"; context: Qt.ApplicationShortcut; enabled: !win.typing; onActivated: device.refreshPatch() }
+    Shortcut { sequence: "M"; context: Qt.ApplicationShortcut; enabled: !win.typing; onActivated: monitor.collapsed = !monitor.collapsed }
+    Repeater {
+        model: 10
+        Item { Shortcut { sequence: String((index + 1) % 10); context: Qt.ApplicationShortcut; enabled: !win.typing; onActivated: patch.selected = patch.blocks[index].id } }
+    }
+    Shortcut { sequence: "{"; context: Qt.ApplicationShortcut; enabled: !win.typing; onActivated: win.moveSelected(-1) }
+    Shortcut { sequence: "}"; context: Qt.ApplicationShortcut; enabled: !win.typing; onActivated: win.moveSelected(1) }
+    Shortcut { sequences: [StandardKey.New]; context: Qt.ApplicationShortcut; onActivated: win.guarded(() => patch.newPatch()) }
+    Shortcut { sequences: [StandardKey.Open]; context: Qt.ApplicationShortcut; onActivated: win.guarded(() => openDialog.open()) }
+    Shortcut { sequences: [StandardKey.Save]; context: Qt.ApplicationShortcut; onActivated: win.savePatch() }
+    Shortcut { sequences: [StandardKey.SaveAs]; context: Qt.ApplicationShortcut; onActivated: saveDialog.open() }
+    Shortcut { sequence: "F1"; context: Qt.ApplicationShortcut; onActivated: win.tab = "help" }
+    function moveSelected(delta) {
+        const ids = patch.blocks.map(b => b.id)
+        patch.moveBlock(patch.selected, ids.indexOf(patch.selected) + delta)
+    }
+
+    FileDialog {
+        id: openDialog
+        title: qsTr("Open preset")
+        nameFilters: [qsTr("GT-1 presets (*.tsl)"), qsTr("All files (*)")]
+        onAccepted: { if (patch.openFile(selectedFile)) win.tab = "editor" }
+    }
+    FileDialog {
+        id: saveDialog
+        title: qsTr("Save preset")
+        fileMode: FileDialog.SaveFile
+        defaultSuffix: "tsl"
+        currentFile: patch.fileUrl.toString() !== "" ? patch.fileUrl : ""
+        nameFilters: [qsTr("GT-1 presets (*.tsl)")]
+        onAccepted: patch.saveFile(selectedFile)
+    }
+    WriteDialog { id: writeDialog }
+    FileDialog {
+        id: backupDialog
+        title: qsTr("Restore a backup")
+        currentFolder: pedal.backupFolderUrl
+        nameFilters: [qsTr("GT-1 slot backups (*.bin *.tsl)")]
+        onAccepted: writeDialog.beginRestore(selectedFile)
+    }
+    // Screenshot mode (--dialog write) opens a dialog to check its layout.
+    property string dialog: ""
+    onDialogChanged: {
+        if (dialog === "write") writeDialog.begin()
+        if (dialog === "confirm") writeDialog.begin(1, "confirm")
+        if (dialog === "names") { win.tab = "help"; helpPage.category = "names" }
+        if (dialog.startsWith("restore:")) writeDialog.beginRestore("file://" + dialog.slice(8))
+    }
+    Dialog {
+        id: discardDialog
+        anchors.centerIn: parent
+        modal: true
+        title: qsTr("Discard changes?")
+        Label { width: 360; text: qsTr("The preset \"%1\" has unsaved changes.").arg(patch.name); wrapMode: Text.WordWrap }
+        standardButtons: Dialog.Discard | Dialog.Cancel
+        onDiscarded: { close(); const a = win.pendingAction; win.pendingAction = null; if (a) a() }
+        onRejected: win.pendingAction = null
+    }
+
+    Item {
+        anchors.fill: parent
+        LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
+        LayoutMirroring.childrenInherit: true
+
+        ColumnLayout {
+            anchors.fill: parent
+            spacing: 0
+
+            // Title bar
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: win.short_ ? 48 : 56
+                color: Pal.bg
+                RowLayout {
+                    anchors.fill: parent; anchors.leftMargin: 18; anchors.rightMargin: 14; spacing: 12
+                    Row {
+                        spacing: 3
+                        Rectangle { width: 7; height: 18; radius: 4; color: Pal.cream }
+                        Rectangle { width: 7; height: 12; radius: 4; color: theme.accent; y: 6 }
+                        Rectangle { width: 7; height: 15; radius: 4; color: Pal.taupe; y: 1.5 }
+                    }
+                    Text { text: "gt1"; color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 20 }
+                    Text { text: "editor"; color: Pal.muted; font.family: Pal.ui; font.pixelSize: 15; Layout.leftMargin: -6 }
+                    Rectangle {
+                        Layout.leftMargin: 14
+                        implicitWidth: tabRow.width + 8; implicitHeight: 34; radius: 17; color: Pal.panel; border.color: Pal.line
+                        Row {
+                            id: tabRow; anchors.centerIn: parent; spacing: 2
+                            Repeater {
+                                model: [["editor", qsTr("Editor")], ["presets", win.narrow ? qsTr("Presets") : qsTr("Suggested presets")], ["help", qsTr("Help")]]
+                                Rectangle {
+                                    readonly property bool current: win.tab === modelData[0]
+                                    width: tabText.implicitWidth + 26; height: 28; radius: 14
+                                    color: current ? Pal.cream : (tabHover.hovered ? "#2e2b28" : "transparent")
+                                    Text { id: tabText; anchors.centerIn: parent; text: modelData[1]; color: parent.current ? Pal.ink : Pal.text; font.family: Pal.ui; font.weight: parent.current ? Font.DemiBold : Font.Normal; font.pixelSize: 13 }
+                                    HoverHandler { id: tabHover }
+                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.tab = modelData[0] }
+                                }
+                            }
+                        }
+                    }
+                    Rectangle {
+                        visible: false
+                        Layout.maximumWidth: 220
+                        implicitWidth: tbPatch.implicitWidth + 24; implicitHeight: 26; radius: 13; color: Pal.cream
+                        Text { id: tbPatch; anchors.centerIn: parent; width: Math.min(implicitWidth, 196); elide: Text.ElideRight; text: device.patchName; color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 14 }
+                    }
+                    Item { Layout.fillWidth: true }
+                    Rectangle {
+                        implicitWidth: pillRow.width + 26; implicitHeight: 32; radius: 16
+                        color: Pal.panel; border.color: Pal.line
+                        Row {
+                            id: pillRow; anchors.centerIn: parent; spacing: 9
+                            Rectangle {
+                                width: 9; height: 9; radius: 4.5; anchors.verticalCenter: parent.verticalCenter
+                                color: ({ connected: Pal.green, error: Pal.red })[device.state] || Pal.amber
+                                SequentialAnimation on opacity { running: device.state === "searching" || device.state === "connecting"; loops: Animation.Infinite; NumberAnimation { to: 0.25; duration: 600 } NumberAnimation { to: 1; duration: 600 } }
+                            }
+                            Text {
+                                width: Math.min(implicitWidth, win.narrow ? 120 : 360); elide: Text.ElideRight
+                                text: device.state === "connected" ? "GT-1" : win.stateText[device.state]
+                                color: Pal.text; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 13; font.letterSpacing: 1.2; font.capitalization: Font.AllUppercase
+                            }
+                        }
+                    }
+                    Rectangle {
+                        implicitWidth: rc.width + 28; implicitHeight: 32; radius: 16; color: "transparent"; border.color: Pal.line
+                        Text { id: rc; anchors.centerIn: parent; text: qsTr("Reconnect"); color: Pal.text; font.family: Pal.ui; font.pixelSize: 13 }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: device.reconnect() }
+                    }
+                }
+                Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Pal.lineSoft }
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                spacing: 0
+
+                Sidebar {
+                    visible: !win.narrow && win.tab === "editor"
+                    onOpenSlot: index => win.guarded(() => pedal.open(index))
+                    onRestoreRequested: backupDialog.open()
+                    Layout.preferredWidth: win.width < 1280 ? 250 : 300
+                    Layout.fillHeight: true
+                }
+                Rectangle { visible: !win.narrow && win.tab === "editor"; Layout.fillHeight: true; width: 1; color: Pal.lineSoft }
+
+                StackLayout {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    currentIndex: ["editor", "presets", "help"].indexOf(win.tab)
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    Layout.margins: win.short_ ? 12 : 18
+                    spacing: win.short_ ? 8 : 12
+
+                    PresetBar {
+                        Layout.fillWidth: true
+                        onNewRequested: win.guarded(() => patch.newPatch())
+                        onOpenRequested: win.guarded(() => openDialog.open())
+                        onSaveRequested: win.savePatch()
+                        onSaveAsRequested: saveDialog.open()
+                        onWriteRequested: writeDialog.begin()
+                    }
+
+                    SectionLabel { text: qsTr("Signal chain") + "  ·  " + qsTr("drag a block to move it") }
+                    Flickable {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: (win.short_ ? 80 : 100) + 8
+                        contentWidth: chainRow.width
+                        clip: true
+                        boundsBehavior: Flickable.StopAtBounds
+                        flickableDirection: Flickable.HorizontalFlick
+                        interactive: false // dragging moves blocks; scroll with the bar
+                        ScrollBar.horizontal: ScrollBar { policy: chainRow.width > parent.width ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff }
+                        Row {
+                            id: chainRow
+                            y: 4
+                            spacing: 0
+                            readonly property real tileW: Math.max(62, Math.min(92, (parent.parent.width - 110) / patch.blocks.length - 8))
+                            Rectangle { width: 40; height: 24; radius: 12; color: "transparent"; border.color: Pal.line; anchors.verticalCenter: parent.verticalCenter
+                                Text { anchors.centerIn: parent; text: "IN"; color: Pal.muted; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 12; font.letterSpacing: 1.6 } }
+                            Repeater {
+                                model: patch.blocks
+                                Row {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    Rectangle { width: 8; height: 2; color: Pal.line; anchors.verticalCenter: parent.verticalCenter }
+                                    ChainTile { block: modelData; number: index + 1; width: chainRow.tileW; height: win.short_ ? 80 : 100; step: chainRow.tileW + 8 }
+                                }
+                            }
+                            Rectangle { width: 8; height: 2; color: Pal.line; anchors.verticalCenter: parent.verticalCenter }
+                            Rectangle { width: 48; height: 24; radius: 12; color: "transparent"; border.color: Pal.line; anchors.verticalCenter: parent.verticalCenter
+                                Text { anchors.centerIn: parent; text: "OUT"; color: Pal.muted; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 12; font.letterSpacing: 1.6 } }
+                        }
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        spacing: 14
+                        Stage { Layout.fillWidth: true; Layout.fillHeight: true }
+                        Readout {
+                            visible: !win.narrow
+                            Layout.preferredWidth: win.width < 1280 ? 220 : 250
+                            Layout.fillHeight: true
+                        }
+                    }
+
+                    MidiMonitor {
+                        id: monitor
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: collapsed ? 36 : (win.short_ ? 124 : 160)
+                    }
+                }
+
+                PresetsPage {
+                    onLoadRequested: recipe => win.guarded(() => { patch.loadRecipe(recipe); win.tab = "editor" })
+                }
+                HelpPage { id: helpPage }
+                }
+            }
+
+            // Status bar
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 26
+                color: "#0e0e0d"
+                Rectangle { width: parent.width; height: 1; color: Pal.lineSoft }
+                Row {
+                    anchors.verticalCenter: parent.verticalCenter; x: 16; spacing: 18
+                    Text {
+                        text: win.stateText[device.state] + (device.error ? ": " + win.errorText(device.error) : "")
+                        color: device.state === "connected" ? Pal.green : Pal.muted; font.family: Pal.ui; font.pixelSize: 12
+                    }
+                    Text { visible: !win.narrow; text: device.portName ? qsTr("Port %1").arg(device.portName) : qsTr("No port"); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+                    Text { visible: pedal.status !== ""; text: pedal.status; color: pedal.failed ? Pal.red : Pal.amber; font.family: Pal.ui; font.pixelSize: 12 }
+                }
+                Text { visible: !win.narrow; anchors.right: parent.right; anchors.rightMargin: 16; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Unofficial editor · v%1  ·  ? shortcuts").arg(Qt.application.version); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+            }
+        }
+
+        // Shortcut overlay
+        Rectangle {
+            anchors.fill: parent
+            visible: win.helpVisible
+            color: "#aa000000"
+            MouseArea { anchors.fill: parent; onClicked: win.helpVisible = false }
+            Rectangle {
+                anchors.centerIn: parent
+                width: 480; height: helpCol.height + 40; radius: 22; color: Pal.cream
+                Column {
+                    id: helpCol; x: 24; y: 20; width: parent.width - 48; spacing: 8
+                    Text { text: qsTr("Shortcuts"); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24 }
+                    Repeater {
+                        model: [
+                            ["1 … 0", qsTr("Select a block")],
+                            ["[  ]", qsTr("Previous / next block")],
+                            ["{  }", qsTr("Move the selected block left / right")],
+                            ["T", qsTr("Turn the selected block on or off")],
+                            ["↑ ↓", qsTr("Change the focused knob (Shift: ×10)")],
+                            ["R", qsTr("Reread the patch name")],
+                            ["M", qsTr("Show or hide the MIDI monitor")],
+                            ["Ctrl+N", qsTr("New preset")],
+                            ["Ctrl+O", qsTr("Open a preset")],
+                            ["Ctrl+S", qsTr("Save the preset")],
+                            ["F1", qsTr("Help: every amp and effect")],
+                            ["?", qsTr("Show or hide this help")],
+                            ["Q", qsTr("Quit")]
+                        ]
+                        Row {
+                            spacing: 14
+                            Rectangle { width: 64; height: 24; radius: 6; color: Pal.ink
+                                Text { anchors.centerIn: parent; text: modelData[0]; color: Pal.cream; font.family: Pal.mono; font.pixelSize: 12 } }
+                            Text { text: modelData[1]; color: Pal.ink; font.family: Pal.ui; font.pixelSize: 14; anchors.verticalCenter: parent.verticalCenter }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,2267 @@
+{
+ "chainIds": {
+  "0": "comp",
+  "1": "send_return",
+  "2": "preamp",
+  "3": "preamp_b",
+  "4": "eq",
+  "5": "fx1",
+  "6": "fx2",
+  "7": "delay",
+  "8": "chorus",
+  "9": "reverb",
+  "10": "accel_fx",
+  "11": "pedal_fx",
+  "12": "fv",
+  "13": "ns",
+  "14": "ns2",
+  "15": "od_ds",
+  "16": "usb",
+  "17": "divider",
+  "18": "channel_b",
+  "19": "mixer"
+ },
+ "blocks": [
+  {
+   "id": "comp",
+   "title": "COMP",
+   "label": "Compressor",
+   "visual": "stomp",
+   "on": "comp_on_off",
+   "type": "comp_type",
+   "params": [
+    {
+     "id": "sustain",
+     "key": "comp_sustain",
+     "label": "Sustain"
+    },
+    {
+     "id": "attack",
+     "key": "comp_attack",
+     "label": "Attack"
+    },
+    {
+     "id": "tone",
+     "key": "comp_tone",
+     "label": "Tone"
+    },
+    {
+     "id": "level",
+     "key": "comp_level",
+     "label": "Level"
+    }
+   ],
+   "chainId": 0
+  },
+  {
+   "id": "pedal_fx",
+   "title": "WAH",
+   "label": "Pedal FX",
+   "visual": "stomp",
+   "on": "pedal_fx_on_off",
+   "type": "pedal_fx_wah_type",
+   "params": [
+    {
+     "id": "position",
+     "key": "pedal_fx_wah_position",
+     "label": "Pedal"
+    },
+    {
+     "id": "min",
+     "key": "pedal_fx_wah_pedal_min",
+     "label": "Pedal Min"
+    },
+    {
+     "id": "max",
+     "key": "pedal_fx_wah_pedal_max",
+     "label": "Pedal Max"
+    },
+    {
+     "id": "level",
+     "key": "pedal_fx_wah_effect_level",
+     "label": "Effect"
+    },
+    {
+     "id": "direct",
+     "key": "pedal_fx_wah_direct_mix",
+     "label": "Direct"
+    }
+   ],
+   "types": {
+    "Pedal Bend": [
+     {
+      "id": "pitch",
+      "key": "pedal_fx_pedal_bend_pitch",
+      "label": "Pitch"
+     },
+     {
+      "id": "position",
+      "key": "pedal_fx_pedal_bend_position",
+      "label": "Pedal"
+     },
+     {
+      "id": "level",
+      "key": "pedal_fx_pedal_bend_effect_level",
+      "label": "Effect"
+     },
+     {
+      "id": "direct",
+      "key": "pedal_fx_pedal_bend_direct_mix",
+      "label": "Direct"
+     }
+    ]
+   },
+   "chainId": 11
+  },
+  {
+   "id": "od_ds",
+   "title": "OD/DS",
+   "label": "Overdrive / Distortion",
+   "visual": "stomp",
+   "on": "od_ds_on_off",
+   "type": "od_ds_type",
+   "params": [
+    {
+     "id": "drive",
+     "key": "od_ds_drive",
+     "label": "Drive"
+    },
+    {
+     "id": "tone",
+     "key": "od_ds_tone",
+     "label": "Tone"
+    },
+    {
+     "id": "bottom",
+     "key": "od_ds_bottom",
+     "label": "Bottom"
+    },
+    {
+     "id": "level",
+     "key": "od_ds_effect_level",
+     "label": "Level"
+    },
+    {
+     "id": "direct",
+     "key": "od_ds_direct_mix",
+     "label": "Direct"
+    }
+   ],
+   "chainId": 15
+  },
+  {
+   "id": "preamp",
+   "title": "PREAMP",
+   "label": "Preamp",
+   "visual": "amp",
+   "on": "preamp_a_on_off",
+   "type": "preamp_a_type",
+   "params": [
+    {
+     "id": "gain",
+     "key": "preamp_a_gain",
+     "label": "Gain"
+    },
+    {
+     "id": "bass",
+     "key": "preamp_a_bass",
+     "label": "Bass"
+    },
+    {
+     "id": "middle",
+     "key": "preamp_a_middle",
+     "label": "Middle"
+    },
+    {
+     "id": "treble",
+     "key": "preamp_a_treble",
+     "label": "Treble"
+    },
+    {
+     "id": "presence",
+     "key": "preamp_a_presence",
+     "label": "Presence"
+    },
+    {
+     "id": "level",
+     "key": "preamp_a_level",
+     "label": "Level"
+    },
+    {
+     "id": "tComp",
+     "key": "preamp_a_t_comp",
+     "label": "T-Comp"
+    },
+    {
+     "id": "gainSw",
+     "key": "preamp_a_gain_sw",
+     "label": "Gain SW"
+    },
+    {
+     "id": "bright",
+     "key": "preamp_a_bright",
+     "label": "Bright"
+    },
+    {
+     "id": "speaker",
+     "key": "preamp_a_sp_type",
+     "label": "Speaker"
+    }
+   ],
+   "chainId": 2
+  },
+  {
+   "id": "ns",
+   "title": "NS",
+   "label": "Noise Suppressor",
+   "visual": "gate",
+   "on": "ns1_on_off",
+   "params": [
+    {
+     "id": "threshold",
+     "key": "ns1_threshold",
+     "label": "Threshold"
+    },
+    {
+     "id": "release",
+     "key": "ns1_release",
+     "label": "Release"
+    },
+    {
+     "id": "detect",
+     "key": "ns1_detect",
+     "label": "Detect"
+    }
+   ],
+   "chainId": 13
+  },
+  {
+   "id": "fx1",
+   "title": "FX 1",
+   "label": "FX 1",
+   "visual": "stomp",
+   "on": "fx1_on_off",
+   "type": "fx1_fx_type",
+   "types": {
+    "ADV.COMP": [
+     {
+      "id": "type",
+      "key": "fx1_adv_comp_type",
+      "label": "Type"
+     },
+     {
+      "id": "sustain",
+      "key": "fx1_adv_comp_sustain",
+      "label": "Sustain"
+     },
+     {
+      "id": "attack",
+      "key": "fx1_adv_comp_attack",
+      "label": "Attack"
+     },
+     {
+      "id": "tone",
+      "key": "fx1_adv_comp_tone",
+      "label": "Tone"
+     },
+     {
+      "id": "level",
+      "key": "fx1_adv_comp_level",
+      "label": "Effect"
+     }
+    ],
+    "LIMITER": [
+     {
+      "id": "type",
+      "key": "fx1_limiter_type",
+      "label": "Type"
+     },
+     {
+      "id": "attack",
+      "key": "fx1_limiter_attack",
+      "label": "Attack"
+     },
+     {
+      "id": "thresh",
+      "key": "fx1_limiter_thresh",
+      "label": "Thresh"
+     },
+     {
+      "id": "ratio",
+      "key": "fx1_limiter_ratio",
+      "label": "Ratio"
+     },
+     {
+      "id": "release",
+      "key": "fx1_limiter_release",
+      "label": "Release"
+     },
+     {
+      "id": "level",
+      "key": "fx1_limiter_level",
+      "label": "Effect"
+     }
+    ],
+    "T.WAH": [
+     {
+      "id": "mode",
+      "key": "fx1_t_wah_mode",
+      "label": "Mode"
+     },
+     {
+      "id": "polar",
+      "key": "fx1_t_wah_polar",
+      "label": "Polarity"
+     },
+     {
+      "id": "sens",
+      "key": "fx1_t_wah_sens",
+      "label": "Sens"
+     },
+     {
+      "id": "freq",
+      "key": "fx1_t_wah_freq",
+      "label": "Freq"
+     },
+     {
+      "id": "peak",
+      "key": "fx1_t_wah_peak",
+      "label": "Peak"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx1_t_wah_direct_mix",
+      "label": "Direct Mix"
+     },
+     {
+      "id": "effect_level",
+      "key": "fx1_t_wah_effect_level",
+      "label": "Effect"
+     }
+    ],
+    "GRAPHIC EQ": [
+     {
+      "id": "31hz",
+      "key": "fx1_graphic_eq_31hz",
+      "label": "100Hz"
+     },
+     {
+      "id": "62hz",
+      "key": "fx1_graphic_eq_62hz",
+      "label": "200Hz"
+     },
+     {
+      "id": "125hz",
+      "key": "fx1_graphic_eq_125hz",
+      "label": "400Hz"
+     },
+     {
+      "id": "250hz",
+      "key": "fx1_graphic_eq_250hz",
+      "label": "800Hz"
+     },
+     {
+      "id": "500hz",
+      "key": "fx1_graphic_eq_500hz",
+      "label": "1.6KHz"
+     },
+     {
+      "id": "1khz",
+      "key": "fx1_graphic_eq_1khz",
+      "label": "3.2KHz"
+     },
+     {
+      "id": "2khz",
+      "key": "fx1_graphic_eq_2khz",
+      "label": "6.4KHz"
+     },
+     {
+      "id": "4khz",
+      "key": "fx1_graphic_eq_4khz",
+      "label": "16KHz"
+     },
+     {
+      "id": "8khz",
+      "key": "fx1_graphic_eq_8khz",
+      "label": "8 kHz"
+     },
+     {
+      "id": "16khz",
+      "key": "fx1_graphic_eq_16khz",
+      "label": "16 kHz"
+     },
+     {
+      "id": "level",
+      "key": "fx1_graphic_eq_level",
+      "label": "Level"
+     }
+    ],
+    "PARA EQ": [
+     {
+      "id": "low_cut",
+      "key": "fx1_parametric_eq_low_cut",
+      "label": "Lo Cut Off"
+     },
+     {
+      "id": "low_gain",
+      "key": "fx1_parametric_eq_low_gain",
+      "label": "Lo Gain"
+     },
+     {
+      "id": "low_mid_freq",
+      "key": "fx1_parametric_eq_low_mid_freq",
+      "label": "Lo Mid Freq"
+     },
+     {
+      "id": "low_mid_q",
+      "key": "fx1_parametric_eq_low_mid_q",
+      "label": "Lo Mid Q"
+     },
+     {
+      "id": "low_mid_gain",
+      "key": "fx1_parametric_eq_low_mid_gain",
+      "label": "Lo Mid Gain"
+     },
+     {
+      "id": "high_mid_freq",
+      "key": "fx1_parametric_eq_high_mid_freq",
+      "label": "Hi Mid Freq"
+     },
+     {
+      "id": "high_mid_q",
+      "key": "fx1_parametric_eq_high_mid_q",
+      "label": "Hi Mid Q"
+     },
+     {
+      "id": "high_mid_gain",
+      "key": "fx1_parametric_eq_high_mid_gain",
+      "label": "Hi Mid Gain"
+     },
+     {
+      "id": "high_gain",
+      "key": "fx1_parametric_eq_high_gain",
+      "label": "Hi Gain"
+     },
+     {
+      "id": "high_cut",
+      "key": "fx1_parametric_eq_high_cut",
+      "label": "Hi Cut Off"
+     },
+     {
+      "id": "level",
+      "key": "fx1_parametric_eq_level",
+      "label": "Level"
+     }
+    ],
+    "TONE MODIFY": [
+     {
+      "id": "type",
+      "key": "fx1_tone_modify_type",
+      "label": "Type"
+     },
+     {
+      "id": "reso",
+      "key": "fx1_tone_modify_reso",
+      "label": "Reson."
+     },
+     {
+      "id": "low",
+      "key": "fx1_tone_modify_low",
+      "label": "Low"
+     },
+     {
+      "id": "high",
+      "key": "fx1_tone_modify_high",
+      "label": "High"
+     },
+     {
+      "id": "level",
+      "key": "fx1_tone_modify_level",
+      "label": "Effect"
+     }
+    ],
+    "GUITAR SIM.": [
+     {
+      "id": "type",
+      "key": "fx1_guitar_sim_type",
+      "label": "Type"
+     },
+     {
+      "id": "low",
+      "key": "fx1_guitar_sim_low",
+      "label": "Low"
+     },
+     {
+      "id": "high",
+      "key": "fx1_guitar_sim_high",
+      "label": "High"
+     },
+     {
+      "id": "level",
+      "key": "fx1_guitar_sim_level",
+      "label": "Effect"
+     },
+     {
+      "id": "body",
+      "key": "fx1_guitar_sim_body",
+      "label": "Body"
+     }
+    ],
+    "AC GUITAR SIM": [
+     {
+      "id": "high",
+      "key": "fx1_acsim_high",
+      "label": "High"
+     },
+     {
+      "id": "body",
+      "key": "fx1_acsim_body",
+      "label": "Body"
+     },
+     {
+      "id": "low",
+      "key": "fx1_acsim_low",
+      "label": "Low"
+     },
+     {
+      "id": "level",
+      "key": "fx1_acsim_level",
+      "label": "Level"
+     }
+    ],
+    "SLOW GEAR": [
+     {
+      "id": "sens",
+      "key": "fx1_slow_gear_sens",
+      "label": "Sens"
+     },
+     {
+      "id": "rise_time",
+      "key": "fx1_slow_gear_rise_time",
+      "label": "Rise Time"
+     },
+     {
+      "id": "level",
+      "key": "fx1_slow_gear_level",
+      "label": "Level"
+     }
+    ],
+    "OCTAVE": [
+     {
+      "id": "range",
+      "key": "fx1_octave_range",
+      "label": "Octave -1"
+     },
+     {
+      "id": "level",
+      "key": "fx1_octave_level",
+      "label": "Octave -2"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx1_octave_direct_mix",
+      "label": "Direct Mix"
+     }
+    ],
+    "PITCH SHIFTER": [
+     {
+      "id": "voice",
+      "key": "fx1_pitch_shifter_voice",
+      "label": "Voice"
+     },
+     {
+      "id": "ps1mode",
+      "key": "fx1_pitch_shifter_ps1mode",
+      "label": "1: Mode"
+     },
+     {
+      "id": "ps1pitch",
+      "key": "fx1_pitch_shifter_ps1pitch",
+      "label": "1: Pitch"
+     },
+     {
+      "id": "ps1fine",
+      "key": "fx1_pitch_shifter_ps1fine",
+      "label": "1: Fine"
+     },
+     {
+      "id": "ps1pre_dly",
+      "key": "fx1_pitch_shifter_ps1pre_dly",
+      "label": "1: Pre Delay"
+     },
+     {
+      "id": "ps1level",
+      "key": "fx1_pitch_shifter_ps1level",
+      "label": "1: Effect"
+     },
+     {
+      "id": "ps2mode",
+      "key": "fx1_pitch_shifter_ps2mode",
+      "label": "2: Mode"
+     },
+     {
+      "id": "ps2pitch",
+      "key": "fx1_pitch_shifter_ps2pitch",
+      "label": "2: Pitch"
+     },
+     {
+      "id": "ps2fine",
+      "key": "fx1_pitch_shifter_ps2fine",
+      "label": "2: Fine"
+     },
+     {
+      "id": "ps2pre_dly",
+      "key": "fx1_pitch_shifter_ps2pre_dly",
+      "label": "2: Pre Delay"
+     },
+     {
+      "id": "ps2level",
+      "key": "fx1_pitch_shifter_ps2level",
+      "label": "Voice 2"
+     },
+     {
+      "id": "ps1f_back",
+      "key": "fx1_pitch_shifter_ps1f_back",
+      "label": "1: Feedback"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx1_pitch_shifter_direct_mix",
+      "label": "Direct"
+     }
+    ],
+    "HARMONIST": [
+     {
+      "id": "voice",
+      "key": "fx1_harmonist_voice",
+      "label": "Voice"
+     },
+     {
+      "id": "hr1harm",
+      "key": "fx1_harmonist_hr1harm",
+      "label": "1: Harmony"
+     },
+     {
+      "id": "hr1pre_dly",
+      "key": "fx1_harmonist_hr1pre_dly",
+      "label": "1: Pre Delay"
+     },
+     {
+      "id": "hr1level",
+      "key": "fx1_harmonist_hr1level",
+      "label": "Voice"
+     },
+     {
+      "id": "hr2harm",
+      "key": "fx1_harmonist_hr2harm",
+      "label": "2: Harmony"
+     },
+     {
+      "id": "hr2pre_dly",
+      "key": "fx1_harmonist_hr2pre_dly",
+      "label": "2: Pre Delay"
+     },
+     {
+      "id": "hr2level",
+      "key": "fx1_harmonist_hr2level",
+      "label": "Voice 2"
+     },
+     {
+      "id": "hr1f_back",
+      "key": "fx1_harmonist_hr1f_back",
+      "label": "1: FeedBack"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx1_harmonist_direct_mix",
+      "label": "Direct"
+     }
+    ],
+    "OVER TONE": [
+     {
+      "id": "detune",
+      "key": "fx1_overtone_detune",
+      "label": "DeTune"
+     },
+     {
+      "id": "tone",
+      "key": "fx1_overtone_tone",
+      "label": "Tone"
+     },
+     {
+      "id": "upper_level",
+      "key": "fx1_overtone_upper_level",
+      "label": "Upper"
+     },
+     {
+      "id": "lower_level",
+      "key": "fx1_overtone_lower_level",
+      "label": "Lower"
+     },
+     {
+      "id": "direct_level",
+      "key": "fx1_overtone_direct_level",
+      "label": "Direct"
+     }
+    ],
+    "FEEDBACKER": [
+     {
+      "id": "depth",
+      "key": "fx1_feedbacker_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "trigger",
+      "key": "fx1_feedbacker_trigger",
+      "label": "F.B. Trigger"
+     }
+    ],
+    "AC.PROCESSOR": [
+     {
+      "id": "type",
+      "key": "fx1_ac_processor_type",
+      "label": "Type"
+     },
+     {
+      "id": "bass",
+      "key": "fx1_ac_processor_bass",
+      "label": "Bass"
+     },
+     {
+      "id": "middle",
+      "key": "fx1_ac_processor_middle",
+      "label": "Middle"
+     },
+     {
+      "id": "middle_freq",
+      "key": "fx1_ac_processor_middle_freq",
+      "label": "Mid.Freq"
+     },
+     {
+      "id": "treble",
+      "key": "fx1_ac_processor_treble",
+      "label": "Treble"
+     },
+     {
+      "id": "presence",
+      "key": "fx1_ac_processor_presence",
+      "label": "Presence"
+     },
+     {
+      "id": "level",
+      "key": "fx1_ac_processor_level",
+      "label": "Effect"
+     }
+    ],
+    "PHASER": [
+     {
+      "id": "type",
+      "key": "fx1_phaser_type",
+      "label": "Type"
+     },
+     {
+      "id": "rate",
+      "key": "fx1_phaser_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "fx1_phaser_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "manual",
+      "key": "fx1_phaser_manual",
+      "label": "Manual"
+     },
+     {
+      "id": "reso",
+      "key": "fx1_phaser_reso",
+      "label": "Reson."
+     },
+     {
+      "id": "step_rate",
+      "key": "fx1_phaser_step_rate",
+      "label": "Step Rate"
+     },
+     {
+      "id": "effect_level",
+      "key": "fx1_phaser_effect_level",
+      "label": "Effect"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx1_phaser_direct_mix",
+      "label": "Direct"
+     }
+    ],
+    "FLANGER": [
+     {
+      "id": "rate",
+      "key": "fx1_flanger_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "fx1_flanger_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "manual",
+      "key": "fx1_flanger_manual",
+      "label": "Manual"
+     },
+     {
+      "id": "reso",
+      "key": "fx1_flanger_reso",
+      "label": "Reson."
+     },
+     {
+      "id": "separation",
+      "key": "fx1_flanger_separation",
+      "label": "Separ"
+     },
+     {
+      "id": "low_cut",
+      "key": "fx1_flanger_low_cut",
+      "label": "Low Cut"
+     },
+     {
+      "id": "effect_level",
+      "key": "fx1_flanger_effect_level",
+      "label": "Effect"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx1_flanger_direct_mix",
+      "label": "Direct"
+     }
+    ],
+    "TREMOLO": [
+     {
+      "id": "wave_shape",
+      "key": "fx1_tremolo_wave_shape",
+      "label": "Shape"
+     },
+     {
+      "id": "rate",
+      "key": "fx1_tremolo_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "fx1_tremolo_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "level",
+      "key": "fx1_tremolo_level",
+      "label": "Level"
+     }
+    ],
+    "ROTARY": [
+     {
+      "id": "speed_select",
+      "key": "fx1_rotary_speed_select",
+      "label": "Speed"
+     },
+     {
+      "id": "rate_slow",
+      "key": "fx1_rotary_rate_slow",
+      "label": "Rate (Slow)"
+     },
+     {
+      "id": "rate_fast",
+      "key": "fx1_rotary_rate_fast",
+      "label": "Rate (Fast)"
+     },
+     {
+      "id": "rise_time",
+      "key": "fx1_rotary_rise_time",
+      "label": "Rise Time"
+     },
+     {
+      "id": "fall_time",
+      "key": "fx1_rotary_fall_time",
+      "label": "Fall Time"
+     },
+     {
+      "id": "depth",
+      "key": "fx1_rotary_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "level",
+      "key": "fx1_rotary_level",
+      "label": "Level"
+     }
+    ],
+    "UNI-V": [
+     {
+      "id": "rate",
+      "key": "fx1_uni_v_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "fx1_uni_v_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "level",
+      "key": "fx1_uni_v_level",
+      "label": "Effect"
+     }
+    ],
+    "VIBRATO": [
+     {
+      "id": "rate",
+      "key": "fx1_vibrato_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "fx1_vibrato_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "trigger",
+      "key": "fx1_vibrato_trigger",
+      "label": "Off/On"
+     },
+     {
+      "id": "rise_time",
+      "key": "fx1_vibrato_rise_time",
+      "label": "Rise Time"
+     },
+     {
+      "id": "level",
+      "key": "fx1_vibrato_level",
+      "label": "Level"
+     }
+    ],
+    "CHORUS": [
+     {
+      "id": "mode",
+      "key": "fx1_chorus_mode",
+      "label": "Mode"
+     },
+     {
+      "id": "rate",
+      "key": "fx1_chorus_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "fx1_chorus_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "lowcut",
+      "key": "fx1_chorus_lowcut",
+      "label": "Low Cut"
+     },
+     {
+      "id": "hicut",
+      "key": "fx1_chorus_hicut",
+      "label": "Hi Cut"
+     },
+     {
+      "id": "e_level",
+      "key": "fx1_chorus_e_level",
+      "label": "Effect Level"
+     }
+    ],
+    "SUB DELAY": [
+     {
+      "id": "type",
+      "key": "fx1_sub_delay_type",
+      "label": "Type"
+     },
+     {
+      "id": "time",
+      "key": "fx1_sub_delay_time",
+      "label": "Delay Time"
+     },
+     {
+      "id": "f_back",
+      "key": "fx1_sub_delay_f_back",
+      "label": "Feedback"
+     },
+     {
+      "id": "high_cut",
+      "key": "fx1_sub_delay_high_cut",
+      "label": "High Cut"
+     },
+     {
+      "id": "effect_level",
+      "key": "fx1_sub_delay_effect_level",
+      "label": "Effect"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx1_sub_delay_direct_mix",
+      "label": "Direct Mix"
+     },
+     {
+      "id": "tap_time",
+      "key": "fx1_sub_delay_tap_time",
+      "label": "Tap Time"
+     }
+    ]
+   },
+   "chainId": 5
+  },
+  {
+   "id": "eq",
+   "title": "EQ",
+   "label": "Equalizer",
+   "visual": "eq",
+   "on": "eq_on_off",
+   "params": [
+    {
+     "id": "low",
+     "key": "eq_low_gain",
+     "label": "Low"
+    },
+    {
+     "id": "lowMid",
+     "key": "eq_low_mid_gain",
+     "label": "Lo-Mid"
+    },
+    {
+     "id": "highMid",
+     "key": "eq_high_mid_gain",
+     "label": "Hi-Mid"
+    },
+    {
+     "id": "high",
+     "key": "eq_high_gain",
+     "label": "High"
+    },
+    {
+     "id": "level",
+     "key": "eq_level",
+     "label": "Level"
+    },
+    {
+     "id": "lowCut",
+     "key": "eq_low_cut",
+     "label": "Low Cut"
+    },
+    {
+     "id": "lowMidFreq",
+     "key": "eq_low_mid_freq",
+     "label": "Lo-Mid Freq"
+    },
+    {
+     "id": "lowMidQ",
+     "key": "eq_low_mid_q",
+     "label": "Lo-Mid Q"
+    },
+    {
+     "id": "highMidFreq",
+     "key": "eq_high_mid_freq",
+     "label": "Hi-Mid Freq"
+    },
+    {
+     "id": "highMidQ",
+     "key": "eq_high_mid_q",
+     "label": "Hi-Mid Q"
+    },
+    {
+     "id": "highCut",
+     "key": "eq_high_cut",
+     "label": "High Cut"
+    }
+   ],
+   "chainId": 4
+  },
+  {
+   "id": "fx2",
+   "title": "FX 2",
+   "label": "FX 2",
+   "visual": "stomp",
+   "on": "fx2_on_off",
+   "type": "fx2_fx_type",
+   "types": {
+    "ADV.COMP": [
+     {
+      "id": "type",
+      "key": "fx2_adv_comp_type",
+      "label": "Type"
+     },
+     {
+      "id": "sustain",
+      "key": "fx2_adv_comp_sustain",
+      "label": "Sustain"
+     },
+     {
+      "id": "attack",
+      "key": "fx2_adv_comp_attack",
+      "label": "Attack"
+     },
+     {
+      "id": "tone",
+      "key": "fx2_adv_comp_tone",
+      "label": "Tone"
+     },
+     {
+      "id": "level",
+      "key": "fx2_adv_comp_level",
+      "label": "Effect"
+     }
+    ],
+    "LIMITER": [
+     {
+      "id": "type",
+      "key": "fx2_limiter_type",
+      "label": "Type"
+     },
+     {
+      "id": "attack",
+      "key": "fx2_limiter_attack",
+      "label": "Attack"
+     },
+     {
+      "id": "thresh",
+      "key": "fx2_limiter_thresh",
+      "label": "Thresh"
+     },
+     {
+      "id": "ratio",
+      "key": "fx2_limiter_ratio",
+      "label": "Ratio"
+     },
+     {
+      "id": "release",
+      "key": "fx2_limiter_release",
+      "label": "Release"
+     },
+     {
+      "id": "level",
+      "key": "fx2_limiter_level",
+      "label": "Effect"
+     }
+    ],
+    "T.WAH": [
+     {
+      "id": "mode",
+      "key": "fx2_t_wah_mode",
+      "label": "Mode"
+     },
+     {
+      "id": "polar",
+      "key": "fx2_t_wah_polar",
+      "label": "Polarity"
+     },
+     {
+      "id": "sens",
+      "key": "fx2_t_wah_sens",
+      "label": "Sens"
+     },
+     {
+      "id": "freq",
+      "key": "fx2_t_wah_freq",
+      "label": "Freq"
+     },
+     {
+      "id": "peak",
+      "key": "fx2_t_wah_peak",
+      "label": "Peak"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx2_t_wah_direct_mix",
+      "label": "Direct Mix"
+     },
+     {
+      "id": "effect_level",
+      "key": "fx2_t_wah_effect_level",
+      "label": "Effect"
+     }
+    ],
+    "GRAPHIC EQ": [
+     {
+      "id": "31hz",
+      "key": "fx2_graphic_eq_31hz",
+      "label": "100Hz"
+     },
+     {
+      "id": "62hz",
+      "key": "fx2_graphic_eq_62hz",
+      "label": "200Hz"
+     },
+     {
+      "id": "125hz",
+      "key": "fx2_graphic_eq_125hz",
+      "label": "400Hz"
+     },
+     {
+      "id": "250hz",
+      "key": "fx2_graphic_eq_250hz",
+      "label": "800Hz"
+     },
+     {
+      "id": "500hz",
+      "key": "fx2_graphic_eq_500hz",
+      "label": "1.6KHz"
+     },
+     {
+      "id": "1khz",
+      "key": "fx2_graphic_eq_1khz",
+      "label": "3.2KHz"
+     },
+     {
+      "id": "2khz",
+      "key": "fx2_graphic_eq_2khz",
+      "label": "6.4KHz"
+     },
+     {
+      "id": "4khz",
+      "key": "fx2_graphic_eq_4khz",
+      "label": "16KHz"
+     },
+     {
+      "id": "8khz",
+      "key": "fx2_graphic_eq_8khz",
+      "label": "8 kHz"
+     },
+     {
+      "id": "16khz",
+      "key": "fx2_graphic_eq_16khz",
+      "label": "16 kHz"
+     },
+     {
+      "id": "level",
+      "key": "fx2_graphic_eq_level",
+      "label": "Level"
+     }
+    ],
+    "PARA EQ": [
+     {
+      "id": "low_cut",
+      "key": "fx2_parametric_eq_low_cut",
+      "label": "Lo Cut Off"
+     },
+     {
+      "id": "low_gain",
+      "key": "fx2_parametric_eq_low_gain",
+      "label": "Lo Gain"
+     },
+     {
+      "id": "low_mid_freq",
+      "key": "fx2_parametric_eq_low_mid_freq",
+      "label": "Lo Mid Freq"
+     },
+     {
+      "id": "low_mid_q",
+      "key": "fx2_parametric_eq_low_mid_q",
+      "label": "Lo Mid Q"
+     },
+     {
+      "id": "low_mid_gain",
+      "key": "fx2_parametric_eq_low_mid_gain",
+      "label": "Lo Mid Gain"
+     },
+     {
+      "id": "high_mid_freq",
+      "key": "fx2_parametric_eq_high_mid_freq",
+      "label": "Hi Mid Freq"
+     },
+     {
+      "id": "high_mid_q",
+      "key": "fx2_parametric_eq_high_mid_q",
+      "label": "Hi Mid Q"
+     },
+     {
+      "id": "high_mid_gain",
+      "key": "fx2_parametric_eq_high_mid_gain",
+      "label": "Hi Mid Gain"
+     },
+     {
+      "id": "high_gain",
+      "key": "fx2_parametric_eq_high_gain",
+      "label": "Hi Gain"
+     },
+     {
+      "id": "high_cut",
+      "key": "fx2_parametric_eq_high_cut",
+      "label": "Hi Cut Off"
+     },
+     {
+      "id": "level",
+      "key": "fx2_parametric_eq_level",
+      "label": "Level"
+     }
+    ],
+    "TONE MODIFY": [
+     {
+      "id": "type",
+      "key": "fx2_tone_modify_type",
+      "label": "Type"
+     },
+     {
+      "id": "reso",
+      "key": "fx2_tone_modify_reso",
+      "label": "Reson."
+     },
+     {
+      "id": "low",
+      "key": "fx2_tone_modify_low",
+      "label": "Low"
+     },
+     {
+      "id": "high",
+      "key": "fx2_tone_modify_high",
+      "label": "High"
+     },
+     {
+      "id": "level",
+      "key": "fx2_tone_modify_level",
+      "label": "Effect"
+     }
+    ],
+    "GUITAR SIM.": [
+     {
+      "id": "type",
+      "key": "fx2_guitar_sim_type",
+      "label": "Type"
+     },
+     {
+      "id": "low",
+      "key": "fx2_guitar_sim_low",
+      "label": "Low"
+     },
+     {
+      "id": "high",
+      "key": "fx2_guitar_sim_high",
+      "label": "High"
+     },
+     {
+      "id": "level",
+      "key": "fx2_guitar_sim_level",
+      "label": "Effect"
+     },
+     {
+      "id": "body",
+      "key": "fx2_guitar_sim_body",
+      "label": "Body"
+     }
+    ],
+    "AC GUITAR SIM": [
+     {
+      "id": "high",
+      "key": "fx2_acsim_high",
+      "label": "High"
+     },
+     {
+      "id": "body",
+      "key": "fx2_acsim_body",
+      "label": "Body"
+     },
+     {
+      "id": "low",
+      "key": "fx2_acsim_low",
+      "label": "Low"
+     },
+     {
+      "id": "level",
+      "key": "fx2_acsim_level",
+      "label": "Level"
+     }
+    ],
+    "SLOW GEAR": [
+     {
+      "id": "sens",
+      "key": "fx2_slow_gear_sens",
+      "label": "Sens"
+     },
+     {
+      "id": "rise_time",
+      "key": "fx2_slow_gear_rise_time",
+      "label": "Rise Time"
+     },
+     {
+      "id": "level",
+      "key": "fx2_slow_gear_level",
+      "label": "Level"
+     }
+    ],
+    "OCTAVE": [
+     {
+      "id": "range",
+      "key": "fx2_octave_range",
+      "label": "Octave -2"
+     },
+     {
+      "id": "level",
+      "key": "fx2_octave_level",
+      "label": "Octave -1"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx2_octave_direct_mix",
+      "label": "Direct Mix"
+     }
+    ],
+    "PITCH SHIFTER": [
+     {
+      "id": "voice",
+      "key": "fx2_pitch_shifter_voice",
+      "label": "Voice"
+     },
+     {
+      "id": "ps1mode",
+      "key": "fx2_pitch_shifter_ps1mode",
+      "label": "1: Mode"
+     },
+     {
+      "id": "ps1pitch",
+      "key": "fx2_pitch_shifter_ps1pitch",
+      "label": "1: Pitch"
+     },
+     {
+      "id": "ps1fine",
+      "key": "fx2_pitch_shifter_ps1fine",
+      "label": "1: Fine"
+     },
+     {
+      "id": "ps1pre_dly",
+      "key": "fx2_pitch_shifter_ps1pre_dly",
+      "label": "1: Pre Delay"
+     },
+     {
+      "id": "ps1level",
+      "key": "fx2_pitch_shifter_ps1level",
+      "label": "Voice 1"
+     },
+     {
+      "id": "ps2mode",
+      "key": "fx2_pitch_shifter_ps2mode",
+      "label": "2: Mode"
+     },
+     {
+      "id": "ps2pitch",
+      "key": "fx2_pitch_shifter_ps2pitch",
+      "label": "2: Pitch"
+     },
+     {
+      "id": "ps2fine",
+      "key": "fx2_pitch_shifter_ps2fine",
+      "label": "2: Fine"
+     },
+     {
+      "id": "ps2pre_dly",
+      "key": "fx2_pitch_shifter_ps2pre_dly",
+      "label": "2: Pre Delay"
+     },
+     {
+      "id": "ps2level",
+      "key": "fx2_pitch_shifter_ps2level",
+      "label": "Voice 2"
+     },
+     {
+      "id": "ps1f_back",
+      "key": "fx2_pitch_shifter_ps1f_back",
+      "label": "1: Feedback"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx2_pitch_shifter_direct_mix",
+      "label": "Direct"
+     }
+    ],
+    "HARMONIST": [
+     {
+      "id": "voice",
+      "key": "fx2_harmonist_voice",
+      "label": "Voice"
+     },
+     {
+      "id": "hr1harm",
+      "key": "fx2_harmonist_hr1harm",
+      "label": "1: Harmony"
+     },
+     {
+      "id": "hr1pre_dly",
+      "key": "fx2_harmonist_hr1pre_dly",
+      "label": "1: Pre Delay"
+     },
+     {
+      "id": "hr1level",
+      "key": "fx2_harmonist_hr1level",
+      "label": "Voice"
+     },
+     {
+      "id": "hr2harm",
+      "key": "fx2_harmonist_hr2harm",
+      "label": "2: Harmony"
+     },
+     {
+      "id": "hr2pre_dly",
+      "key": "fx2_harmonist_hr2pre_dly",
+      "label": "2: Pre Delay"
+     },
+     {
+      "id": "hr2level",
+      "key": "fx2_harmonist_hr2level",
+      "label": "Voice 2"
+     },
+     {
+      "id": "hr1f_back",
+      "key": "fx2_harmonist_hr1f_back",
+      "label": "1: FeedBack"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx2_harmonist_direct_mix",
+      "label": "Direct Mix"
+     }
+    ],
+    "OVER TONE": [
+     {
+      "id": "detune",
+      "key": "prm_fx2_overtone_detune",
+      "label": "DeTune"
+     },
+     {
+      "id": "tone",
+      "key": "prm_fx2_overtone_tone",
+      "label": "Tone"
+     },
+     {
+      "id": "upper_level",
+      "key": "prm_fx2_overtone_upper_level",
+      "label": "Upper"
+     },
+     {
+      "id": "lower_level",
+      "key": "prm_fx2_overtone_lower_level",
+      "label": "Lower"
+     },
+     {
+      "id": "direct_level",
+      "key": "prm_fx2_overtone_direct_level",
+      "label": "Direct"
+     }
+    ],
+    "FEEDBACKER": [
+     {
+      "id": "depth",
+      "key": "fx2_feedbacker_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "trigger",
+      "key": "fx2_feedbacker_trigger",
+      "label": "F.B. Trigger"
+     }
+    ],
+    "AC.PROCESSOR": [
+     {
+      "id": "type",
+      "key": "fx2_ac_processor_type",
+      "label": "Type"
+     },
+     {
+      "id": "bass",
+      "key": "fx2_ac_processor_bass",
+      "label": "Bass"
+     },
+     {
+      "id": "middle",
+      "key": "fx2_ac_processor_middle",
+      "label": "Middle"
+     },
+     {
+      "id": "middle_freq",
+      "key": "fx2_ac_processor_middle_freq",
+      "label": "Mid.Freq"
+     },
+     {
+      "id": "treble",
+      "key": "fx2_ac_processor_treble",
+      "label": "Treble"
+     },
+     {
+      "id": "presence",
+      "key": "fx2_ac_processor_presence",
+      "label": "Presence"
+     },
+     {
+      "id": "level",
+      "key": "fx2_ac_processor_level",
+      "label": "Effect"
+     }
+    ],
+    "PHASER": [
+     {
+      "id": "type",
+      "key": "fx2_phaser_type",
+      "label": "Type"
+     },
+     {
+      "id": "rate",
+      "key": "fx2_phaser_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "fx2_phaser_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "manual",
+      "key": "fx2_phaser_manual",
+      "label": "Manual"
+     },
+     {
+      "id": "reso",
+      "key": "fx2_phaser_reso",
+      "label": "Reson."
+     },
+     {
+      "id": "step_rate",
+      "key": "fx2_phaser_step_rate",
+      "label": "Step Rate"
+     },
+     {
+      "id": "effect_level",
+      "key": "fx2_phaser_effect_level",
+      "label": "Effect"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx2_phaser_direct_mix",
+      "label": "Direct"
+     }
+    ],
+    "FLANGER": [
+     {
+      "id": "rate",
+      "key": "fx2_flanger_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "fx2_flanger_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "manual",
+      "key": "fx2_flanger_manual",
+      "label": "Manual"
+     },
+     {
+      "id": "reso",
+      "key": "fx2_flanger_reso",
+      "label": "Reson."
+     },
+     {
+      "id": "separation",
+      "key": "fx2_flanger_separation",
+      "label": "Separ"
+     },
+     {
+      "id": "low_cut",
+      "key": "fx2_flanger_low_cut",
+      "label": "Low Cut"
+     },
+     {
+      "id": "effect_level",
+      "key": "fx2_flanger_effect_level",
+      "label": "Effect"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx2_flanger_direct_mix",
+      "label": "Direct"
+     }
+    ],
+    "TREMOLO": [
+     {
+      "id": "wave_shape",
+      "key": "fx2_tremolo_wave_shape",
+      "label": "Shape"
+     },
+     {
+      "id": "rate",
+      "key": "fx2_tremolo_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "fx2_tremolo_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "level",
+      "key": "fx2_tremolo_level",
+      "label": "Level"
+     }
+    ],
+    "ROTARY": [
+     {
+      "id": "speed_select",
+      "key": "fx2_rotary_speed_select",
+      "label": "Speed"
+     },
+     {
+      "id": "rate_slow",
+      "key": "fx2_rotary_rate_slow",
+      "label": "Rate (Slow)"
+     },
+     {
+      "id": "rate_fast",
+      "key": "fx2_rotary_rate_fast",
+      "label": "Rate (Fast)"
+     },
+     {
+      "id": "rise_time",
+      "key": "fx2_rotary_rise_time",
+      "label": "Rise Time"
+     },
+     {
+      "id": "fall_time",
+      "key": "fx2_rotary_fall_time",
+      "label": "Fall Time"
+     },
+     {
+      "id": "depth",
+      "key": "fx2_rotary_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "level",
+      "key": "fx2_rotary_level",
+      "label": "Level"
+     }
+    ],
+    "UNI-V": [
+     {
+      "id": "rate",
+      "key": "fx2_uni_v_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "fx2_uni_v_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "level",
+      "key": "fx2_uni_v_level",
+      "label": "Effect"
+     }
+    ],
+    "VIBRATO": [
+     {
+      "id": "rate",
+      "key": "fx2_vibrato_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "fx2_vibrato_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "trigger",
+      "key": "fx2_vibrato_trigger",
+      "label": "Off/On"
+     },
+     {
+      "id": "rise_time",
+      "key": "fx2_vibrato_rise_time",
+      "label": "Rise Time"
+     },
+     {
+      "id": "level",
+      "key": "fx2_vibrato_level",
+      "label": "Level"
+     }
+    ],
+    "CHORUS": [
+     {
+      "id": "mode",
+      "key": "fx2_chorus_mode",
+      "label": "Mode"
+     },
+     {
+      "id": "rate",
+      "key": "fx2_chorus_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "fx2_chorus_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "lowcut",
+      "key": "fx2_chorus_lowcut",
+      "label": "Low Cut"
+     },
+     {
+      "id": "hicut",
+      "key": "fx2_chorus_hicut",
+      "label": "Hi Cut"
+     },
+     {
+      "id": "e_level",
+      "key": "fx2_chorus_e_level",
+      "label": "Effect Level"
+     }
+    ],
+    "SUB DELAY": [
+     {
+      "id": "type",
+      "key": "fx2_sub_delay_type",
+      "label": "Type"
+     },
+     {
+      "id": "time",
+      "key": "fx2_sub_delay_time",
+      "label": "Delay Time"
+     },
+     {
+      "id": "f_back",
+      "key": "fx2_sub_delay_f_back",
+      "label": "Feedback"
+     },
+     {
+      "id": "high_cut",
+      "key": "fx2_sub_delay_high_cut",
+      "label": "High Cut"
+     },
+     {
+      "id": "effect_level",
+      "key": "fx2_sub_delay_effect_level",
+      "label": "Effect"
+     },
+     {
+      "id": "direct_mix",
+      "key": "fx2_sub_delay_direct_mix",
+      "label": "Direct Mix"
+     },
+     {
+      "id": "tap_time",
+      "key": "fx2_sub_delay_tap_time",
+      "label": "Tap Time"
+     }
+    ]
+   },
+   "chainId": 6
+  },
+  {
+   "id": "delay",
+   "title": "DELAY",
+   "label": "Delay",
+   "visual": "tape",
+   "on": "delay_on_off",
+   "type": "delay_type",
+   "params": [
+    {
+     "id": "time",
+     "key": "delay_delay_time",
+     "label": "Time"
+    },
+    {
+     "id": "feedback",
+     "key": "delay_f_back",
+     "label": "Feedback"
+    },
+    {
+     "id": "level",
+     "key": "delay_effect_level",
+     "label": "E. Level"
+    },
+    {
+     "id": "direct",
+     "key": "delay_direct_mix",
+     "label": "Direct"
+    },
+    {
+     "id": "highCut",
+     "key": "delay_high_cut",
+     "label": "High Cut"
+    }
+   ],
+   "types": {
+    "Modulate": [
+     {
+      "id": "time",
+      "key": "delay_delay_time",
+      "label": "Time"
+     },
+     {
+      "id": "feedback",
+      "key": "delay_f_back",
+      "label": "Feedback"
+     },
+     {
+      "id": "rate",
+      "key": "delay_mod_rate",
+      "label": "Mod Rate"
+     },
+     {
+      "id": "depth",
+      "key": "delay_mod_depth",
+      "label": "Mod Depth"
+     },
+     {
+      "id": "level",
+      "key": "delay_effect_level",
+      "label": "E. Level"
+     },
+     {
+      "id": "direct",
+      "key": "delay_direct_mix",
+      "label": "Direct"
+     },
+     {
+      "id": "highCut",
+      "key": "delay_high_cut",
+      "label": "High Cut"
+     }
+    ],
+    "Tera Echo": [
+     {
+      "id": "time",
+      "key": "dly_teraecho_time",
+      "label": "Time"
+     },
+     {
+      "id": "feedback",
+      "key": "dly_teraecho_feedback",
+      "label": "Feedback"
+     },
+     {
+      "id": "tone",
+      "key": "dly_teraecho_tone",
+      "label": "Tone"
+     },
+     {
+      "id": "level",
+      "key": "dly_teraecho_effect_level",
+      "label": "E. Level"
+     },
+     {
+      "id": "direct",
+      "key": "dly_teraecho_direct_level",
+      "label": "Direct"
+     },
+     {
+      "id": "hold",
+      "key": "dly_teraecho_hold",
+      "label": "Hold"
+     }
+    ]
+   },
+   "chainId": 7
+  },
+  {
+   "id": "chorus",
+   "title": "CHORUS",
+   "label": "Chorus",
+   "visual": "stomp",
+   "on": "chorus_on_off",
+   "type": "chorus_mode",
+   "params": [
+    {
+     "id": "rate",
+     "key": "chorus_rate",
+     "label": "Rate"
+    },
+    {
+     "id": "depth",
+     "key": "chorus_depth",
+     "label": "Depth"
+    },
+    {
+     "id": "preDelay",
+     "key": "chorus_pre_delay",
+     "label": "Pre Delay"
+    },
+    {
+     "id": "level",
+     "key": "chorus_effect_level",
+     "label": "E. Level"
+    },
+    {
+     "id": "direct",
+     "key": "chorus_direct_level",
+     "label": "Direct"
+    },
+    {
+     "id": "lowCut",
+     "key": "chorus_low_cut",
+     "label": "Low Cut"
+    },
+    {
+     "id": "highCut",
+     "key": "chorus_high_cut",
+     "label": "High Cut"
+    }
+   ],
+   "chainId": 8
+  },
+  {
+   "id": "fv",
+   "title": "VOLUME",
+   "label": "Foot Volume",
+   "visual": "volume",
+   "params": [
+    {
+     "id": "volume",
+     "key": "foot_volume_level",
+     "label": "Volume"
+    }
+   ],
+   "chainId": 12
+  },
+  {
+   "id": "reverb",
+   "title": "REVERB",
+   "label": "Reverb",
+   "visual": "reverb",
+   "on": "reverb_on_off",
+   "type": "reverb_type",
+   "params": [
+    {
+     "id": "time",
+     "key": "reverb_time",
+     "label": "Time"
+    },
+    {
+     "id": "preDelay",
+     "key": "reverb_pre_delay",
+     "label": "Pre Delay"
+    },
+    {
+     "id": "density",
+     "key": "reverb_density",
+     "label": "Density"
+    },
+    {
+     "id": "level",
+     "key": "reverb_effect_level",
+     "label": "E. Level"
+    },
+    {
+     "id": "direct",
+     "key": "reverb_direct_mix",
+     "label": "Direct"
+    },
+    {
+     "id": "lowCut",
+     "key": "reverb_low_cut",
+     "label": "Low Cut"
+    },
+    {
+     "id": "highCut",
+     "key": "reverb_high_cut",
+     "label": "High Cut"
+    }
+   ],
+   "types": {
+    "Spring": [
+     {
+      "id": "time",
+      "key": "reverb_time",
+      "label": "Time"
+     },
+     {
+      "id": "preDelay",
+      "key": "reverb_pre_delay",
+      "label": "Pre Delay"
+     },
+     {
+      "id": "sens",
+      "key": "reverb_spring_sens",
+      "label": "Spring Sens"
+     },
+     {
+      "id": "level",
+      "key": "reverb_effect_level",
+      "label": "E. Level"
+     },
+     {
+      "id": "direct",
+      "key": "reverb_direct_mix",
+      "label": "Direct"
+     },
+     {
+      "id": "lowCut",
+      "key": "reverb_low_cut",
+      "label": "Low Cut"
+     },
+     {
+      "id": "highCut",
+      "key": "reverb_high_cut",
+      "label": "High Cut"
+     }
+    ]
+   },
+   "chainId": 9
+  },
+  {
+   "id": "accel_fx",
+   "title": "ACCEL",
+   "label": "Accel FX",
+   "visual": "stomp",
+   "type": "accel_fx_type",
+   "types": {
+    "S-Bend": [
+     {
+      "id": "pitch",
+      "key": "accel_fx_s_bend_pitch",
+      "label": "Pitch"
+     },
+     {
+      "id": "rise_time",
+      "key": "accel_fx_s_bend_rise_time",
+      "label": "Rise Time"
+     },
+     {
+      "id": "fall_time",
+      "key": "accel_fx_s_bend_fall_time",
+      "label": "Fall Time"
+     }
+    ],
+    "Laser Beam": [
+     {
+      "id": "rate",
+      "key": "accel_fx_laser_beam_rate",
+      "label": "Rate"
+     },
+     {
+      "id": "depth",
+      "key": "accel_fx_laser_beam_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "rise_time",
+      "key": "accel_fx_laser_beam_rise_time",
+      "label": "Rise Time"
+     },
+     {
+      "id": "fall_time",
+      "key": "accel_fx_laser_beam_fall_time",
+      "label": "Fall Time"
+     }
+    ],
+    "Ring Mod": [
+     {
+      "id": "freq",
+      "key": "accel_fx_ring_mod_freq",
+      "label": "Freq"
+     },
+     {
+      "id": "rise_time",
+      "key": "accel_fx_ring_mod_rise_time",
+      "label": "Rise Time"
+     },
+     {
+      "id": "fall_time",
+      "key": "accel_fx_ring_mod_fall_time",
+      "label": "Fall Time"
+     },
+     {
+      "id": "ring_level",
+      "key": "accel_fx_ring_mod_ring_level",
+      "label": "Ring Level"
+     },
+     {
+      "id": "octave_level",
+      "key": "accel_fx_ring_mod_octave_level",
+      "label": "Octave Level"
+     },
+     {
+      "id": "direct_mix",
+      "key": "accel_fx_ring_mod_direct_mix",
+      "label": "Direct Mix"
+     }
+    ],
+    "Twist": [
+     {
+      "id": "level",
+      "key": "accel_fx_twist_level",
+      "label": "Level"
+     },
+     {
+      "id": "rise_time",
+      "key": "accel_fx_twist_rise_time",
+      "label": "Rise Time"
+     },
+     {
+      "id": "fall_time",
+      "key": "accel_fx_twist_fall_time",
+      "label": "Fall Time"
+     }
+    ],
+    "Warp": [
+     {
+      "id": "level",
+      "key": "accel_fx_warp_level",
+      "label": "Level"
+     },
+     {
+      "id": "rise_time",
+      "key": "accel_fx_warp_rise_time",
+      "label": "Rise Time"
+     },
+     {
+      "id": "fall_time",
+      "key": "accel_fx_warp_fall_time",
+      "label": "Fall Time"
+     }
+    ],
+    "FeedBacker": [
+     {
+      "id": "mode",
+      "key": "accel_fx_feedbacker_mode",
+      "label": "Mode"
+     },
+     {
+      "id": "depth",
+      "key": "accel_fx_feedbacker_depth",
+      "label": "Depth"
+     },
+     {
+      "id": "rise_time",
+      "key": "accel_fx_feedbacker_rise_time",
+      "label": "Rise Time"
+     },
+     {
+      "id": "octave_rise_time",
+      "key": "accel_fx_feedbacker_octave_rise_time",
+      "label": "Octave Rise Time"
+     },
+     {
+      "id": "f_back_level",
+      "key": "accel_fx_feedbacker_f_back_level",
+      "label": "F. Back Level"
+     },
+     {
+      "id": "octave_f_back_level",
+      "key": "accel_fx_feedbacker_octave_f_back_level",
+      "label": "Octave F. Back Level"
+     },
+     {
+      "id": "vib_rate",
+      "key": "accel_fx_feedbacker_vib_rate",
+      "label": "Vib Rate"
+     },
+     {
+      "id": "vib_depth",
+      "key": "accel_fx_feedbacker_vib_depth",
+      "label": "Vib Depth"
+     }
+    ]
+   },
+   "chainId": 10
+  }
+ ]
+}
