@@ -112,6 +112,11 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - README com tabela de instalação e o fluxo de uso em 7 capturas (`docs/screenshots/`, geradas com `--screenshot`, `--setlist` e `--dialog setlist|collection:…`).
 - Testes: 46 passando (4 novos: repertório em ordem, parar no erro, interromper, guardar a lista).
 
+### 2026-12-06 (top 10 por país)
+- 40 presets novos: top 10 da França (`fr10`), Alemanha (`de10`), Espanha (`es10`) e Itália (`it10`), os países dos idiomas do editor além do inglês e do Brasil. Lista aprovada pelo dono antes. Total: 224, todos passando no `presetcheck`. Mesmas regras: simplificações na dica, equipamento sem fonte marcado, receitas de ouvido.
+- Filtros por país nas abas de presets e de repertório; 9 gêneros novos traduzidos.
+- Pacotes Linux corrigidos no CI: o nfpm não expande variáveis nos caminhos (o `package.sh` preenche antes) e o `.rpm` depende das bibliotecas que o linuxdeploy deixa ao sistema, por soname. CI verde com instalação testada nas 5 distros (run 47692636115).
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

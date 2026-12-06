@@ -20,4 +20,5 @@
 - [x] Presets baseados em músicas (top 100 mundial e top 40 Brasil de guitarra), adaptados aos limites do GT-1, além dos 44 atuais
 - [x] Repertório: escolher até 99 presets, ordenar e gravar em sequência nos slots
 - [ ] Testar a gravação do repertório na GT-1 real com 2 ou 3 músicas em slots sem importância (depois do teste de gravação simples)
-- [ ] Ouvir e ajustar na pedaleira as receitas dos 140 presets novos (as brasileiras foram montadas de ouvido)
+- [x] Top 10 de guitarra da França, Alemanha, Espanha e Itália no catálogo de presets
+- [ ] Ouvir e ajustar na pedaleira as receitas dos 180 presets novos (quase todas montadas de ouvido)

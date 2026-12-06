@@ -6,7 +6,7 @@ Qt Quick (QML) + C++20, MIDI via RtMidi.
 ![Editor: cadeia de sinal e preamp](docs/screenshots/01-editor.png)
 
 - Edita presets com cadeia de sinal, os 108 tipos de amp e efeito e todos os parâmetros. Abre e salva `.tsl` (formato do BOSS Tone Studio).
-- **184 presets sugeridos**: 44 clássicos, o **top 100 mundial** e o **top 40 do Brasil** de músicas de guitarra, montados dentro dos limites da GT-1.
+- **224 presets sugeridos**: 44 clássicos, o **top 100 mundial**, o **top 40 do Brasil** e o **top 10 da França, Alemanha, Espanha e Itália** de músicas de guitarra, montados dentro dos limites da GT-1.
 - **Repertório**: escolha até 99 músicas, ponha na ordem do show e grave tudo de uma vez nos slots U01–U99.
 - Lista os patches da GT-1, abre qualquer um no editor e grava num slot de usuário. Sempre faz backup do slot antes e confere depois.
 - Ajuda ilustrada de cada amp e efeito. Idiomas: português, inglês, francês, alemão, espanhol e italiano.
@@ -43,7 +43,7 @@ O painel da direita mostra o valor grande do knob em foco e todos os parâmetros
 
 ### 2. Escolher um timbre pronto
 
-Na aba **Presets sugeridos**, filtre por coleção (Clássicos, Top 100 mundo, Top 40 Brasil), gênero ou busca.
+Na aba **Presets sugeridos**, filtre por coleção (Clássicos, Top 100 mundo, Top 40 Brasil, Top 10 França, Alemanha, Espanha e Itália), gênero ou busca.
 Cada preset traz o equipamento original, a cadeia montada na GT-1, uma dica de como tocar e as fontes. "Abrir no editor" carrega o timbre para você ajustar.
 
 ![Presets sugeridos](docs/screenshots/03-presets.png)
