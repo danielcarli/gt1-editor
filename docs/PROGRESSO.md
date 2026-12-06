@@ -102,8 +102,18 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
   - `qyieldcpu.h` chama `__yield()` sem incluir `<arm_acle.h>`: o `gt1-core.pri` força a inclusão de `src/platform/macos_arm_acle.h` (só no `macx`, e o cabeçalho só inclui `arm_acle.h` em ARM).
   - O SDK do macOS 26 não tem mais `AGL.framework`: o workflow tira `-framework AGL` dos mkspecs e `.prl` do Qt instalado no runner. Quem compilar localmente no macOS com Xcode 26 precisa fazer o mesmo, ou usar um Qt mais novo.
 
+### 2026-12-06 (repertório, 140 presets novos, pacotes)
+- **Presets:** 184 no total. Os 44 clássicos continuam; entraram o top 100 mundial (`collection: "world100"`) e o top 40 do Brasil (`"br40"`), escolhidos pelo projeto sem repetir os clássicos. Cada receita diz na dica o que foi simplificado (violão, teclados, duas guitarras, Leslie, talk box, afinações). Equipamento sem fonte está marcado "reportedly"/"unconfirmed"; as brasileiras foram montadas de ouvido. As fontes (Wikipedia) foram abertas e responderam.
+- `tools/presetcheck`: valida receitas com o mesmo `Patch::recipeProblems` do editor (`check arquivo.json`) e lista tipos e parâmetros que as receitas podem usar (`vocab`). Os 184 passam.
+- **Repertório** (aba nova, `SetList` + `SetListPage.qml`): até 99 presets em ordem, começando no slot escolhido, guardado em `setlist.json` na pasta de dados do app. `PedalSlots::writeRecipes` grava em sequência usando o mesmo `store()` da gravação simples: backup de cada slot (`.tsl` + `.bin`), gravação e conferência. Para no primeiro erro e pode ser interrompido depois do slot atual. A confirmação lista slot por slot o que sai e o que entra e exige marcar "Entendo…". **Ainda não foi testado na pedaleira real.**
+- Presets sugeridos: filtro por coleção, botão "Pôr no repertório" e o slot de cada música do repertório no cartão.
+- Diálogos mostram a pasta de backup com `~` no lugar da pasta pessoal.
+- **Pacotes (CI):** instalador do Windows (Inno Setup, por usuário, 6 idiomas, runtime do MSVC junto), `.deb` e `.rpm` com o Qt dentro de `/opt/gt1-editor` (linuxdeploy + nfpm, compilados no Ubuntu 22.04), testados por instalação em Ubuntu 22.04/24.04, Debian 12, Fedora 41 e openSUSE Tumbleweed. Tag `v*` cria a Release com nomes fixos. `packaging/aur/PKGBUILD` compila a tag para o AUR (publicação depende da conta do dono, ver `packaging/aur/README.md`).
+- README com tabela de instalação e o fluxo de uso em 7 capturas (`docs/screenshots/`, geradas com `--screenshot`, `--setlist` e `--dialog setlist|collection:…`).
+- Testes: 46 passando (4 novos: repertório em ordem, parar no erro, interromper, guardar a lista).
+
 ## Próximos passos
-1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado).
+1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.
 3. "Ouvir na GT-1": enviar o patch só para o temporário, sem gravar.
 4. Revisão das traduções por falantes nativos.
