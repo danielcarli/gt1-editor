@@ -303,5 +303,6 @@
   "Protocol facts checked against FxFloorBoard and other open projects, cited in the source code": "Protokolldaten abgeglichen mit FxFloorBoard und anderen offenen Projekten, im Quellcode zitiert",
   "License": "Lizenz",
   "Free software under the GNU GPL 3.0 or later. An independent, unofficial project, not affiliated with BOSS or Roland. BOSS and GT-1 are trademarks of Roland Corporation.": "Freie Software unter der GNU GPL 3.0 oder neuer. Ein unabhängiges, inoffizielles Projekt ohne Verbindung zu BOSS oder Roland. BOSS und GT-1 sind Marken der Roland Corporation.",
-  "Source code on GitHub": "Quellcode auf GitHub"
+  "Source code on GitHub": "Quellcode auf GitHub",
+  "Loading…": "Wird geladen…"
 }

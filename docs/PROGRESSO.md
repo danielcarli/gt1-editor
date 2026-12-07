@@ -166,6 +166,11 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 ### 2026-12-06 (créditos)
 - Seção "Créditos" na aba Ajuda (e link no rodapé): idealizador Daniel Michelon De Carli (guitarrista, designer, arquiteto e cientista da computação), o texto da motivação do README, componentes usados (Qt, RtMidi, fontes, classes do Omacut/Monologue, FxFloorBoard como fonte de protocolo), licença e link para o código. Traduzida nos 6 idiomas.
 
+### 2026-12-07 (abas sem travar; Créditos em aba própria)
+- Presets sugeridos, Repertório, Ajuda e Créditos travavam no primeiro clique porque a página era montada nesse momento. Agora (`PageLoader.qml`) elas são montadas em segundo plano, uma por vez, 0,6 s depois que a janela aparece, em pedaços entre quadros; se a aba for aberta antes, ela termina na hora. Em screenshots continua síncrono, para os ganchos de `--dialog`.
+- A Ajuda lia `library.gear` (conversão da lista inteira) umas 25 vezes ao abrir; agora lê uma vez. Pior pausa medida durante a montagem: 368 → ~200 ms (offscreen, software).
+- Créditos saíram da Ajuda e viraram a aba "Créditos" (`CreditsPage.qml`), ao lado de Ajuda; o link do rodapé abre essa aba.
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

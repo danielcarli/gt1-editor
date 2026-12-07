@@ -11,6 +11,8 @@
         <file>qml/SetListPage.qml</file>
         <file>qml/PresetBar.qml</file>
         <file>qml/HelpPage.qml</file>
+        <file>qml/CreditsPage.qml</file>
+        <file>qml/PageLoader.qml</file>
         <file>qml/HelpButton.qml</file>
         <file>qml/GearCard.qml</file>
         <file>qml/GearPicture.qml</file>

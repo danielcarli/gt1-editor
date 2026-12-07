@@ -25,23 +25,23 @@ Item {
         ["chorus", qsTr("Chorus")],
         ["accel_fx", qsTr("Accel FX")],
         ["other", qsTr("Other blocks")],
-        ["names", qsTr("Names on the GT-1")],
-        ["credits", qsTr("Credits")]
+        ["names", qsTr("Names on the GT-1")]
     ]
     readonly property bool namesPage: category === "names" && !query
-    readonly property bool creditsPage: category === "credits" && !query
     // A page of text instead of the grid of types.
-    readonly property bool infoPage: namesPage || creditsPage
-    readonly property var shown: library.gear.filter(e => {
+    readonly property bool infoPage: namesPage
+    // Read once: each read of library.gear converts the whole list again.
+    readonly property var all: library.gear
+    readonly property var shown: all.filter(e => {
         const q = query.trim().toLowerCase()
         if (q) return [e.type, e.inspiredBy || "", e.summary || ""].join(" ").toLowerCase().indexOf(q) >= 0
         if (category === "other") return ["ns", "eq", "fv", "send_return"].indexOf(e.block) >= 0
         return e.block === category
     })
     function count(cat) {
-        if (cat === "names" || cat === "credits") return ""
-        if (cat === "other") return library.gear.filter(e => ["ns", "eq", "fv", "send_return"].indexOf(e.block) >= 0).length
-        return library.gear.filter(e => e.block === cat).length
+        if (cat === "names") return ""
+        if (cat === "other") return all.filter(e => ["ns", "eq", "fv", "send_return"].indexOf(e.block) >= 0).length
+        return all.filter(e => e.block === cat).length
     }
 
     function same(a, b) { return !!a && !!b && a.block === b.block && a.type === b.type }
@@ -129,69 +129,6 @@ Item {
                         }
                         SectionLabel { text: qsTr("Symbols the pedal shows"); color: Pal.inkMuted; topPadding: 6 }
                         Text { width: names.width; wrapMode: Text.WrapAnywhere; text: "! \" # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \\ ] ^ _ ` { | }"; color: Pal.ink; font.family: Pal.mono; font.pixelSize: 15 }
-                    }
-                }
-            }
-            Rectangle {
-                visible: page.creditsPage
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                radius: 22; color: Pal.cream
-                Flickable {
-                    anchors.fill: parent
-                    contentHeight: credits.height + 48
-                    clip: true
-                    boundsBehavior: Flickable.StopAtBounds
-                    ScrollBar.vertical: ScrollBar {}
-                    Column {
-                        id: credits
-                        x: 28; y: 24; width: parent.width - 56; spacing: 14
-                        Text { text: qsTr("Credits"); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5 }
-
-                        SectionLabel { text: qsTr("Created by"); color: Pal.inkMuted; topPadding: 4 }
-                        Column {
-                            width: credits.width; spacing: 2
-                            Text { width: parent.width; wrapMode: Text.WordWrap; text: "Daniel Michelon De Carli"; color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 20 }
-                            Text { width: parent.width; wrapMode: Text.WordWrap; text: qsTr("Guitarist, designer, architect and computer scientist"); color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 15 }
-                        }
-
-                        SectionLabel { text: qsTr("Why this editor exists"); color: Pal.inkMuted; topPadding: 10 }
-                        Repeater {
-                            model: [
-                                qsTr("GT-1 Editor started as a personal need. The GT-1 is a great pedal: small, with real sound and plenty of features. The software that comes with it falls behind. In my experience it only ran on Windows, it was slow and its interface was confusing, so editing a tone became a chore."),
-                                qsTr("So I brought what I do together: design for a clear interface, guitar to know what matters when you play, and computer science to make it all work well on any system."),
-                                qsTr("Something else was missing too: knowing how to build the tone of a song. That is why the editor comes with a song library that shows, block by block, how to set up the signal chain to get close to the original sound."),
-                                qsTr("The goal is to give guitarists a modern, good-looking and easy editor for BOSS pedals, on any system. The GT-1 is the first. Other BOSS models can follow, but each one has to be tested on the real hardware first.")
-                            ]
-                            Text { width: credits.width; wrapMode: Text.WordWrap; text: modelData; color: Pal.ink; font.family: Pal.ui; font.pixelSize: 15; lineHeight: 1.2 }
-                        }
-
-                        SectionLabel { text: qsTr("Built with"); color: Pal.inkMuted; topPadding: 10 }
-                        Repeater {
-                            model: [
-                                qsTr("Qt (Qt Quick and C++), by The Qt Company and contributors"),
-                                qsTr("RtMidi, by Gary P. Scavone (MIT license)"),
-                                qsTr("Space Grotesk, Barlow Condensed and IBM Plex Mono fonts (SIL Open Font License)"),
-                                qsTr("Theme and translation classes from Omacut and Monologue, by David Heinemeier Hansson (MIT license)"),
-                                qsTr("Protocol facts checked against FxFloorBoard and other open projects, cited in the source code")
-                            ]
-                            Text { width: credits.width; wrapMode: Text.WordWrap; text: "·  " + modelData; color: Pal.ink; font.family: Pal.ui; font.pixelSize: 14; lineHeight: 1.15 }
-                        }
-
-                        SectionLabel { text: qsTr("License"); color: Pal.inkMuted; topPadding: 10 }
-                        Text {
-                            width: credits.width; wrapMode: Text.WordWrap; lineHeight: 1.15
-                            text: qsTr("Free software under the GNU GPL 3.0 or later. An independent, unofficial project, not affiliated with BOSS or Roland. BOSS and GT-1 are trademarks of Roland Corporation.")
-                            color: Pal.ink; font.family: Pal.ui; font.pixelSize: 14
-                        }
-                        Text {
-                            text: qsTr("Source code on GitHub") + "  ↗"
-                            color: Qt.darker(theme.accent, 1.35); font.family: Pal.ui; font.pixelSize: 14; font.weight: Font.DemiBold
-                            font.underline: sourceHover.hovered
-                            HoverHandler { id: sourceHover; cursorShape: Qt.PointingHandCursor }
-                            TapHandler { onTapped: Qt.openUrlExternally("https://github.com/danielcarli/gt1-editor") }
-                        }
-                        Text { text: "GT-1 Editor " + Qt.application.version; color: Pal.inkMuted; font.family: Pal.mono; font.pixelSize: 12; topPadding: 6 }
                     }
                 }
             }

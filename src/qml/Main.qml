@@ -20,7 +20,11 @@ ApplicationWindow {
     readonly property bool narrow: width < 960
     readonly property bool short_: height < 800
     property bool helpVisible: false
-    property string tab: "editor" // editor, presets, setlist, help
+    // How many pages may be built in the background (see PageLoader).
+    property int warmed: 0
+    Timer { id: warmStart; interval: 600; onTriggered: win.warmed = 1 }
+    Component.onCompleted: if (!screenshotMode) warmStart.start()
+    property string tab: "editor" // editor, presets, setlist, help, credits
     // Single-key shortcuts must not fire while typing a name or a search.
     readonly property bool typing: activeFocusItem !== null && activeFocusItem.hasOwnProperty("cursorPosition")
 
@@ -185,7 +189,7 @@ ApplicationWindow {
                         Row {
                             id: tabRow; anchors.centerIn: parent; spacing: 2
                             Repeater {
-                                model: [["editor", qsTr("Editor")], ["presets", win.narrow ? qsTr("Presets") : qsTr("Suggested presets")], ["setlist", setList.count ? qsTr("Set list") + " · " + setList.count : qsTr("Set list")], ["help", qsTr("Help")]]
+                                model: [["editor", qsTr("Editor")], ["presets", win.narrow ? qsTr("Presets") : qsTr("Suggested presets")], ["setlist", setList.count ? qsTr("Set list") + " · " + setList.count : qsTr("Set list")], ["help", qsTr("Help")], ["credits", qsTr("Credits")]]
                                 Rectangle {
                                     readonly property bool current: win.tab === modelData[0]
                                     width: tabText.implicitWidth + 26; height: 28; radius: 14
@@ -247,7 +251,7 @@ ApplicationWindow {
                 StackLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    currentIndex: ["editor", "presets", "setlist", "help"].indexOf(win.tab)
+                    currentIndex: ["editor", "presets", "setlist", "help", "credits"].indexOf(win.tab)
 
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -314,16 +318,19 @@ ApplicationWindow {
                     }
                 }
 
-                // Built the first time their tab opens, so the app starts faster.
-                Loader {
+                // Not built at start, so the window shows sooner. Once it is up they
+                // are built in the background, a little each frame, one after the
+                // other; opening a tab first builds that one right away.
+                PageLoader {
                     id: presetsLoader
-                    active: win.tab === "presets" || item !== null
+                    tabName: "presets"; order: 0
                     sourceComponent: PresetsPage {
                         onLoadRequested: recipe => win.guarded(() => { patch.loadRecipe(recipe); win.tab = "editor" })
                     }
                 }
-                Loader { id: setListLoader; active: win.tab === "setlist" || item !== null; sourceComponent: SetListPage {} }
-                Loader { id: helpLoader; active: win.tab === "help" || item !== null; sourceComponent: HelpPage {} }
+                PageLoader { id: setListLoader; tabName: "setlist"; order: 1; sourceComponent: SetListPage {} }
+                PageLoader { id: helpLoader; tabName: "help"; order: 2; sourceComponent: HelpPage {} }
+                PageLoader { id: creditsLoader; tabName: "credits"; order: 3; sourceComponent: CreditsPage {} }
                 }
             }
 
@@ -367,7 +374,7 @@ ApplicationWindow {
                         color: creditsHover.hovered ? Pal.text : Pal.muted
                         font.family: Pal.ui; font.pixelSize: 12; font.underline: creditsHover.hovered
                         HoverHandler { id: creditsHover; cursorShape: Qt.PointingHandCursor }
-                        TapHandler { onTapped: { win.tab = "help"; helpLoader.item.category = "credits" } }
+                        TapHandler { onTapped: win.tab = "credits" }
                     }
                     Text { visible: !win.narrow; text: qsTr("  ·  ? shortcuts"); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
                 }

@@ -52,7 +52,7 @@ int main(int argc, char *argv[]) {
     QCommandLineOption shotOption("screenshot", "Render offscreen, save a PNG and quit.", "file");
     QCommandLineOption sizeOption("size", "Window size for --screenshot, WIDTHxHEIGHT.", "size", "1342x714");
     QCommandLineOption selectOption("select", "Block to select for --screenshot.", "block");
-    QCommandLineOption tabOption("tab", "Tab to show for --screenshot: editor, presets, setlist, help.", "tab");
+    QCommandLineOption tabOption("tab", "Tab to show for --screenshot: editor, presets, setlist, help, credits.", "tab");
     QCommandLineOption languageOption("language", "Interface language (en, pt-BR, fr, de, es, it) instead of the system's.", "code");
     QCommandLineOption offlineOption("offline", "Do not look for the GT-1 (reproducible screenshots).");
     QCommandLineOption setListOption("setlist", "Set list for --screenshot: comma-separated preset ids (not saved).", "ids");
@@ -133,6 +133,7 @@ int main(int argc, char *argv[]) {
     engine.rootContext()->setContextProperty("pedal", &pedal);
     engine.rootContext()->setContextProperty("setList", &setList);
     engine.rootContext()->setContextProperty("updater", &updater);
+    engine.rootContext()->setContextProperty("screenshotMode", screenshot);
     engine.load(QUrl("qrc:/qml/Main.qml"));
     if (engine.rootObjects().isEmpty())
         return 1;
