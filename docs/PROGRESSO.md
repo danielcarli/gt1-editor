@@ -184,6 +184,7 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - Entrada Custom (`custom:<nome>` em `SetList`) = slot que fica como está: `PedalSlots::writeRecipes` aceita receita vazia e pula o slot (sem backup, sem gravar). Música nova entra no primeiro Custom depois do último preset, para a lista continuar com 99. "×" remove pela posição (`removeAt`).
 - Cada preset mostra "já está na GT-1" quando o slot tem o mesmo nome. Testes `readsTheSetListFromTheUnit` e `skipsTheCustomSlotsOfASetList`. `--setlist` aceita `custom:NOME`.
 - Falta: o dono confirmar na GT-1 real (abrir com repertório vazio).
+- Versão 0.3.4.
 
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
