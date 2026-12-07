@@ -38,10 +38,6 @@ ApplicationWindow {
         }
     }
 
-    // How many pages may be built in the background (see PageLoader).
-    property int warmed: 0
-    Timer { id: warmStart; interval: 600; onTriggered: win.warmed = 1 }
-    Component.onCompleted: if (!screenshotMode) warmStart.start()
     property string tab: "editor" // editor, presets, setlist, help, credits
     // Single-key shortcuts must not fire while typing a name or a search.
     readonly property bool typing: activeFocusItem !== null && activeFocusItem.hasOwnProperty("cursorPosition")
@@ -336,9 +332,7 @@ ApplicationWindow {
                     }
                 }
 
-                // Not built at start, so the window shows sooner. Once it is up they
-                // are built in the background, a little each frame, one after the
-                // other; opening a tab first builds that one right away.
+                // Built at start-up, behind the splash (see PageLoader).
                 PageLoader {
                     id: presetsLoader
                     tabName: "presets"; order: 0

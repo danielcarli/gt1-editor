@@ -9,7 +9,8 @@
 
 Splash::Splash(const QString &message, const QColor &accent)
     : m_message(message), m_accent(accent.isValid() ? accent : QColor("#7f7fd5")) {
-    setFlags(Qt::SplashScreen | Qt::FramelessWindowHint);
+    // On top: it now stays a moment after the main window shows.
+    setFlags(Qt::SplashScreen | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint);
     setTitle(QStringLiteral("GT-1 Editor"));
     const QSize size(360, 150);
     // A fixed size also tells tiling compositors (Hyprland) to float it.

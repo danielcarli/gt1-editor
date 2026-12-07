@@ -13,6 +13,7 @@
 #include <QQuickWindow>
 #include <QTemporaryDir>
 #include <QTimer>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QUrl>
 #include <memory>
@@ -151,11 +152,28 @@ int main(int argc, char *argv[]) {
         });
     }
     if (splash) {
-        // Closes once the main window has drawn its first frame.
+        // Every page is built before the window shows (see PageLoader), and its
+        // first frames still paint them all. The splash stays in front until
+        // the interface is settled: 300 ms in a row without the event loop
+        // stalling, or 6 s at most.
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
         QObject::connect(window, &QQuickWindow::frameSwapped, splash.get(), [&splash] {
-            if (splash)
-                QTimer::singleShot(0, [&splash] { splash.reset(); });
+            auto *settle = new QTimer(splash.get());
+            settle->setInterval(15);
+            auto clock = std::make_shared<QElapsedTimer>();
+            auto calm = std::make_shared<QElapsedTimer>();
+            auto last = std::make_shared<qint64>(0);
+            clock->start();
+            calm->start();
+            QObject::connect(settle, &QTimer::timeout, splash.get(), [&splash, clock, calm, last] {
+                const qint64 now = clock->elapsed();
+                if (now - *last > 60)
+                    calm->restart();
+                *last = now;
+                if (calm->elapsed() >= 300 || now >= 6000)
+                    QTimer::singleShot(0, [&splash] { splash.reset(); });
+            });
+            settle->start();
         }, Qt::SingleShotConnection);
     }
     if (!cli.isSet(offlineOption))

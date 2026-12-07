@@ -194,6 +194,11 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - Falta o dono confirmar no Windows.
 - Versão 0.3.5.
 
+### 2026-12-07 (todas as abas montadas atrás da splash)
+- A pedido do dono, as abas não são mais montadas em segundo plano depois que a janela aparece (era quando a janela travava). `PageLoader` agora monta todas na carga, de forma síncrona, antes da janela aparecer.
+- A splash fica na frente (sempre no topo) até a interface assentar: 300 ms seguidos sem o laço de eventos parar mais de 60 ms, ou 6 s no máximo. Os primeiros quadros ainda pintam todas as páginas (~0,6 s de pausas), agora escondidos pela splash.
+- Medido (offscreen): carga de ~1,5 s + ~1,8 s de splash até assentar; depois disso nenhuma pausa acima de 80 ms. Antes: splash de ~1,5 s e ~4 s de travadas com a janela já aberta.
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.
