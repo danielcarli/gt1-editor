@@ -40,7 +40,7 @@ int main(int argc, char *argv[]) {
 
     QGuiApplication app(argc, argv);
     app.setApplicationName("gt1-editor");
-    app.setApplicationVersion("0.3.5");
+    app.setApplicationVersion("0.3.6");
 
     // Matches the window to gt1-editor.desktop, so the compositor (Wayland
     // app_id) and the launcher pick up the installed icon.
