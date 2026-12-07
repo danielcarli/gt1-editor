@@ -33,6 +33,7 @@ FocusScope {
 
     Canvas {
         id: scaleCanvas
+        renderStrategy: Canvas.Threaded // drawn off the UI thread
         width: knob.size
         height: knob.size
         antialiasing: true
@@ -97,6 +98,7 @@ FocusScope {
     // The body is painted once and rotated, so dragging is cheap.
     Canvas {
         id: rotor
+        renderStrategy: Canvas.Threaded // drawn off the UI thread
         width: knob.size
         height: knob.size
         antialiasing: true

@@ -186,6 +186,13 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - Falta: o dono confirmar na GT-1 real (abrir com repertório vazio).
 - Versão 0.3.4.
 
+### 2026-12-07 (janela travando logo depois de abrir, sobretudo no Windows)
+- Medido (offscreen, contando pausas do laço de eventos acima de 80 ms): uns 4 s seguidos de pausas de ~170 ms logo depois de a janela aparecer, durante a montagem da Ajuda em segundo plano (`PageLoader` não fatia a pintura).
+- Causa principal: todo `Canvas` (botões, grade do amp, desenhos dos tipos) rasterizava na thread da interface; os cartões da Ajuda desenham o bloco inteiro em tamanho natural. Agora todo `Canvas` usa `renderStrategy: Canvas.Threaded`. Resultado: 23 pausas / ~4 s → 1 pausa de ~115 ms. Screenshots idênticas.
+- `HelpButton` montava o Popup com o GearCard inteiro para cada "?" (dezenas na janela, um por preset na lista) mesmo sem ser aberto; agora monta na primeira vez que o mouse passa ou clica.
+- `Patch::initial()` era reconstruído a cada parâmetro (valor padrão em `PatchModel::paramInfo`); agora é montado uma vez.
+- Falta o dono confirmar no Windows.
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

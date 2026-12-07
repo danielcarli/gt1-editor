@@ -31,6 +31,7 @@ Item {
             color: "#111111"; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 18; font.letterSpacing: 3.6
         }
         Canvas {
+            renderStrategy: Canvas.Threaded // drawn off the UI thread
             x: 18; y: 52; width: parent.width - 36; height: parent.height - 70
             property var deps: [rev.time, rev.preDelay, rev.tone, rev.level]
             onDepsChanged: requestPaint()

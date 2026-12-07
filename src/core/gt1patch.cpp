@@ -40,38 +40,43 @@ static std::optional<Patch> basePatch() {
     return Patch::fromMemory(file.readAll());
 }
 
+// Built once: the editor asks for it per parameter (default values), and
+// building it walks every block and parameter.
 Patch Patch::initial() {
-    static const std::optional<Patch> base = basePatch();
-    Patch p = base ? *base : blank();
-    p.m_chain = DefaultChain;
-    for (const auto &b : BlockTable::instance().blocks())
-        if (!b.onKey.isEmpty())
-            p.setRaw(b.onKey, 0);
+    static const Patch built = [] {
+        const std::optional<Patch> base = basePatch();
+        Patch p = base ? *base : blank();
+        p.m_chain = DefaultChain;
+        for (const auto &b : BlockTable::instance().blocks())
+            if (!b.onKey.isEmpty())
+                p.setRaw(b.onKey, 0);
 
-    // A usable clean sound to start from.
-    const auto set = [&p](const char *key, double display) {
-        if (const Param *param = ParamTable::instance().find(key))
-            p.setRaw(key, param->rawForDisplay(display));
-    };
-    p.setOn("preamp", true);
-    p.setOn("ns", true);
-    p.setTypeName("preamp", "Clean Twin");
-    set("preamp_a_gain", 30);
-    set("preamp_a_bass", 50);
-    set("preamp_a_middle", 50);
-    set("preamp_a_treble", 55);
-    set("preamp_a_presence", 40);
-    set("preamp_a_level", 50);
-    p.setRaw("preamp_a_sp_type", 1); // ORIGINAL
-    set("ns1_threshold", 25);
-    set("ns1_release", 30);
-    set("delay_delay_time", 350);
-    set("delay_f_back", 25);
-    set("delay_effect_level", 30);
-    set("reverb_time", 1.8);
-    set("reverb_effect_level", 25);
-    p.setName("NEW PATCH");
-    return p;
+        // A usable clean sound to start from.
+        const auto set = [&p](const char *key, double display) {
+            if (const Param *param = ParamTable::instance().find(key))
+                p.setRaw(key, param->rawForDisplay(display));
+        };
+        p.setOn("preamp", true);
+        p.setOn("ns", true);
+        p.setTypeName("preamp", "Clean Twin");
+        set("preamp_a_gain", 30);
+        set("preamp_a_bass", 50);
+        set("preamp_a_middle", 50);
+        set("preamp_a_treble", 55);
+        set("preamp_a_presence", 40);
+        set("preamp_a_level", 50);
+        p.setRaw("preamp_a_sp_type", 1); // ORIGINAL
+        set("ns1_threshold", 25);
+        set("ns1_release", 30);
+        set("delay_delay_time", 350);
+        set("delay_f_back", 25);
+        set("delay_effect_level", 30);
+        set("reverb_time", 1.8);
+        set("reverb_effect_level", 25);
+        p.setName("NEW PATCH");
+        return p;
+    }();
+    return built;
 }
 
 QString Patch::toDisplayAscii(const QString &text) {

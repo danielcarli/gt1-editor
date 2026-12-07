@@ -18,6 +18,7 @@ Item {
         width: parent.width; height: 204; radius: 18; color: "#121110"
         border.color: "#12ffffff"
         Canvas {
+            renderStrategy: Canvas.Threaded // drawn off the UI thread
             anchors.fill: parent; anchors.margins: 12
             property int rev: eq.source.revision
             onRevChanged: requestPaint()

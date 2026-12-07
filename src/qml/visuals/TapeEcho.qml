@@ -35,6 +35,7 @@ Item {
                     x: deck.width * modelData - 82; y: 28; width: 164; height: 164
                     Canvas {
                         id: reel
+                        renderStrategy: Canvas.Threaded // drawn off the UI thread
                         anchors.fill: parent
                         onPaint: {
                             const ctx = getContext("2d"); ctx.reset()
@@ -61,6 +62,7 @@ Item {
             }
             Canvas {
                 id: path
+                renderStrategy: Canvas.Threaded // drawn off the UI thread
                 anchors.fill: parent
                 property int fb: tape.feedback
                 property int t: tape.time

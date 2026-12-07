@@ -16,6 +16,7 @@ Rectangle {
 
     // Faint dot grid (HUD reference).
     Canvas {
+        renderStrategy: Canvas.Threaded // drawn off the UI thread
         anchors.fill: parent
         onPaint: {
             const ctx = getContext("2d"); ctx.reset(); ctx.fillStyle = "#0dffffff"

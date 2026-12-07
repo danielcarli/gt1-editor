@@ -19,6 +19,7 @@ Item {
         id: plate
         width: 324; height: 324; radius: 18; color: "#1f1e1c"; border.color: "#10ffffff"
         Canvas {
+            renderStrategy: Canvas.Threaded // drawn off the UI thread
             anchors.fill: parent; anchors.margins: 22
             property var deps: [gate.threshold, gate.release]
             onDepsChanged: requestPaint()

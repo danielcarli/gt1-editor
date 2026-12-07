@@ -6,6 +6,7 @@
 - [ ] Empacotar a v0.3 com `bin/install`
 - [ ] Publicar a v0.3.0: `git tag v0.3.0 && git push origin v0.3.0` (o CI cria a Release com instalador, .deb, .rpm, .dmg); só depois do teste de gravação
 - [ ] Publicar no AUR com a conta do dono (passos em `packaging/aur/README.md`; precisa da tag v0.3.0)
+- [ ] Confirmar no Windows que a janela não trava mais ao abrir (Canvas em thread própria, popups de ajuda sob demanda)
 
 ## Perguntas em aberto
 

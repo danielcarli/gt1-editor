@@ -55,6 +55,7 @@ Item {
 
         // Tweed weave: diagonal stripes.
         Canvas {
+            renderStrategy: Canvas.Threaded // drawn off the UI thread
             anchors.fill: parent
             visible: amp.skin === "tweed"
             onPaint: {
@@ -71,6 +72,7 @@ Item {
             border.color: amp.s.pipe; border.width: 3
             clip: true
             Canvas {
+                renderStrategy: Canvas.Threaded // drawn off the UI thread
                 anchors.fill: parent; anchors.margins: 4
                 property color dot: amp.s.dot
                 onDotChanged: requestPaint()

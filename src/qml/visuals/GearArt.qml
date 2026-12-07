@@ -7,6 +7,7 @@ import QtQuick
 // scaled to fit.
 Canvas {
     id: art
+    renderStrategy: Canvas.Threaded // drawn off the UI thread
     property var spec: ({})
     property string caption: ""   // short text on the label plate (type name)
     property int speakers: 0       // cabinets: cones to draw (from "4x12")

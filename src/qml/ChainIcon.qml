@@ -3,6 +3,7 @@ import QtQuick
 // Monochrome tile icons on a 44x44 grid (OP-1 display reference).
 Canvas {
     id: icon
+    renderStrategy: Canvas.Threaded // drawn off the UI thread
     property string blockId
     property color ink: "#121212"
     width: 38; height: 38

@@ -31,6 +31,7 @@ Item {
         gradient: Gradient { GradientStop { position: 0; color: Qt.lighter(stomp.bodyColor, 1.06) } GradientStop { position: 1; color: Qt.darker(stomp.bodyColor, 1.06) } }
 
         Canvas {
+            renderStrategy: Canvas.Threaded // drawn off the UI thread
             anchors.fill: parent
             onPaint: {
                 const ctx = getContext("2d"); ctx.reset()
