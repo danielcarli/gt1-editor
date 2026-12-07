@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QStringList>
+#include <QVariant>
 
 // The owner's set list: suggested presets (by id) in the order they go into
 // the GT-1's user patches. At most 99, one per user slot (U01-U99). Kept in a
