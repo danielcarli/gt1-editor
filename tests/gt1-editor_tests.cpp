@@ -561,6 +561,30 @@ private slots:
         QVERIFY(onlyEditorMode(gt1.dt1));
     }
 
+    void aLateNumberIsNotASwitch() {
+        FakeGt1 gt1(u01());
+        gt1.current = 21;
+        gt1.temp = gt1.user[21];
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        device.start();
+        QTRY_COMPARE_WITH_TIMEOUT(device.patchSlot(), QString("U22"), 10000);
+        QSignalSpy selected(&device, &Gt1Device::patchSelected);
+
+        // The answer to a number read that timed out arrives late.
+        midi.push(encodeDT1(gt1::target(), gt1::CurrentPatchNumber, QByteArray::fromHex("0015")));
+        QTest::qWait(300);
+        QCOMPARE(selected.size(), 0);
+
+        // A different number, sent by the unit, is a switch.
+        gt1.current = 4;
+        gt1.temp = gt1.user[4];
+        midi.push(encodeDT1(gt1::target(), gt1::CurrentPatchNumber, QByteArray::fromHex("0004")));
+        QTRY_COMPARE_WITH_TIMEOUT(selected.size(), 1, 5000);
+        QCOMPARE(device.patchName(), QString("SLOT 5"));
+        QCOMPARE(device.patchSlot(), QString("U05"));
+    }
+
     void writingIsNotASwitchOfPatch() {
         QTemporaryDir dir;
         FakeGt1 gt1(u01());

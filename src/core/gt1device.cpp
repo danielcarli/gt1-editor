@@ -503,7 +503,18 @@ void Gt1Device::onMessage(const QByteArray &message) {
         readPatchName(false);
         return;
     }
-    if (const auto m = parse(message, gt1::ModelId); m && m->command == CmdDT1 && m->address == Address{0x00, 0x01, 0x00, 0x00}) {
+    if (const auto m = parse(message, gt1::ModelId); m && m->command == CmdDT1 && m->address == gt1::CurrentPatchNumber) {
+        // It is also the late answer to a number read that timed out: only a
+        // number other than the one known is a switch. With none known yet,
+        // keep it; the name poll notices a real switch within a second.
+        const int number = m->payload.size() == 2 ? quint8(m->payload[0]) * 128 + quint8(m->payload[1]) : -1;
+        if (number < 0 || number == m_patchNumber)
+            return;
+        const bool known = m_patchNumber >= 0;
+        m_patchNumber = number;
+        emit changed();
+        if (!known)
+            return;
         m_selectPending = !m_writing && !m_selecting;
         readPatchName(false);
     }
