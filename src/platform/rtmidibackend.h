@@ -16,6 +16,9 @@ public:
     QList<MidiPortInfo> listPorts() override;
     std::unique_ptr<MidiConnection> open(const MidiPortInfo &port) override;
 
+    // The name an input and an output of the same device share.
+    static QString pairKey(const QString &name);
+
 private:
     // Kept open only to enumerate ports.
     std::unique_ptr<RtMidiIn> m_probeIn;

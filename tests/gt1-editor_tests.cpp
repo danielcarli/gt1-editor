@@ -19,6 +19,7 @@
 #include "core/gt1patch.h"
 #include "core/gt1protocol.h"
 #include "core/midisummary.h"
+#include "platform/rtmidibackend.h"
 #include "core/rolandsysex.h"
 #include "fakemidi.h"
 
@@ -870,6 +871,17 @@ private slots:
             QJsonDocument::fromJson(file.readAll(), &error);
             QCOMPARE(error.error, QJsonParseError::NoError);
         }
+    }
+
+    void pairsTheInputAndOutputOfAPort() {
+        // Windows numbers the input and output lists separately.
+        QCOMPARE(RtMidiBackend::pairKey("GT-1 0"), RtMidiBackend::pairKey("GT-1 1"));
+        QCOMPARE(RtMidiBackend::pairKey("GT-1 0"), QString("GT-1"));
+        // ALSA appends client:port.
+        QCOMPARE(RtMidiBackend::pairKey("GT-1:GT-1 MIDI 1 24:0"), RtMidiBackend::pairKey("GT-1:GT-1 MIDI 1 24:1"));
+        // macOS adds nothing.
+        QCOMPARE(RtMidiBackend::pairKey("GT-1"), QString("GT-1"));
+        QVERIFY(RtMidiBackend::pairKey("GT-1 0") != RtMidiBackend::pairKey("Microsoft GS Wavetable Synth 0"));
     }
 
     void updaterComparesVersions() {

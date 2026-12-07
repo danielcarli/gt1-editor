@@ -13,12 +13,19 @@ QString nameOf(const std::string &name) {
     return QString::fromStdString(name).trimmed();
 }
 
-// ALSA appends the client:port numbers ("GT-1:GT-1 MIDI 1 24:0"); they differ
-// between the input and output listing, so pair ports by name without them.
-QString pairKey(const QString &name) {
-    static const QRegularExpression suffix(QStringLiteral("\\s+\\d+:\\d+$"));
-    return QString(name).remove(suffix);
+} // namespace
+
+// The listings add numbers to the names, and they differ between the input
+// and the output of the same device, so ports are paired by name without them:
+// ALSA appends client:port ("GT-1:GT-1 MIDI 1 24:0"), Windows (WinMM) appends
+// the port's index ("GT-1 0" in, "GT-1 1" out, after the GS Wavetable Synth).
+QString RtMidiBackend::pairKey(const QString &name) {
+    static const QRegularExpression alsa(QStringLiteral("\\s+\\d+:\\d+$"));
+    static const QRegularExpression index(QStringLiteral("\\s+\\d+$"));
+    return QString(name).remove(alsa).remove(index);
 }
+
+namespace {
 
 class RtMidiConnection : public MidiConnection {
 public:
