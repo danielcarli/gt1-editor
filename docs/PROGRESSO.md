@@ -176,6 +176,8 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - No Windows o editor ficava em "Procurando a GT-1" mesmo com o driver instalado. O RtMidi (WinMM) acrescenta o índice ao nome da porta, e entrada e saída têm índices diferentes ("GT-1 0" e "GT-1 1", porque a saída 0 é o GS Wavetable Synth); o pareamento por nome falhava. `RtMidiBackend::pairKey` agora tira também esse número final. Teste `pairsTheInputAndOutputOfAPort`. Falta o dono confirmar na GT-1 real com Windows 11.
 - Driver no Windows 11: o `RDWM1178.sys` antigo é bloqueado pela Integridade da memória; o driver GT-1 Ver.1.0.1 (Windows 10/11) do site da BOSS instalou sem aviso na máquina do dono.
 - CI: a saída dos testes no Windows agora aparece no log (`-o results.txt,txt` + `type`).
+- Resposta atrasada do número do patch (leitura que estourou o tempo) não conta mais como troca: só um número diferente do conhecido. Teste `aLateNumberIsNotASwitch`.
+- Versão 0.3.3.
 
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
