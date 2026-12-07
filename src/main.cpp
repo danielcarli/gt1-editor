@@ -55,7 +55,7 @@ int main(int argc, char *argv[]) {
     QCommandLineOption tabOption("tab", "Tab to show for --screenshot: editor, presets, setlist, help, credits.", "tab");
     QCommandLineOption languageOption("language", "Interface language (en, pt-BR, fr, de, es, it) instead of the system's.", "code");
     QCommandLineOption offlineOption("offline", "Do not look for the GT-1 (reproducible screenshots).");
-    QCommandLineOption setListOption("setlist", "Set list for --screenshot: comma-separated preset ids (not saved).", "ids");
+    QCommandLineOption setListOption("setlist", "Set list for --screenshot: comma-separated preset ids, or custom:NAME for a kept slot (not saved).", "ids");
     QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, setlist, filter:<country>,<genre family>, help:<category>,<type>, update, pedalswitch, restore:<backup.bin>.", "dialog");
     cli.addOptions({shotOption, sizeOption, selectOption, tabOption, setListOption, dialogOption, offlineOption, languageOption});
     cli.process(app);
@@ -113,7 +113,7 @@ int main(int argc, char *argv[]) {
     // Screenshots show a given list and never touch the saved one.
     SetList setList(cli.isSet(setListOption) ? QString() : SetList::defaultFile());
     for (const QString &id : cli.value(setListOption).split(',', Qt::SkipEmptyParts))
-        setList.add(id);
+        SetList::isCustom(id) ? setList.addCustom(SetList::customName(id)) : setList.add(id);
     library.setLanguage(translator.language());
     QObject::connect(&translator, &Translator::changed, &library, [&] { library.setLanguage(translator.language()); });
 

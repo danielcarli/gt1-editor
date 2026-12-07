@@ -738,6 +738,67 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT(!gt1.editorMode, 3000);
     }
 
+    void skipsTheCustomSlotsOfASetList() {
+        QTemporaryDir dir;
+        FakeGt1 gt1(u01());
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        PatchModel model;
+        PedalSlots pedal(&device, &model);
+        pedal.setBackupFolder(dir.path());
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(pedal.available(), 20000);
+        const auto recipe = [](const QString &name) {
+            return QVariantMap{{"patchName", name}, {"chain", QVariantList{QVariantMap{{"block", "preamp"}, {"type", "Tweed"}}}}};
+        };
+        QVERIFY(!pedal.writeRecipes(0, {QVariantMap(), QVariantMap()})); // nothing to write
+        QSignalSpy finished(&pedal, &PedalSlots::batchFinished);
+        // U01 custom, U02 written, U03-U04 custom, U05 written, U06 custom.
+        QVERIFY(pedal.writeRecipes(0, {QVariantMap(), recipe("TWO"), QVariantMap(), QVariantMap(), recipe("FIVE"), QVariantMap()}));
+        QTRY_COMPARE_WITH_TIMEOUT(finished.size(), 1, 20000);
+        QVERIFY2(finished.first().at(0).toBool(), qPrintable(pedal.status()));
+        QCOMPARE(finished.first().at(1).toInt(), 6);
+        QCOMPARE(gt1::Patch::fromMemory(gt1.user[1])->name(), QString("TWO"));
+        QCOMPARE(gt1::Patch::fromMemory(gt1.user[4])->name(), QString("FIVE"));
+        for (int i : {0, 2, 3, 5})
+            QCOMPARE(gt1::Patch::fromMemory(gt1.user[i])->name(), QString("SLOT %1").arg(i + 1));
+        QCOMPARE(QDir(dir.path()).entryList(QDir::Files).size(), 4); // backups of the two written
+    }
+
+    void readsTheSetListFromTheUnit() {
+        SetList list;
+        list.add("old");
+        const QVariantList presets{
+            QVariantMap{{"id", "paranoid"}, {"patchName", "PARANOID"}},
+            QVariantMap{{"id", "cafe"}, {"patchName", "Café Society"}},
+            QVariantMap{{"id", "unused"}, {"patchName", "NOT ON IT"}},
+        };
+        QStringList names{"PARANOID", "MY OWN TONE", "CAFE SOCIETY", "PARANOID"};
+        for (int i = 4; i < 99; ++i)
+            names << QString("FACTORY %1").arg(i);
+        QCOMPARE(list.readFrom(names, presets), 2);
+        QCOMPARE(list.count(), 99);
+        QCOMPARE(list.firstSlot(), 0);
+        QCOMPARE(list.ids().at(0), QString("paranoid"));
+        QCOMPARE(list.ids().at(1), QString("custom:MY OWN TONE"));
+        QCOMPARE(list.ids().at(2), QString("cafe")); // accents and case as the unit shows them
+        QCOMPARE(list.ids().at(3), QString("custom:PARANOID")); // a preset is listed once
+        QVERIFY(SetList::isCustom(list.ids().at(1)));
+        QCOMPARE(SetList::customName(list.ids().at(1)), QString("MY OWN TONE"));
+        QCOMPARE(list.presetCount(), 2);
+        QVERIFY(!list.contains("old"));
+
+        // A new song takes the first custom slot after the last preset (U04),
+        // so the list keeps its 99 slots.
+        QVERIFY(list.add("unused"));
+        QCOMPARE(list.count(), 99);
+        QCOMPARE(list.ids().at(3), QString("unused"));
+        QVERIFY(!list.add("custom:X"));
+        list.removeAt(1);
+        QCOMPARE(list.count(), 98);
+        QCOMPARE(list.ids().at(1), QString("cafe"));
+    }
+
     void stopsASetListWhenAWriteFails() {
         QTemporaryDir dir;
         FakeGt1 gt1(u01());

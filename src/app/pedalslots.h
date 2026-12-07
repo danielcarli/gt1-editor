@@ -89,6 +89,7 @@ private:
     // False when it could not start (busy, not connected, bad slot).
     bool store(int index, std::function<QByteArray(const QByteArray &current)> memoryFor);
     void writeNextRecipe();
+    void finishBatch(bool success);
     void onWritten(int index, bool ok);
 
     Gt1Device *m_device;

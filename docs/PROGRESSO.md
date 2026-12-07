@@ -179,6 +179,12 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - Resposta atrasada do número do patch (leitura que estourou o tempo) não conta mais como troca: só um número diferente do conhecido. Teste `aLateNumberIsNotASwitch`.
 - Versão 0.3.3.
 
+### 2026-12-07 (repertório lido da GT-1)
+- Em um computador sem repertório (outro computador, instalação nova), o editor monta o repertório sozinho na primeira vez que lê os nomes da GT-1: U01 a U99. Nome igual ao `patchName` de um preset (comparado como a pedaleira mostra: ASCII, sem caixa) vira o preset, com o rótulo "gt1-editor preset"; os outros viram "Custom". Com repertório já montado, nada muda sozinho: o botão "Ler da GT-1" substitui depois de confirmar. Nada é gravado na pedaleira.
+- Entrada Custom (`custom:<nome>` em `SetList`) = slot que fica como está: `PedalSlots::writeRecipes` aceita receita vazia e pula o slot (sem backup, sem gravar). Música nova entra no primeiro Custom depois do último preset, para a lista continuar com 99. "×" remove pela posição (`removeAt`).
+- Cada preset mostra "já está na GT-1" quando o slot tem o mesmo nome. Testes `readsTheSetListFromTheUnit` e `skipsTheCustomSlotsOfASetList`. `--setlist` aceita `custom:NOME`.
+- Falta: o dono confirmar na GT-1 real (abrir com repertório vazio).
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

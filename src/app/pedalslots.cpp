@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "pedalslots.h"
 
+#include <algorithm>
+
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
@@ -219,8 +221,16 @@ bool PedalSlots::writeRecipes(int firstIndex, const QVariantList &recipes) {
         || firstIndex + recipes.size() > gt1::UserPatchCount)
         return false;
     m_batch.clear();
-    for (const QVariant &r : recipes)
+    // An empty recipe keeps that slot as it is (a custom patch in the set list).
+    bool any = false;
+    for (const QVariant &r : recipes) {
         m_batch.append(QJsonObject::fromVariantMap(r.toMap()));
+        any = any || !m_batch.last().isEmpty();
+    }
+    if (!any) {
+        m_batch.clear();
+        return false;
+    }
     m_batchFirst = firstIndex;
     m_batchTotal = int(m_batch.size());
     m_batchDone = 0;
@@ -236,6 +246,15 @@ void PedalSlots::cancelBatch() {
 }
 
 void PedalSlots::writeNextRecipe() {
+    // Slots kept as they are count as done.
+    while (!m_batch.isEmpty() && m_batch.first().isEmpty()) {
+        m_batch.removeFirst();
+        ++m_batchDone;
+    }
+    if (m_batch.isEmpty()) {
+        finishBatch(true);
+        return;
+    }
     const QJsonObject recipe = m_batch.takeFirst();
     const int index = m_batchFirst + m_batchDone;
     const bool started = store(index, [recipe](const QByteArray &current) {
@@ -248,38 +267,40 @@ void PedalSlots::writeNextRecipe() {
     }
 }
 
+void PedalSlots::finishBatch(bool success) {
+    const int done = m_batchDone;
+    const QString range = done ? QStringLiteral("%1–%2").arg(label(m_batchFirst), label(m_batchFirst + done - 1)) : QString();
+    m_batch.clear();
+    m_batchTotal = 0;
+    m_adjusted = m_batchAdjusted;
+    if (success)
+        setStatus(tr("Set list saved to %1 and checked").arg(range), false);
+    else if (!m_failed)
+        setStatus(done ? tr("Stopped after %1").arg(range) : tr("Stopped; nothing was written"), false);
+    else
+        emit statusChanged();
+    emit slotsChanged();
+    emit batchFinished(success, done);
+}
+
 // Runs after store() reported, so the next slot starts on a free device.
 void PedalSlots::onWritten(int index, bool ok) {
     if (m_batchTotal == 0 || index != m_batchFirst + m_batchDone)
         return;
-    const auto finish = [this](bool success) {
-        const int done = m_batchDone;
-        const QString range = done ? QStringLiteral("%1–%2").arg(label(m_batchFirst), label(m_batchFirst + done - 1)) : QString();
-        m_batch.clear();
-        m_batchTotal = 0;
-        m_adjusted = m_batchAdjusted;
-        if (success)
-            setStatus(tr("Set list saved to %1 and checked").arg(range), false);
-        else if (!m_failed)
-            setStatus(done ? tr("Stopped after %1").arg(range) : tr("Stopped; nothing was written"), false);
-        else
-            emit statusChanged();
-        emit slotsChanged();
-        emit batchFinished(success, done);
-    };
     if (!ok) {
-        finish(false);
+        finishBatch(false);
         return;
     }
     ++m_batchDone;
     for (const QString &a : m_adjusted)
         m_batchAdjusted << label(index) + QStringLiteral(" ") + a;
-    if (m_batch.isEmpty()) {
-        finish(true);
+    if (std::all_of(m_batch.cbegin(), m_batch.cend(), [](const QJsonObject &r) { return r.isEmpty(); })) {
+        m_batchDone += int(m_batch.size());
+        finishBatch(true);
         return;
     }
     if (m_batchCancel) {
-        finish(false);
+        finishBatch(false);
         return;
     }
     emit statusChanged();

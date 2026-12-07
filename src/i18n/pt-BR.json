@@ -192,7 +192,6 @@
   "Add to set list": "Pôr no repertório",
   "Backups go to %1. Restore any slot with \"Restore a backup…\" in the editor.": "Os backups ficam em %1. Para voltar um slot, use \"Restaurar um backup…\" no editor.",
   "Connect the GT-1 to write the set list. You can build and order it now.": "Conecte a GT-1 para gravar o repertório. Você já pode montar e ordenar.",
-  "Empty. Add songs from the list on the right: they go into the GT-1 in this order, one per user slot.": "Vazio. Inclua músicas da lista à direita: elas vão para a GT-1 nesta ordem, uma por slot de usuário.",
   "I understand that these slots will be replaced.": "Entendo que esses slots serão substituídos.",
   "In set list · %1": "No repertório · %1",
   "Set list": "Repertório",
@@ -304,5 +303,16 @@
   "License": "Licença",
   "Free software under the GNU GPL 3.0 or later. An independent, unofficial project, not affiliated with BOSS or Roland. BOSS and GT-1 are trademarks of Roland Corporation.": "Software livre sob a GNU GPL 3.0 ou posterior. Projeto independente e não oficial, sem ligação com a BOSS ou a Roland. BOSS e GT-1 são marcas da Roland Corporation.",
   "Source code on GitHub": "Código-fonte no GitHub",
-  "Loading…": "Carregando…"
+  "Loading…": "Carregando…",
+  "Custom": "Custom",
+  "gt1-editor preset": "gt1-editor preset",
+  "Read from the GT-1": "Ler da GT-1",
+  "Kept as it is on the GT-1": "Fica como está na GT-1",
+  "on the GT-1": "já está na GT-1",
+  "Custom slots stay as they are.": "Os slots Custom ficam como estão.",
+  "kept": "mantido",
+  "Empty. Add songs from the list on the right: they go into the GT-1 in this order, one per user slot. Or read the patches already on the GT-1.": "Vazio. Adicione músicas da lista à direita: elas vão para a GT-1 nesta ordem, uma por slot de usuário. Ou leia os patches que já estão na GT-1.",
+  "Read the set list from the GT-1?": "Ler o repertório da GT-1?",
+  "The list here is replaced by the 99 patches on the GT-1, U01 to U99. Nothing is written to the pedal.": "A lista daqui é substituída pelos 99 patches da GT-1, de U01 a U99. Nada é gravado na pedaleira.",
+  "Set list read from the GT-1: %1 of the editor's presets, %2 custom.": "Repertório lido da GT-1: %1 presets do editor, %2 Custom."
 }

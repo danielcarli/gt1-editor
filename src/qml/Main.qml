@@ -20,6 +20,24 @@ ApplicationWindow {
     readonly property bool narrow: width < 960
     readonly property bool short_: height < 800
     property bool helpVisible: false
+    // The set list from the patches on the GT-1. On a computer with no set
+    // list yet (another computer, a new install), this happens by itself the
+    // first time the patch names are read.
+    function readSetListFromUnit() {
+        const matched = setList.readFrom(device.userNames, library.presets)
+        win.setListNotice = qsTr("Set list read from the GT-1: %1 of the editor's presets, %2 custom.").arg(matched).arg(setList.count - matched)
+    }
+    property string setListNotice: ""
+    property bool setListChecked: false
+    Connections {
+        target: pedal
+        function onSlotsChanged() {
+            if (win.setListChecked || !pedal.available || screenshotMode) return
+            win.setListChecked = true
+            if (setList.count === 0) win.readSetListFromUnit()
+        }
+    }
+
     // How many pages may be built in the background (see PageLoader).
     property int warmed: 0
     Timer { id: warmStart; interval: 600; onTriggered: win.warmed = 1 }

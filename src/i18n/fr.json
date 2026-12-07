@@ -192,7 +192,6 @@
   "Add to set list": "Ajouter à la setlist",
   "Backups go to %1. Restore any slot with \"Restore a backup…\" in the editor.": "Les sauvegardes vont dans %1. Restaurez un emplacement avec « Restaurer une sauvegarde… » dans l’éditeur.",
   "Connect the GT-1 to write the set list. You can build and order it now.": "Branchez la GT-1 pour écrire la setlist. Vous pouvez déjà la composer et l’ordonner.",
-  "Empty. Add songs from the list on the right: they go into the GT-1 in this order, one per user slot.": "Vide. Ajoutez des morceaux depuis la liste à droite : ils vont dans la GT-1 dans cet ordre, un par emplacement.",
   "I understand that these slots will be replaced.": "Je comprends que ces emplacements seront remplacés.",
   "In set list · %1": "Dans la setlist · %1",
   "Set list": "Setlist",
@@ -304,5 +303,16 @@
   "License": "Licence",
   "Free software under the GNU GPL 3.0 or later. An independent, unofficial project, not affiliated with BOSS or Roland. BOSS and GT-1 are trademarks of Roland Corporation.": "Logiciel libre sous GNU GPL 3.0 ou ultérieure. Projet indépendant et non officiel, sans lien avec BOSS ni Roland. BOSS et GT-1 sont des marques de Roland Corporation.",
   "Source code on GitHub": "Code source sur GitHub",
-  "Loading…": "Chargement…"
+  "Loading…": "Chargement…",
+  "Custom": "Custom",
+  "gt1-editor preset": "gt1-editor preset",
+  "Read from the GT-1": "Lire depuis la GT-1",
+  "Kept as it is on the GT-1": "Reste tel quel sur la GT-1",
+  "on the GT-1": "déjà sur la GT-1",
+  "Custom slots stay as they are.": "Les emplacements Custom restent tels quels.",
+  "kept": "conservé",
+  "Empty. Add songs from the list on the right: they go into the GT-1 in this order, one per user slot. Or read the patches already on the GT-1.": "Vide. Ajoutez des morceaux depuis la liste de droite : ils vont dans la GT-1 dans cet ordre, un par emplacement utilisateur. Ou lisez les patches déjà présents dans la GT-1.",
+  "Read the set list from the GT-1?": "Lire la liste depuis la GT-1 ?",
+  "The list here is replaced by the 99 patches on the GT-1, U01 to U99. Nothing is written to the pedal.": "La liste d'ici est remplacée par les 99 patches de la GT-1, de U01 à U99. Rien n'est écrit dans le pédalier.",
+  "Set list read from the GT-1: %1 of the editor's presets, %2 custom.": "Liste lue depuis la GT-1 : %1 presets de l'éditeur, %2 Custom."
 }

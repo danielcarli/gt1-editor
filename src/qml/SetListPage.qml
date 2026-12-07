@@ -18,7 +18,11 @@ Item {
         for (const p of all) map[p.id] = p
         return map
     }
-    readonly property var entries: setList.ids.map(id => page.byId[id]).filter(p => !!p)
+    // Presets, and slots kept as they are on the GT-1 (custom patches).
+    readonly property var entries: setList.ids.map(id => setList.isCustom(id)
+        ? ({ id: id, custom: true, patchName: setList.customName(id) })
+        : page.byId[id]).filter(p => !!p)
+    readonly property int toWrite: entries.filter(e => !e.custom).length
     readonly property var regions: [["", qsTr("All")], ["world", qsTr("International")], ["br", qsTr("Brazil")], ["fr", qsTr("France")], ["de", qsTr("Germany")], ["es", qsTr("Spain")], ["it", qsTr("Italy")]]
     readonly property var choices: all.filter(p => {
         if (region && p.region !== region) return false
@@ -30,6 +34,26 @@ Item {
 
     // Opens the write confirmation (also used by --dialog setlist).
     function openWrite() { writeList.begin() }
+    // Builds the list from the patches on the GT-1, asking first if that
+    // replaces a list made here.
+    function readFromUnit() {
+        if (setList.count > 0) readConfirm.open()
+        else win.readSetListFromUnit()
+    }
+
+    // The tag on each entry: one of the editor's presets, or another patch.
+    component Tag: Rectangle {
+        property bool custom: false
+        implicitWidth: tagText.implicitWidth + 14; implicitHeight: 18; radius: 9
+        color: custom ? "transparent" : "#2a" + theme.accent.toString().slice(1)
+        border.color: custom ? Pal.line : "transparent"
+        Text {
+            id: tagText; anchors.centerIn: parent
+            text: parent.custom ? qsTr("Custom") : qsTr("gt1-editor preset")
+            color: parent.custom ? Pal.muted : Qt.lighter(theme.accent, 1.3)
+            font.family: Pal.ui; font.pixelSize: 10; font.weight: Font.DemiBold
+        }
+    }
 
     function slotName(position) {
         const s = pedal.userSlots[setList.firstSlot + position]
@@ -88,11 +112,12 @@ Item {
                     }
                     Pill { label: "+"; enabled: !page.working && setList.firstSlot < setList.capacity - 1; onClicked: setList.firstSlot = setList.firstSlot + 1 }
                 }
+                Pill { label: qsTr("Read from the GT-1"); enabled: page.connected && !page.working; onClicked: page.readFromUnit() }
                 Pill { label: qsTr("Clear"); enabled: !page.working && setList.count > 0; onClicked: setList.clear() }
                 Pill {
                     primary: true
                     label: qsTr("Write to the GT-1")
-                    enabled: page.connected && !pedal.busy && !page.working && page.entries.length > 0
+                    enabled: page.connected && !pedal.busy && !page.working && page.toWrite > 0
                     onClicked: writeList.begin()
                 }
             }
@@ -103,6 +128,12 @@ Item {
                 color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12
             }
 
+            Text {
+                Layout.fillWidth: true; wrapMode: Text.WordWrap
+                visible: win.setListNotice !== ""
+                text: win.setListNotice
+                color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12
+            }
             ListView {
                 id: list
                 Layout.fillWidth: true
@@ -152,19 +183,36 @@ Item {
                         width: 46; height: 26; radius: 6; color: "#1d1c1a"
                         Text { anchors.centerIn: parent; text: setList.slotLabel(row.index); color: "#9fe0a0"; font.family: Pal.mono; font.pixelSize: 12 }
                     }
+                    readonly property bool custom: !!modelData.custom
+                    // Already in its slot: writing would change nothing visible.
+                    readonly property bool inPlace: !custom && replaced !== "" && patch.displayName(modelData.patchName).trim().toUpperCase() === replaced.trim().toUpperCase()
                     Column {
                         x: 90; anchors.verticalCenter: parent.verticalCenter
-                        width: parent.width - 90 - 230
-                        Text { width: parent.width; elide: Text.ElideRight; text: row.modelData.song; color: Pal.text; font.family: Pal.ui; font.weight: Font.DemiBold; font.pixelSize: 14 }
-                        Text { width: parent.width; elide: Text.ElideRight; text: row.modelData.artist + "  ·  " + row.modelData.patchName; color: Pal.muted; font.family: Pal.ui; font.pixelSize: 11 }
+                        width: parent.width - 90 - 250
+                        spacing: 1
+                        Row {
+                            width: parent.width; spacing: 8
+                            Text {
+                                width: Math.min(implicitWidth, parent.width - rowTag.width - 8); elide: Text.ElideRight
+                                // A custom slot shows what the GT-1 holds there now.
+                                text: row.custom ? (page.connected && row.replaced ? row.replaced : row.modelData.patchName) || "—" : row.modelData.song
+                                color: Pal.text; font.family: row.custom ? Pal.mono : Pal.ui; font.weight: Font.DemiBold; font.pixelSize: 14
+                            }
+                            Tag { id: rowTag; custom: row.custom; anchors.verticalCenter: parent.verticalCenter }
+                        }
+                        Text {
+                            width: parent.width; elide: Text.ElideRight
+                            text: row.custom ? qsTr("Kept as it is on the GT-1") : row.modelData.artist + "  ·  " + row.modelData.patchName
+                            color: Pal.muted; font.family: Pal.ui; font.pixelSize: 11
+                        }
                     }
                     // What is in that slot now and will be replaced.
                     Text {
                         anchors.right: buttons.left; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter
-                        width: 120; elide: Text.ElideRight; horizontalAlignment: Text.AlignRight
-                        visible: page.connected
-                        text: row.replaced ? qsTr("replaces %1").arg(row.replaced) : ""
-                        color: Pal.faint; font.family: Pal.ui; font.pixelSize: 11
+                        width: 140; elide: Text.ElideRight; horizontalAlignment: Text.AlignRight
+                        visible: page.connected && !row.custom
+                        text: row.inPlace ? qsTr("on the GT-1") : row.replaced ? qsTr("replaces %1").arg(row.replaced) : ""
+                        color: row.inPlace ? "#7fbf86" : Pal.faint; font.family: Pal.ui; font.pixelSize: 11
                     }
                     Row {
                         id: buttons
@@ -181,7 +229,7 @@ Item {
                                 HoverHandler { id: btnHover; cursorShape: parent.ok ? Qt.PointingHandCursor : Qt.ArrowCursor }
                                 TapHandler {
                                     enabled: parent.ok
-                                    onTapped: modelData[1] === 0 ? setList.remove(row.modelData.id) : setList.move(row.index, row.index + modelData[1])
+                                    onTapped: modelData[1] === 0 ? setList.removeAt(row.index) : setList.move(row.index, row.index + modelData[1])
                                 }
                             }
                         }
@@ -191,7 +239,7 @@ Item {
                     anchors.centerIn: parent; width: parent.width * 0.7
                     horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
                     visible: page.entries.length === 0
-                    text: qsTr("Empty. Add songs from the list on the right: they go into the GT-1 in this order, one per user slot.")
+                    text: qsTr("Empty. Add songs from the list on the right: they go into the GT-1 in this order, one per user slot. Or read the patches already on the GT-1.")
                     color: Pal.muted; font.family: Pal.ui; font.pixelSize: 14
                 }
             }
@@ -267,6 +315,40 @@ Item {
         }
     }
 
+    // ── Replacing this list with the GT-1's patches ─────────────
+    Popup {
+        id: readConfirm
+        modal: true
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(460, (Overlay.overlay ? Overlay.overlay.width : 500) - 40)
+        padding: 24
+        background: Rectangle { radius: 22; color: Pal.cream }
+        contentItem: Column {
+            spacing: 14
+            Text { width: parent.width; wrapMode: Text.WordWrap; text: qsTr("Read the set list from the GT-1?"); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 20 }
+            Text {
+                width: parent.width; wrapMode: Text.WordWrap
+                text: qsTr("The list here is replaced by the 99 patches on the GT-1, U01 to U99. Nothing is written to the pedal.")
+                color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 14
+            }
+            Row {
+                anchors.right: parent.right; spacing: 10
+                Rectangle {
+                    width: cancelText.implicitWidth + 32; height: 40; radius: 20; color: cancelHover.hovered ? "#14000000" : "transparent"; border.color: "#33000000"
+                    Text { id: cancelText; anchors.centerIn: parent; text: qsTr("Cancel"); color: Pal.ink; font.family: Pal.ui; font.pixelSize: 14; font.weight: Font.DemiBold }
+                    HoverHandler { id: cancelHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: readConfirm.close() }
+                }
+                Rectangle {
+                    width: readText.implicitWidth + 32; height: 40; radius: 20; color: "#1d1c1a"
+                    Text { id: readText; anchors.centerIn: parent; text: qsTr("Read from the GT-1"); color: Pal.cream; font.family: Pal.ui; font.pixelSize: 14; font.weight: Font.DemiBold }
+                    HoverHandler { cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: { readConfirm.close(); win.readSetListFromUnit() } }
+                }
+            }
+        }
+    }
+
     // ── Writing the whole list ───────────────────────────────────
     Popup {
         id: writeList
@@ -287,7 +369,8 @@ Item {
             open()
         }
         function start() {
-            if (pedal.writeRecipes(setList.firstSlot, page.entries))
+            // A custom slot goes as an empty recipe: kept as it is.
+            if (pedal.writeRecipes(setList.firstSlot, page.entries.map(e => e.custom ? ({}) : e)))
                 stage = "working"
         }
         Connections {
@@ -325,8 +408,9 @@ Item {
             Text {
                 Layout.fillWidth: true; wrapMode: Text.WordWrap
                 text: writeList.stage === "confirm"
-                      ? qsTr("%n user slots will be replaced, from %1 to %2. Each one is backed up before it is written.", "", page.entries.length)
+                      ? qsTr("%n user slots will be replaced, from %1 to %2. Each one is backed up before it is written.", "", page.toWrite)
                             .arg(setList.slotLabel(0)).arg(setList.slotLabel(Math.max(0, page.entries.length - 1)))
+                        + (page.toWrite < page.entries.length ? " " + qsTr("Custom slots stay as they are.") : "")
                       : writeList.stage === "working"
                       ? qsTr("Writing %1 of %2… Keep the GT-1 connected.").arg(Math.min(pedal.batchDone + 1, pedal.batchTotal)).arg(pedal.batchTotal)
                       : pedal.status
@@ -362,8 +446,10 @@ Item {
                     Text { x: 0; anchors.verticalCenter: parent.verticalCenter; text: setList.slotLabel(parent.index); color: Pal.inkMuted; font.family: Pal.mono; font.pixelSize: 12 }
                     Text {
                         x: 48; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 48 - 24; elide: Text.ElideRight
-                        text: (page.slotName(parent.index) || "—") + "  →  " + parent.modelData.patchName
-                        color: Pal.ink; font.family: Pal.mono; font.pixelSize: 12
+                        text: parent.modelData.custom
+                              ? (page.slotName(parent.index) || parent.modelData.patchName || "—") + "  ·  " + qsTr("kept")
+                              : (page.slotName(parent.index) || "—") + "  →  " + parent.modelData.patchName
+                        color: parent.modelData.custom ? Pal.inkMuted : Pal.ink; font.family: Pal.mono; font.pixelSize: 12
                     }
                     Text { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; visible: parent.written; text: "✓"; color: "#2f7d3a"; font.pixelSize: 14; font.weight: Font.Bold }
                 }
@@ -415,7 +501,7 @@ Item {
                     visible: writeList.stage === "confirm"
                     primary: true
                     enabled: writeList.understood && page.connected && !pedal.busy
-                    label: qsTr("Write %n slots", "", page.entries.length)
+                    label: qsTr("Write %n slots", "", page.toWrite)
                     onClicked: writeList.start()
                 }
             }
