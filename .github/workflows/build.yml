@@ -90,7 +90,12 @@ jobs:
           qmake ..\..\tests\gt1-editor_tests.pro
           nmake
           set QT_QPA_PLATFORM=offscreen
-          release\gt1-editor_tests.exe
+          rem Write the results to a file and print it: the console output
+          rem of the test program does not reach the log on Windows.
+          release\gt1-editor_tests.exe -o results.txt,txt
+          set RESULT=%ERRORLEVEL%
+          type results.txt
+          exit /b %RESULT%
 
       # ── App and packages ─────────────────────────────────
       - name: Build and package (Linux)
