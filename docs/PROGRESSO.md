@@ -192,6 +192,7 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - `HelpButton` montava o Popup com o GearCard inteiro para cada "?" (dezenas na janela, um por preset na lista) mesmo sem ser aberto; agora monta na primeira vez que o mouse passa ou clica.
 - `Patch::initial()` era reconstruído a cada parâmetro (valor padrão em `PatchModel::paramInfo`); agora é montado uma vez.
 - Falta o dono confirmar no Windows.
+- Versão 0.3.5.
 
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.

@@ -2,7 +2,7 @@
 # AUR package: builds a tagged release against the system Qt.
 # To publish or update it: see packaging/aur/README.md.
 pkgname=gt1-editor
-pkgver=0.3.4
+pkgver=0.3.5
 pkgrel=1
 pkgdesc='Free, unofficial editor for the BOSS GT-1 multi-effects pedal'
 arch=('x86_64' 'aarch64')
