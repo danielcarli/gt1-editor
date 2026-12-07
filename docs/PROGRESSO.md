@@ -170,6 +170,7 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - Presets sugeridos, Repertório, Ajuda e Créditos travavam no primeiro clique porque a página era montada nesse momento. Agora (`PageLoader.qml`) elas são montadas em segundo plano, uma por vez, 0,6 s depois que a janela aparece, em pedaços entre quadros; se a aba for aberta antes, ela termina na hora. Em screenshots continua síncrono, para os ganchos de `--dialog`.
 - A Ajuda lia `library.gear` (conversão da lista inteira) umas 25 vezes ao abrir; agora lê uma vez. Pior pausa medida durante a montagem: 368 → ~200 ms (offscreen, software).
 - Créditos saíram da Ajuda e viraram a aba "Créditos" (`CreditsPage.qml`), ao lado de Ajuda; o link do rodapé abre essa aba.
+- Versão 0.3.2.
 
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
