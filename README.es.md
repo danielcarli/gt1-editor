@@ -67,7 +67,7 @@ El panel de la derecha muestra en grande el valor de la perilla que estás movie
 
 ### 2. Elegir el sonido de una canción
 
-En la pestaña **Presets sugeridos**, filtra por país y género, o busca por canción, artista o guitarrista.
+En la pestaña **Presets**, filtra por país y género, o busca por canción, artista o guitarrista.
 Cada preset muestra el equipo original, la cadena montada en la GT-1, un consejo para tocar y las fuentes. «Cargar en el editor» carga el sonido para que lo ajustes.
 
 ![Presets sugeridos](docs/screenshots/es/03-presets.png)
@@ -89,7 +89,14 @@ Cada posición se copia (`.tsl` y `.bin`) antes de grabarse y se vuelve a leer d
 
 ![Confirmación antes de grabar el repertorio](docs/screenshots/es/06-setlist-write.png)
 
-### 4. Entender cada ampli y efecto
+### 4. Guardar tus propios presets
+
+"Guardar en Mis presets…" (Ctrl+B) conserva el patch que estás editando, con todos los bloques y valores, con un nombre y notas tuyos. La pestaña **Mis presets** los lista, listos para abrir en el editor o entrar en el repertorio.
+"Importar…" y "Exportar…" leen y escriben archivos de BOSS TONE STUDIO (`.tsl`), con un patch o un live set entero por archivo.
+
+![Mis presets](docs/screenshots/es/08-my-presets.png)
+
+### 5. Entender cada ampli y efecto
 
 La pestaña **Ayuda** (F1) explica cada ampli y efecto de la GT-1 y muestra el equipo real en que se inspira cada uno, con el mismo dibujo que en el editor. El botón **?** de cada bloque muestra la misma explicación sin salir de la pantalla.
 
@@ -107,9 +114,16 @@ La pestaña **Ayuda** (F1) explica cada ampli y efecto de la GT-1 y muestra el e
 | `R` | Volver a leer el nombre del patch |
 | `M` | Mostrar/ocultar el monitor MIDI |
 | `Ctrl+N` `Ctrl+O` `Ctrl+S` | Nuevo, abrir, guardar preset |
+| `Ctrl+B` | Guardar en Mis presets |
+| `Ctrl+Tab` `Ctrl+Mayús+Tab` | Pestaña siguiente / anterior (también `Ctrl+AvPág` `Ctrl+RePág`) |
+| `Ctrl+1` … `Ctrl+9` | Ir a una pestaña (9: la última) |
+| `Tab` `Intro` | Control siguiente / accionarlo; las flechas recorren las listas |
+| `Alt+↑` `Alt+↓` `Supr` | Repertorio: mover o quitar la canción activa |
 | `F1` | Pestaña de ayuda (amplis y efectos) |
 | `?` | Lista de atajos |
 | `Q` | Salir |
+
+Todas las funciones se usan con el teclado, y los controles tienen nombres, estados y valores para lectores de pantalla.
 
 ## Para desarrolladores
 

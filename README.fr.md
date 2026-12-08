@@ -67,7 +67,7 @@ Le panneau de droite affiche en grand la valeur du potard que vous tournez, avec
 
 ### 2. Choisir le son d'un morceau
 
-Dans l'onglet **Presets suggérés**, filtrez par pays et par genre, ou cherchez par titre, artiste ou guitariste.
+Dans l'onglet **Presets**, filtrez par pays et par genre, ou cherchez par titre, artiste ou guitariste.
 Chaque preset montre le matériel d'origine, la chaîne montée sur la GT-1, un conseil de jeu et les sources. « Charger dans l'éditeur » charge le son pour que vous l'ajustiez.
 
 ![Presets suggérés](docs/screenshots/fr/03-presets.png)
@@ -89,7 +89,14 @@ Chaque emplacement est sauvegardé (`.tsl` et `.bin`) avant l'écriture, puis re
 
 ![Confirmation avant d'écrire la setlist](docs/screenshots/fr/06-setlist-write.png)
 
-### 4. Comprendre chaque ampli et effet
+### 4. Garder vos propres presets
+
+« Enregistrer dans Mes presets… » (Ctrl+B) conserve le patch en cours d'édition, avec tous ses blocs et valeurs, sous un nom et des notes à vous. L'onglet **Mes presets** les liste, prêts à être ouverts dans l'éditeur ou ajoutés à la setlist.
+« Importer… » et « Exporter… » lisent et écrivent des fichiers BOSS TONE STUDIO (`.tsl`), avec un patch ou un live set entier par fichier.
+
+![Mes presets](docs/screenshots/fr/08-my-presets.png)
+
+### 5. Comprendre chaque ampli et effet
 
 L'onglet **Aide** (F1) explique chaque ampli et effet de la GT-1 et montre le vrai matériel dont il s'inspire, avec le même dessin que dans l'éditeur. Le bouton **?** de chaque bloc affiche la même explication sans quitter l'écran.
 
@@ -107,9 +114,16 @@ L'onglet **Aide** (F1) explique chaque ampli et effet de la GT-1 et montre le vr
 | `R` | Relire le nom du patch |
 | `M` | Afficher/masquer le moniteur MIDI |
 | `Ctrl+N` `Ctrl+O` `Ctrl+S` | Nouveau, ouvrir, enregistrer un preset |
+| `Ctrl+B` | Enregistrer dans Mes presets |
+| `Ctrl+Tab` `Ctrl+Maj+Tab` | Onglet suivant / précédent (aussi `Ctrl+PgSuiv` `Ctrl+PgPréc`) |
+| `Ctrl+1` … `Ctrl+9` | Aller à un onglet (9 : le dernier) |
+| `Tab` `Entrée` | Contrôle suivant / l'actionner ; les flèches parcourent les listes |
+| `Alt+↑` `Alt+↓` `Suppr` | Setlist : déplacer ou retirer le morceau actif |
 | `F1` | Onglet d'aide (amplis et effets) |
 | `?` | Liste des raccourcis |
 | `Q` | Quitter |
+
+Toutes les fonctions s'utilisent au clavier, et les contrôles ont des noms, états et valeurs pour les lecteurs d'écran.
 
 ## Pour les développeurs
 

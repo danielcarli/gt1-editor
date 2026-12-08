@@ -67,7 +67,7 @@ The right-hand panel shows the value of the knob you are turning in large type, 
 
 ### 2. Pick the tone of a song
 
-In the **Suggested presets** tab, filter by country and genre, or search by song, artist or guitarist.
+In the **Presets** tab, filter by country and genre, or search by song, artist or guitarist.
 Each preset shows the original gear, the chain built on the GT-1, a playing tip and its sources. "Load into the editor" loads the tone so you can tweak it.
 
 ![Suggested presets](docs/screenshots/en/03-presets.png)
@@ -89,7 +89,14 @@ Every slot is backed up (`.tsl` and `.bin`) before it is written and read back a
 
 ![Confirmation before writing the set list](docs/screenshots/en/06-setlist-write.png)
 
-### 4. Understand every amp and effect
+### 4. Keep your own presets
+
+"Save to My presets…" (Ctrl+B) keeps the patch you are editing, with every block and value, under a name and notes of your own. The **My presets** tab lists them, ready to load into the editor or to go into the set list.
+"Import…" and "Export…" read and write BOSS TONE STUDIO files (`.tsl`), one patch or a whole live set per file.
+
+![My presets](docs/screenshots/en/08-my-presets.png)
+
+### 5. Understand every amp and effect
 
 The **Help** tab (F1) explains every GT-1 amp and effect and shows the real gear each one is modelled on, drawn the same way as in the editor. The **?** button on each block shows the same explanation without leaving the screen.
 
@@ -107,9 +114,16 @@ The **Help** tab (F1) explains every GT-1 amp and effect and shows the real gear
 | `R` | Read the patch name again |
 | `M` | Show/hide the MIDI monitor |
 | `Ctrl+N` `Ctrl+O` `Ctrl+S` | New, open, save preset |
+| `Ctrl+B` | Save to My presets |
+| `Ctrl+Tab` `Ctrl+Shift+Tab` | Next / previous tab (also `Ctrl+PgDn` `Ctrl+PgUp`) |
+| `Ctrl+1` … `Ctrl+9` | Go to a tab (9: the last one) |
+| `Tab` `Enter` | Next control / press it; arrows move in lists |
+| `Alt+↑` `Alt+↓` `Delete` | Set list: move or remove the song in focus |
 | `F1` | Help tab (amps and effects) |
 | `?` | Shortcut list |
 | `Q` | Quit |
+
+Every function works from the keyboard, and the controls carry names, states and values for screen readers.
 
 ## For developers
 
@@ -120,7 +134,7 @@ bin/build            # qmake6 + make → build/gt1-editor
 build/gt1-editor
 bin/test             # tests, offscreen
 bin/install          # Arch/Omarchy: package with makepkg from this tree
-bin/screenshots      # renders this README's images in the 6 languages
+bin/screenshots      # renders this README's images in the 6 languages (Windows: bin\screenshots.ps1)
 ```
 
 `build/gt1-editor --screenshot out.png [--size 1342x714] [--select delay] [--tab editor|presets|setlist|help] [--setlist id1,id2…] [--dialog …] [--language en] [--offline]` renders without opening a window.

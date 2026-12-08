@@ -67,7 +67,7 @@ Il pannello a destra mostra in grande il valore della manopola che stai girando,
 
 ### 2. Scegliere il suono di un brano
 
-Nella scheda **Preset suggeriti**, filtra per paese e genere, oppure cerca per brano, artista o chitarrista.
+Nella scheda **Preset**, filtra per paese e genere, oppure cerca per brano, artista o chitarrista.
 Ogni preset mostra l'attrezzatura originale, la catena costruita sulla GT-1, un consiglio su come suonarlo e le fonti. «Carica nell'editor» carica il suono per regolarlo.
 
 ![Preset suggeriti](docs/screenshots/it/03-presets.png)
@@ -89,7 +89,14 @@ Ogni slot viene salvato (`.tsl` e `.bin`) prima della scrittura e riletto dopo p
 
 ![Conferma prima di scrivere la scaletta](docs/screenshots/it/06-setlist-write.png)
 
-### 4. Capire ogni ampli ed effetto
+### 4. Conservare i tuoi preset
+
+"Salva nei Miei preset…" (Ctrl+B) conserva la patch che stai modificando, con ogni blocco e valore, con un nome e note tuoi. La scheda **I miei preset** li elenca, pronti da aprire nell'editor o da mettere in scaletta.
+"Importa…" ed "Esporta…" leggono e scrivono file BOSS TONE STUDIO (`.tsl`), con una patch o un intero live set per file.
+
+![I miei preset](docs/screenshots/it/08-my-presets.png)
+
+### 5. Capire ogni ampli ed effetto
 
 La scheda **Aiuto** (F1) spiega ogni ampli ed effetto della GT-1 e mostra l'apparecchio reale a cui si ispira, con lo stesso disegno dell'editor. Il pulsante **?** di ogni blocco mostra la stessa spiegazione senza lasciare la schermata.
 
@@ -107,9 +114,16 @@ La scheda **Aiuto** (F1) spiega ogni ampli ed effetto della GT-1 e mostra l'appa
 | `R` | Rileggere il nome della patch |
 | `M` | Mostrare/nascondere il monitor MIDI |
 | `Ctrl+N` `Ctrl+O` `Ctrl+S` | Nuovo, apri, salva preset |
+| `Ctrl+B` | Salva nei Miei preset |
+| `Ctrl+Tab` `Ctrl+Maiusc+Tab` | Scheda successiva / precedente (anche `Ctrl+PagGiù` `Ctrl+PagSu`) |
+| `Ctrl+1` … `Ctrl+9` | Vai a una scheda (9: l'ultima) |
+| `Tab` `Invio` | Controllo successivo / azionarlo; le frecce scorrono gli elenchi |
+| `Alt+↑` `Alt+↓` `Canc` | Scaletta: spostare o togliere il brano attivo |
 | `F1` | Scheda di aiuto (ampli ed effetti) |
 | `?` | Elenco delle scorciatoie |
 | `Q` | Esci |
+
+Tutte le funzioni si usano da tastiera, e i controlli hanno nomi, stati e valori per gli screen reader.
 
 ## Per sviluppatori
 

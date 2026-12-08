@@ -15,7 +15,7 @@ for a,b in zip(w,l): out+= [a,b]
 print(','.join(out))")
   d=docs/screenshots/$lang; mkdir -p $d
   E="build/gt1-editor --offline --language $lang --setlist $ids"
-  for a in "01-editor.png --select preamp" "02-editor-delay.png --select delay" "03-presets.png --tab presets" "04-presets-filter.png --dialog filter:$r,rock" "05-setlist.png --tab setlist" "06-setlist-write.png --dialog setlist" "07-help.png --dialog help:accel_fx,Ring_Mod"; do
+  for a in "01-editor.png --select preamp" "02-editor-delay.png --select delay" "03-presets.png --tab presets" "04-presets-filter.png --dialog filter:$r,rock" "05-setlist.png --tab setlist" "06-setlist-write.png --dialog setlist" "07-help.png --dialog help:accel_fx,Ring_Mod" "08-my-presets.png --dialog mypresets"; do
     set -- $a; f=$1; shift
     args=("$@"); args=("${args[@]//Ring_Mod/Ring Mod}")
     timeout 60 $E --screenshot $d/$f "${args[@]}" >/dev/null 2>&1 || echo "fail $lang $f"

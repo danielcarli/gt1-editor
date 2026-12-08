@@ -67,7 +67,7 @@ O painel da direita mostra em tamanho grande o valor do knob que você está mex
 
 ### 2. Escolher o timbre de uma música
 
-Na aba **Presets sugeridos**, filtre por país e por gênero, ou busque por música, artista ou guitarrista.
+Na aba **Presets**, filtre por país e por gênero, ou busque por música, artista ou guitarrista.
 Cada preset mostra o equipamento original, a cadeia montada na GT-1, uma dica de como tocar e as fontes. "Abrir no editor" carrega o timbre para você ajustar.
 
 ![Presets sugeridos](docs/screenshots/pt-BR/03-presets.png)
@@ -89,7 +89,14 @@ Cada slot ganha um backup (`.tsl` e `.bin`) antes de ser gravado e é relido dep
 
 ![Confirmação antes de gravar o repertório](docs/screenshots/pt-BR/06-setlist-write.png)
 
-### 4. Entender cada amp e efeito
+### 4. Guardar os seus presets
+
+"Salvar em Meus presets…" (Ctrl+B) guarda o patch que você está editando, com todos os blocos e valores, com um nome e notas seus. A aba **Meus presets** lista todos, prontos para abrir no editor ou entrar no repertório.
+"Importar…" e "Exportar…" leem e gravam arquivos do BOSS TONE STUDIO (`.tsl`), com um patch ou um live set inteiro por arquivo.
+
+![Meus presets](docs/screenshots/pt-BR/08-my-presets.png)
+
+### 5. Entender cada amp e efeito
 
 A aba **Ajuda** (F1) explica cada amp e efeito da GT-1 e mostra o equipamento real em que cada um se inspira, com o mesmo desenho que aparece no editor. O botão **?** de cada bloco mostra a mesma explicação sem sair da tela.
 
@@ -107,9 +114,16 @@ A aba **Ajuda** (F1) explica cada amp e efeito da GT-1 e mostra o equipamento re
 | `R` | Reler o nome do patch |
 | `M` | Mostrar/esconder o monitor MIDI |
 | `Ctrl+N` `Ctrl+O` `Ctrl+S` | Novo, abrir, salvar preset |
+| `Ctrl+B` | Salvar em Meus presets |
+| `Ctrl+Tab` `Ctrl+Shift+Tab` | Próxima aba / anterior (também `Ctrl+PgDn` `Ctrl+PgUp`) |
+| `Ctrl+1` … `Ctrl+9` | Ir para uma aba (9: a última) |
+| `Tab` `Enter` | Próximo controle / acionar; as setas andam nas listas |
+| `Alt+↑` `Alt+↓` `Delete` | Repertório: mover ou tirar a música em foco |
 | `F1` | Aba de ajuda (amps e efeitos) |
 | `?` | Lista de atalhos |
 | `Q` | Sair |
+
+Todas as funções funcionam pelo teclado, e os controles têm nomes, estados e valores para leitores de tela.
 
 ## Para desenvolvedores
 
@@ -120,7 +134,7 @@ bin/build            # qmake6 + make → build/gt1-editor
 build/gt1-editor
 bin/test             # testes, offscreen
 bin/install          # Arch/Omarchy: pacote com makepkg a partir desta árvore
-bin/screenshots      # gera as imagens deste README nos 6 idiomas
+bin/screenshots      # gera as imagens deste README nos 6 idiomas (Windows: bin\screenshots.ps1)
 ```
 
 `build/gt1-editor --screenshot out.png [--size 1342x714] [--select delay] [--tab editor|presets|setlist|help] [--setlist id1,id2…] [--dialog …] [--language pt-BR] [--offline]` renderiza sem abrir janela.

@@ -67,7 +67,7 @@ Das rechte Feld zeigt den Wert des Reglers, den du gerade drehst, in großer Sch
 
 ### 2. Den Sound eines Songs wählen
 
-Im Tab **Preset-Vorschläge** filterst du nach Land und Genre oder suchst nach Song, Band oder Gitarrist.
+Im Tab **Presets** filterst du nach Land und Genre oder suchst nach Song, Band oder Gitarrist.
 Jedes Preset zeigt das Original-Equipment, die Kette auf der GT-1, einen Spieltipp und die Quellen. „In den Editor laden“ lädt den Sound, damit du ihn anpassen kannst.
 
 ![Preset-Vorschläge](docs/screenshots/de/03-presets.png)
@@ -89,7 +89,14 @@ Jeder Platz wird vor dem Schreiben gesichert (`.tsl` und `.bin`) und danach zur 
 
 ![Bestätigung vor dem Schreiben der Setlist](docs/screenshots/de/06-setlist-write.png)
 
-### 4. Jeden Amp und Effekt verstehen
+### 4. Eigene Presets aufbewahren
+
+„In Meine Presets…“ (Strg+B) bewahrt den Patch, den du gerade bearbeitest, mit jedem Block und Wert auf, unter eigenem Namen und mit Notizen. Der Tab **Meine Presets** listet sie auf, bereit zum Laden in den Editor oder für die Setlist.
+„Importieren…“ und „Exportieren…“ lesen und schreiben BOSS TONE STUDIO-Dateien (`.tsl`), mit einem Patch oder einem ganzen Live-Set pro Datei.
+
+![Meine Presets](docs/screenshots/de/08-my-presets.png)
+
+### 5. Jeden Amp und Effekt verstehen
 
 Der Tab **Hilfe** (F1) erklärt jeden Amp und Effekt der GT-1 und zeigt das echte Gerät, das jeweils als Vorbild dient, mit derselben Zeichnung wie im Editor. Der **?**-Knopf an jedem Block zeigt dieselbe Erklärung, ohne den Bildschirm zu verlassen.
 
@@ -107,9 +114,16 @@ Der Tab **Hilfe** (F1) erklärt jeden Amp und Effekt der GT-1 und zeigt das echt
 | `R` | Patch-Namen neu lesen |
 | `M` | MIDI-Monitor ein-/ausblenden |
 | `Strg+N` `Strg+O` `Strg+S` | Neues Preset, öffnen, speichern |
+| `Strg+B` | In Meine Presets speichern |
+| `Strg+Tab` `Strg+Umschalt+Tab` | Nächster / vorheriger Tab (auch `Strg+Bild↓` `Strg+Bild↑`) |
+| `Strg+1` … `Strg+9` | Zu einem Tab wechseln (9: der letzte) |
+| `Tab` `Eingabe` | Nächstes Element / auslösen; Pfeiltasten bewegen in Listen |
+| `Alt+↑` `Alt+↓` `Entf` | Setlist: Song im Fokus verschieben oder entfernen |
 | `F1` | Hilfe-Tab (Amps und Effekte) |
 | `?` | Liste der Tastenkürzel |
 | `Q` | Beenden |
+
+Alle Funktionen lassen sich mit der Tastatur bedienen, und die Elemente haben Namen, Zustände und Werte für Screenreader.
 
 ## Für Entwickler
 
