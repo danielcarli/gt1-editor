@@ -259,6 +259,15 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - Prints do README refeitos nos 6 idiomas (a aba agora se chama "Presets") e um novo, `08-my-presets.png`. No Windows: `bin\screenshots.ps1` (usa as fontes do sistema para os símbolos; o `bin/screenshots` do Linux ganhou o mesmo print).
 - README nos 6 idiomas: seção "Guardar os seus presets", atalhos novos e a nota de teclado e leitor de telas.
 
+### 2026-12-08 (novos desenhos do reverb e do delay)
+- Reverb: sai a matriz de pontos (`ReverbMatrix`) e entra `ReverbRoom`: o som sai de um ponto e se espalha em ondas. Pre Delay é o vazio antes da primeira onda, Time é até onde elas chegam (tique com o valor em segundos), E. Level é a força do traço e High Cut é a espessura (aberto = fino).
+- Delay: saem os dois carretéis (`TapeEcho`) e entra `TapeLoop`: um laço de fita com as cabeças REC e PLAY. Time é a distância entre as cabeças, Feedback é a linha que volta da PLAY para a REC, e as repetições embaixo ficam afastadas pela mesma distância, com E. Level na intensidade.
+- Mesmo painel, knobs e interface (`source`, `block`) de antes; a ajuda usa os mesmos desenhos. Os ícones pequenos da cadeia (`ChainIcon`) não mudaram.
+- Capturas do README regeneradas nos 6 idiomas. `bin/test`: 60 testes passando.
+
+### 2026-12-08 (versão 0.5.1)
+- Versão 0.5.1: novos desenhos do reverb e do delay. Tag `v0.5.1`.
+
 ## Próximos passos
 1. **Repetir a gravação** de um patch com a versão corrigida, num slot sem importância (o U01 já foi restaurado). A gravação do repertório já foi testada pelo dono.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

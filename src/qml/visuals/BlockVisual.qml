@@ -16,8 +16,8 @@ Loader {
 
     Component { id: ampC; AmpHead { source: visual.source; block: visual.block; look: visual.look || ({}) } }
     Component { id: stompC; Stompbox { source: visual.source; block: visual.block; look: visual.look || ({}) } }
-    Component { id: tapeC; TapeEcho { source: visual.source; block: visual.block } }
-    Component { id: revC; ReverbMatrix { source: visual.source; block: visual.block } }
+    Component { id: tapeC; TapeLoop { source: visual.source; block: visual.block } }
+    Component { id: revC; ReverbRoom { source: visual.source; block: visual.block } }
     Component { id: eqC; EqCurve { source: visual.source; block: visual.block } }
     Component { id: gateC; GatePlot { source: visual.source; block: visual.block } }
     Component { id: volC; VolumeGauge { source: visual.source; block: visual.block } }
