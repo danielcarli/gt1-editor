@@ -562,6 +562,30 @@ private slots:
         QVERIFY(onlyEditorMode(gt1.dt1));
     }
 
+    void aSwitchThePollSawFirstIsReportedOnce() {
+        FakeGt1 gt1(u01());
+        FakeMidiBackend midi([&](const QByteArray &m) { return gt1(m); });
+        Gt1Device device(&midi, fast());
+        device.start();
+        QTRY_VERIFY_WITH_TIMEOUT(device.userNames().size() == gt1::UserPatchCount, 20000);
+        QSignalSpy selected(&device, &Gt1Device::patchSelected);
+
+        // The name poll notices the new patch before the Program Change is handled.
+        gt1.temp = gt1.user[4];
+        QTRY_COMPARE_WITH_TIMEOUT(selected.size(), 1, 5000);
+        midi.push(QByteArray::fromHex("C004"));
+        QTest::qWait(300);
+        QCOMPARE(selected.size(), 1);
+        QCOMPARE(device.patchName(), QString("SLOT 5"));
+
+        // Another switch, announced first, still counts.
+        gt1.temp = gt1.user[7];
+        midi.push(QByteArray::fromHex("C007"));
+        QTRY_COMPARE_WITH_TIMEOUT(selected.size(), 2, 5000);
+        QTest::qWait(300);
+        QCOMPARE(selected.size(), 2);
+    }
+
     void aLateNumberIsNotASwitch() {
         FakeGt1 gt1(u01());
         gt1.current = 21;

@@ -217,6 +217,9 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - O modo `--screenshot` (offscreen) não funciona no Windows: trava sem gerar a imagem. Os prints continuam sendo feitos no Linux.
 - Versão 0.4.0.
 
+### 2026-12-08 (troca de patch avisada duas vezes)
+- O CI do Windows falhou na v0.4.0 em `loadsThePatchTheUnitSwitchedTo` (2 avisos de troca em vez de 1). Causa, antiga: o polling do nome podia notar o patch novo antes de o Program Change ser tratado, e o Program Change contava como outra troca; no app, o patch carregaria duas vezes. Agora um anúncio (Program Change ou número) que chega logo depois de o polling já ter avisado, com o mesmo nome, é a mesma troca (`m_pollReported`, janela de 2 pollings, mínimo 500 ms). Teste `aSwitchThePollSawFirstIsReportedOnce`.
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

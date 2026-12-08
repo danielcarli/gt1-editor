@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QElapsedTimer>
 #include <QObject>
 #include <QTimer>
 #include <deque>
@@ -141,6 +142,7 @@ private:
     QStringList m_userNames;
     int m_userNamesRead = 0;
     bool m_selectPending = false; // a switch was announced; the next name read reports it
+    QElapsedTimer m_pollReported; // running: the name poll reported a switch not announced yet
     bool m_writing = false;       // writeUserPatch uses the edit buffer
     int m_patchNumber = -1;       // see patchNumber()
     bool m_selecting = false;     // selectUserPatch: its own switch is not the player's

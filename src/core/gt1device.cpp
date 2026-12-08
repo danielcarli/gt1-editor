@@ -175,8 +175,17 @@ void Gt1Device::readPatchName(bool background) {
             m_patchName = name;
             emit changed();
         }
-        const bool selected = m_selectPending || (background && renamed);
+        // The name poll can notice a switch before its announcement (Program
+        // Change, patch number) is handled: that is one switch, reported once.
+        const bool announced = m_selectPending;
         m_selectPending = false;
+        const bool sameSwitch = announced && !renamed && m_pollReported.isValid()
+                                && m_pollReported.elapsed() < qMax(2 * m_timing.pollMs, 500);
+        const bool selected = (announced && !sameSwitch) || (background && renamed);
+        if (background && renamed && !announced)
+            m_pollReported.start();
+        else if (announced)
+            m_pollReported.invalidate();
         if (selected || renamed)
             m_numberTries = 0;
         // Also when an earlier read got no answer, a few times.
