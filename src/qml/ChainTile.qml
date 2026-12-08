@@ -46,6 +46,13 @@ Rectangle {
         anchors.fill: parent; cursorShape: drag.active ? Qt.ClosedHandCursor : Qt.PointingHandCursor
         onClicked: patch.selected = tile.block.id
     }
+    Press {
+        name: tile.number + ". " + tile.block.title + (tile.block.type ? ", " + tile.block.type : "")
+        description: tile.helpText[tile.block.id] || ""
+        selected: tile.selected
+        ringRadius: tile.radius
+        onActivated: patch.selected = tile.block.id
+    }
     DragHandler {
         id: drag
         target: null
@@ -67,6 +74,7 @@ Rectangle {
         ink: tile.ink; fill: tile.on ? Pal.tile : "#3a3733"
         title: tile.block.label
         text: tile.helpText[tile.block.id] || ""
+        tabStop: false // the tile's own description reads the same text
     }
     Rectangle {
         id: led
@@ -75,6 +83,8 @@ Rectangle {
         color: tile.on ? theme.accent : "transparent"
         border.color: tile.on ? theme.accent : "#8a8378"; border.width: 1.5
         MouseArea { anchors.fill: parent; anchors.margins: -6; cursorShape: Qt.PointingHandCursor; onClicked: patch.toggle(tile.block.id) }
+        // On or off; T does the same for the selected block.
+        Press { anchors.margins: -4; role: Accessible.CheckBox; name: tile.block.title; checkable: true; checked: tile.on; ringRadius: 9; onActivated: patch.toggle(tile.block.id) }
     }
     ChainIcon { anchors.centerIn: parent; anchors.verticalCenterOffset: tile.height < 90 ? 0 : -2; blockId: tile.block.id; ink: tile.ink; width: parent.height < 90 ? 26 : 34; height: width }
     Column {

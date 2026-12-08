@@ -27,8 +27,10 @@ Rectangle {
         selectedTextColor: theme.accentForeground
         font.family: field.family; font.pixelSize: field.pixelSize
         clip: true
+        activeFocusOnTab: true
         onTextEdited: field.edited()
         Keys.onEscapePressed: focus = false
+        Accessible.role: Accessible.EditableText
         Accessible.name: field.placeholder
     }
     Text {

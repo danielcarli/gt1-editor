@@ -82,8 +82,14 @@ QString UserPresets::newId() const {
 }
 
 QString UserPresets::add(const gt1::Patch &patch, const QString &title, const QString &notes) {
+    const QString id = append(patch, title, notes);
+    commit();
+    return id;
+}
+
+QString UserPresets::append(const gt1::Patch &patch, const QString &title, const QString &notes, const QString &saved) {
     const QString id = newId();
-    const QString when = now();
+    const QString when = saved.isEmpty() ? now() : saved;
     const QString name = title.simplified().left(MaxTitle);
     m_entries.append(QJsonObject{
         {"id", id},
@@ -94,8 +100,70 @@ QString UserPresets::add(const gt1::Patch &patch, const QString &title, const QS
         {"updated", when},
         {"tsl", patch.toTslParams()},
     });
-    commit();
     return id;
+}
+
+void UserPresets::setError(const QString &error) {
+    if (m_error == error)
+        return;
+    m_error = error;
+    emit errorChanged();
+}
+
+QStringList UserPresets::importFile(const QUrl &url) {
+    QFile file(url.toLocalFile());
+    if (!file.open(QIODevice::ReadOnly)) {
+        setError(tr("Could not open %1").arg(url.fileName()));
+        return {};
+    }
+    QString error;
+    const auto patches = gt1::Patch::fromTslFile(file.readAll(), &error);
+    if (patches.isEmpty()) {
+        setError(tr("Not a GT-1 preset file (%1)").arg(error));
+        return {};
+    }
+    const QString notes = tr("Imported from %1").arg(url.fileName());
+    const QString fallback = QFileInfo(url.fileName()).completeBaseName();
+    // One date for the whole file, so the list keeps the file's order.
+    const QString when = now();
+    QStringList ids;
+    for (const gt1::Patch &patch : patches)
+        ids << append(patch, patch.name().trimmed().isEmpty() ? fallback : QString(), notes, when);
+    commit();
+    setError({});
+    return ids;
+}
+
+bool UserPresets::writeTsl(const QList<gt1::Patch> &patches, const QUrl &url) {
+    QString path = url.toLocalFile();
+    if (!path.endsWith(QLatin1String(".tsl"), Qt::CaseInsensitive))
+        path += QLatin1String(".tsl");
+    QSaveFile file(path);
+    if (patches.isEmpty() || !file.open(QIODevice::WriteOnly)
+        || file.write(gt1::Patch::toTslFile(patches, QFileInfo(path).completeBaseName())) < 0 || !file.commit()) {
+        setError(tr("Could not save %1").arg(QFileInfo(path).fileName()));
+        return false;
+    }
+    setError({});
+    return true;
+}
+
+bool UserPresets::exportFile(const QString &id, const QUrl &url) {
+    const int i = indexOf(id);
+    const auto patch = i < 0 ? std::nullopt : gt1::Patch::fromTslParams(m_entries.at(i).toObject().value("tsl").toObject());
+    if (!patch) {
+        setError(tr("Could not save %1").arg(url.fileName()));
+        return false;
+    }
+    return writeTsl({*patch}, url);
+}
+
+bool UserPresets::exportAll(const QUrl &url) {
+    QList<gt1::Patch> patches;
+    for (const QVariant &v : m_cache) // as listed: newest first
+        if (const auto patch = gt1::Patch::fromTslParams(v.toMap().value("tsl").toJsonObject()))
+            patches << *patch;
+    return writeTsl(patches, url);
 }
 
 bool UserPresets::update(const QString &id, const gt1::Patch &patch, const QString &title, const QString &notes) {

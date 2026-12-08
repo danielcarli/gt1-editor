@@ -8,6 +8,7 @@ Popup {
     id: pop
     width: 340
     padding: 20
+    focus: true
     closePolicy: busy ? Popup.NoAutoClose : Popup.CloseOnEscape | Popup.CloseOnPressOutside
     readonly property string st: updater.state
     readonly property bool busy: st === "checking" || st === "downloading" || st === "installing"
@@ -27,17 +28,22 @@ Popup {
         Text { id: t; anchors.centerIn: parent; text: b.label; color: b.primary ? Pal.cream : Pal.ink; font.family: Pal.ui; font.pixelSize: 13; font.weight: Font.DemiBold }
         HoverHandler { id: h; cursorShape: Qt.PointingHandCursor }
         TapHandler { onTapped: b.clicked() }
+        Press { name: b.label; ringColor: Pal.ink; onActivated: b.clicked() }
     }
 
     contentItem: Column {
         spacing: 12
         Text {
+            Accessible.role: Accessible.StaticText; Accessible.name: text
             text: qsTr("GT-1 Editor %1").arg(Qt.application.version)
             color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 17
         }
         Text {
+            Accessible.role: Accessible.StaticText; Accessible.name: text
             width: parent.width; wrapMode: Text.WordWrap; lineHeight: 1.15
             color: pop.st === "error" ? "#b8432f" : Pal.ink; font.family: Pal.ui; font.pixelSize: 13
+            // Read out as the check and the download go on.
+            onTextChanged: () => { if (pop.opened && text !== "") Accessible.announce(text) }
             text: ({
                 idle: "",
                 checking: qsTr("Looking for a new version…"),
@@ -61,6 +67,7 @@ Popup {
         }
         // If installing failed on Linux, the same thing by hand.
         Text {
+            Accessible.role: Accessible.StaticText; Accessible.name: text
             visible: pop.st === "error" && updater.command !== ""
             width: parent.width; wrapMode: Text.WrapAnywhere
             text: qsTr("In a terminal:") + "\n" + updater.command

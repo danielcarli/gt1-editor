@@ -29,8 +29,17 @@ Rectangle {
     color: hover.hovered || popupOpen ? ink : "transparent"
     border.color: ink; border.width: 1.2
 
-    Accessible.role: Accessible.Button
-    Accessible.name: qsTr("Help")
+    // False where the same text is already read some other way.
+    property bool tabStop: true
+    Press {
+        anchors.margins: -3
+        tabStop: button.tabStop
+        name: qsTr("Help") + (button.entry ? ": " + (button.entry.type || "") : button.title ? ": " + button.title : "")
+        description: button.entry ? [button.entry.inspiredBy || "", button.entry.summary || ""].filter(t => t !== "").join(". ") : button.text
+        ringColor: button.ink
+        onActivated: { const p = button.ensurePopup(); p.pinned = !p.pinned; p.pinned ? p.open() : p.close() }
+        onOtherKey: event => { if (event.key === Qt.Key_Escape && button.popupOpen) { button.popup.close(); event.accepted = true } }
+    }
 
     Text {
         anchors.centerIn: parent; anchors.verticalCenterOffset: 0.5
@@ -112,8 +121,8 @@ Rectangle {
                 id: textC
                 Column {
                     width: pop.availableWidth; spacing: 6
-                    Text { text: button.title; color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 16 }
-                    Text { width: parent.width; wrapMode: Text.WordWrap; lineHeight: 1.2; text: button.text; color: Pal.ink; font.family: Pal.ui; font.pixelSize: 13 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: button.title; color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 16 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; width: parent.width; wrapMode: Text.WordWrap; lineHeight: 1.2; text: button.text; color: Pal.ink; font.family: Pal.ui; font.pixelSize: 13 }
                 }
             }
         }

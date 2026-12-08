@@ -146,6 +146,7 @@ Item {
                         gradient: Gradient { orientation: Gradient.Horizontal; GradientStop { position: 0; color: "#8d8d8a" } GradientStop { position: 0.5; color: "#f2f2ef" } GradientStop { position: 1; color: "#8d8d8a" } }
                     }
                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: amp.source.toggle(amp.block.id) }
+                    Press { tabStop: amp.source === patch; role: Accessible.CheckBox; name: (amp.block.title || "") + " ON"; checkable: true; checked: amp.on; onActivated: amp.source.toggle(amp.block.id) }
                 }
                 Text { text: "ON"; anchors.horizontalCenter: parent.horizontalCenter; color: amp.s.ink; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 11; font.letterSpacing: 1.8 }
             }

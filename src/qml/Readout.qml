@@ -71,6 +71,15 @@ Column {
                     activeFocusOnTab: true
                     Accessible.role: Accessible.Slider
                     Accessible.name: modelData.label
+                    Accessible.description: patch.format(patch.selected, modelData.id, row.v)
+                    Accessible.focusable: true
+                    // Read as the control's value and range.
+                    readonly property int value: v
+                    readonly property int from: modelData.min
+                    readonly property int to: modelData.max
+                    readonly property int stepSize: 1
+                    readonly property int minimumValue: from
+                    readonly property int maximumValue: to
                     function setTo(raw) { patch.setValue(patch.selected, modelData.id, Math.max(modelData.min, Math.min(modelData.max, raw))) }
                     function step(n) { setTo(v + n) }
                     onActiveFocusChanged: if (activeFocus) patch.focus(patch.selected, modelData.id)

@@ -979,6 +979,76 @@ private slots:
         QCOMPARE(UserPresets(nullptr, file).count(), 1);
     }
 
+    void importsAndExportsTslFiles() {
+        QTemporaryDir dir;
+        UserPresets presets(nullptr, dir.filePath("user-presets.json"));
+        QSignalSpy changed(&presets, &UserPresets::changed);
+        // Every value a .tsl holds, the name and the chain.
+        const auto same = [](const gt1::Patch &a, const gt1::Patch &b) {
+            return a.toTslParams() == b.toTslParams() && a.chain() == b.chain() && a.name() == b.name();
+        };
+
+        // A live set with two patches, as BOSS TONE STUDIO writes it.
+        gt1::Patch clean = gt1::Patch::initial();
+        clean.setName("CLEAN ONE");
+        clean.setTypeName("preamp", "JC-120");
+        gt1::Patch lead = gt1::Patch::initial();
+        lead.setName("LEAD TWO");
+        lead.setOn("od_ds", true);
+        lead.moveBlock("delay", 0);
+        const QString liveSet = dir.filePath("gig.tsl");
+        {
+            QFile f(liveSet);
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write(gt1::Patch::toTslFile({clean, lead}, "GIG"));
+        }
+        const QStringList ids = presets.importFile(QUrl::fromLocalFile(liveSet));
+        QCOMPARE(ids.size(), 2);
+        QCOMPARE(presets.count(), 2);
+        QCOMPARE(changed.count(), 1); // one save for the whole file
+        QVERIFY(presets.error().isEmpty());
+        QCOMPARE(presets.find(ids.at(0)).value("title").toString(), QString("CLEAN ONE"));
+        QCOMPARE(presets.find(ids.at(1)).value("patchName").toString(), QString("LEAD TWO"));
+        QVERIFY(presets.find(ids.at(0)).value("notes").toString().contains("gig.tsl"));
+        // Listed in the file's order.
+        QCOMPARE(presets.presets().at(0).toMap().value("id").toString(), ids.at(0));
+
+        // One preset out: a .tsl with that patch, exactly as kept.
+        const QString one = dir.filePath("lead"); // the suffix is added
+        QVERIFY(presets.exportFile(ids.at(1), QUrl::fromLocalFile(one)));
+        QFile out(one + ".tsl");
+        QVERIFY(out.open(QIODevice::ReadOnly));
+        const QByteArray written = out.readAll();
+        QCOMPARE(QJsonDocument::fromJson(written).object().value("device").toString(), QString("GT-1"));
+        const auto back = gt1::Patch::fromTslFile(written);
+        QCOMPARE(back.size(), 1);
+        QVERIFY(same(back.first(), lead));
+
+        // All of them: one live set, in the order of the list.
+        const QString all = dir.filePath("all.tsl");
+        QVERIFY(presets.exportAll(QUrl::fromLocalFile(all)));
+        QFile allFile(all);
+        QVERIFY(allFile.open(QIODevice::ReadOnly));
+        const auto both = gt1::Patch::fromTslFile(allFile.readAll());
+        QCOMPARE(both.size(), 2);
+        QVERIFY(same(both.at(0), clean));
+        QVERIFY(both.at(1).isOn("od_ds"));
+        QVERIFY(same(both.at(1), lead));
+
+        // What is not a GT-1 file adds nothing and says why.
+        const QString wrong = dir.filePath("wrong.tsl");
+        {
+            QFile f(wrong);
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write("{\"device\": \"GT-100\", \"patchList\": []}");
+        }
+        QVERIFY(presets.importFile(QUrl::fromLocalFile(wrong)).isEmpty());
+        QVERIFY(!presets.error().isEmpty());
+        QVERIFY(presets.importFile(QUrl::fromLocalFile(dir.filePath("missing.tsl"))).isEmpty());
+        QVERIFY(!presets.exportFile("user:nothere", QUrl::fromLocalFile(dir.filePath("x.tsl"))));
+        QCOMPARE(presets.count(), 2);
+    }
+
     void startsNewPatchesFromARealPatch() {
         // Values the table only guesses come from a patch read from the unit.
         const gt1::Patch fresh = gt1::Patch::initial();

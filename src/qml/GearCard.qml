@@ -29,6 +29,7 @@ Column {
         entry: card.entry
     }
     Text {
+        Accessible.role: Accessible.StaticText; Accessible.name: text
         width: card.width; wrapMode: Text.WordWrap
         text: card.entry && card.entry.type ? card.entry.type : ""
         color: card.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 18
@@ -37,6 +38,7 @@ Column {
         spacing: 8; width: card.width
         visible: card.origin !== ""
         Text {
+            Accessible.role: Accessible.StaticText; Accessible.name: text
             width: Math.min(implicitWidth, card.width - badge.width - 8); elide: Text.ElideRight
             anchors.verticalCenter: parent.verticalCenter
             text: card.origin; color: card.ink; font.family: Pal.ui; font.pixelSize: 13; font.weight: Font.DemiBold
@@ -47,7 +49,7 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             width: badgeText.implicitWidth + 12; height: 18; radius: 9
             color: card.entry && card.entry.confidence === "official" ? "#3345d483" : card.entry && card.entry.confidence === "original" ? "#22a69b8a" : "#33f4b860"
-            Text { id: badgeText; anchors.centerIn: parent; text: card.confidenceText; color: card.ink; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 11; font.letterSpacing: 0.6 }
+            Text { Accessible.role: Accessible.StaticText; Accessible.name: text; id: badgeText; anchors.centerIn: parent; text: card.confidenceText; color: card.ink; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 11; font.letterSpacing: 0.6 }
         }
     }
     Repeater {
@@ -59,14 +61,14 @@ Column {
         Column {
             width: card.width; spacing: 1
             visible: !!modelData[1]
-            Text { text: modelData[0].toUpperCase(); color: card.muted; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 11; font.letterSpacing: 1.4 }
-            Text { width: card.width; wrapMode: Text.WordWrap; text: modelData[1] || ""; color: card.ink; font.family: Pal.ui; font.pixelSize: 13; lineHeight: 1.15 }
+            Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: modelData[0].toUpperCase(); color: card.muted; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 11; font.letterSpacing: 1.4 }
+            Text { Accessible.role: Accessible.StaticText; Accessible.name: text; width: card.width; wrapMode: Text.WordWrap; text: modelData[1] || ""; color: card.ink; font.family: Pal.ui; font.pixelSize: 13; lineHeight: 1.15 }
         }
     }
     Column {
         width: card.width; spacing: 4
         visible: card.entry && card.entry.similarGear && card.entry.similarGear.length > 0
-        Text { text: qsTr("Similar gear").toUpperCase(); color: card.muted; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 11; font.letterSpacing: 1.4 }
+        Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: qsTr("Similar gear").toUpperCase(); color: card.muted; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 11; font.letterSpacing: 1.4 }
         Flow {
             width: card.width; spacing: 5
             Repeater {

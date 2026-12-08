@@ -26,8 +26,17 @@ FocusScope {
     height: size + (showValue ? 34 : 20)
     activeFocusOnTab: true
 
-    Accessible.role: Accessible.Dial
+    Accessible.role: Accessible.Slider // a dial reads as "custom" on Windows
     Accessible.name: param.label
+    // The value as shown, read after the name.
+    Accessible.description: knob.source.format(blockId, param.id, value) + (param.unit ? " " + param.unit : "")
+    Accessible.focusable: true
+    // Read as the control's value and range.
+    readonly property int from: param.min
+    readonly property int to: param.max
+    readonly property int stepSize: 1
+    readonly property int minimumValue: from
+    readonly property int maximumValue: to
 
     function step(delta) { knob.source.setValue(blockId, param.id, value + delta) }
 

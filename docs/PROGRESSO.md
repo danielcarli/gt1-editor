@@ -221,8 +221,46 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - `--screenshot` travava no Windows (e a etapa do CI que abre o app empacotado falhava): sem splash, nada acordava a espera pela compilação do QML em `main.cpp`. Um timer de 10 ms acorda essa espera.
 - Versão 0.4.1 (a tag v0.4.0 ficou sem release: o CI do Windows falhou nela).
 
+### 2026-12-08 (confirmado pelo dono no Windows 11)
+- Abertura: na v0.4.1 a splash aparece logo e a janela não trava mais ao iniciar (na 0.3.6 a splash demorava e a interface travava logo depois de abrir). Fecha a pendência das versões 0.3.5 e 0.3.6.
+- A GT-1 real é encontrada e conecta no Windows 11 ("Conectada · Porta GT-1 0", repertório lido da pedaleira): confirma a correção do pareamento de portas de 7 dez.
+
+### 2026-12-08 (aba Meus presets; importar e exportar .tsl)
+- "Meus presets" virou uma aba própria, entre "Editor" e "Presets" (com a contagem no rótulo). A aba "Presets" ficou só com os sugeridos; a troca "Sugeridos / Meus" saiu. As duas abas usam o mesmo `PresetsPage.qml` (`source: "mine"` ou `"suggested"`).
+- Importar e exportar no formato da BOSS (`.tsl` do BOSS TONE STUDIO, o mesmo de Abrir/Salvar do editor), em `UserPresets`:
+  - "Importar…": um ou mais arquivos; cada patch do arquivo (um patch ou um live set inteiro) vira um preset com o nome do patch e a nota "Importado de <arquivo>", na ordem do arquivo.
+  - "Exportar…" (no painel do preset): um `.tsl` com aquele patch.
+  - "Exportar todos…": um `.tsl` (live set) com todos, na ordem da lista.
+  - O `.tsl` guarda só o nome do patch (16 caracteres): o título e as notas do preset não vão no arquivo.
+  - Arquivo que não é da GT-1 não acrescenta nada e o motivo aparece em vermelho acima da lista.
+- Teste `importsAndExportsTslFiles` (60 testes passando no Windows). Gancho de screenshot `--dialog import:<arquivo.tsl>`; `--tab mine`.
+- Conferido por screenshot (importação de um `.tsl` com 2 patches, erro de arquivo inexistente, janela estreita). As janelas de arquivo do sistema não foram clicadas: falta o dono testar, e abrir um `.tsl` exportado no BOSS TONE STUDIO.
+- O dono informou que a gravação do repertório na GT-1 real (2 ou 3 músicas) já foi testada. O teste de gravação de um patch só, pelo "Gravar na GT-1", continua na lista.
+- Não publicado: sem versão nova nem commit ainda.
+
+### 2026-12-08 (teclado e leitor de telas)
+- **Abas pelo teclado, como num navegador:** Ctrl+Tab / Ctrl+Shift+Tab e Ctrl+PgDn / Ctrl+PgUp (próxima / anterior), Ctrl+1 a Ctrl+8 (aba direta), Ctrl+9 (última).
+- **Tudo pelo teclado:** `Press.qml`, um item que vai dentro de cada controle desenhado (botão, chip, aba, linha de lista). Dá parada no Tab com um anel de foco, Enter/Espaço = clique, e papel, nome e estado para o leitor de telas. O controle continua com o próprio mouse e aparência.
+  - Listas e grades (patches da GT-1, cartões de presets e da Ajuda, repertório, músicas para incluir, slots da gravação, tipos e opções): uma parada no Tab; setas, Home e End andam entre as linhas. O container declara `focusIndex` (o `currentIndex` das views do Qt leva o foco para o delegate, por isso não é usado).
+  - Repertório: Alt+↑ / Alt+↓ movem a música, Delete tira. Os botões ↑ ↓ × da linha em foco também param no Tab (só os dela, para não somar 3 paradas por música); depois de mover, o foco fica no mesmo botão.
+  - Seletores (tipo do bloco, parâmetros com opções): Enter abre, setas escolhem, Enter confirma, Esc fecha; o foco volta ao seletor.
+  - Janelas: o foco entra na janela e fica nela. Na confirmação de gravação ele cai em "Voltar", nunca no botão que substitui o slot.
+  - `KeyScroll.qml`: rolagem pelo teclado dos painéis só de texto (Créditos, detalhes).
+  - Campos de texto param no Tab; nas notas, Tab sai do campo.
+- **Leitor de telas:** controles com papel e nome (botão, caixa de seleção, caixa de combinação, item de lista, link), estado (marcado, selecionado) e, nos knobs e sliders, valor e faixa. Textos (títulos, descrições, detalhes do preset, status, janelas) expostos como texto; `SectionLabel` como título. Mudanças de conexão, status da pedaleira e resultado de importar/exportar são anunciados (`Accessible.announce`).
+  - As abas são lidas como botões de opção marcados: no Windows o Qt só informa uma aba como selecionada enquanto ela tem o foco.
+- **Como foi conferido (Windows 11):** teclas enviadas ao app de verdade e registro do item em foco: ordem completa do Tab nas seis abas, setas nas listas, mover e tirar música, seletores, janelas de salvar e de gravação (com a GT-1 ligada, sem gravar nada). A árvore de acessibilidade do Windows (UI Automation) foi lida por script: nomes, tipos, estados e valores aparecem.
+- **Não conferido:** nenhum leitor de telas foi usado de fato (NVDA, Narrador): falta o dono testar. As descrições longas (texto de ajuda de cada bloco) vão como descrição do controle e não apareceram na leitura por script; o mesmo texto está no cartão que o "?" abre. As janelas de arquivo são as do sistema.
+- Num teste de teclado, o Enter incluiu "Satisfaction" no repertório do dono, no lugar do slot U29 (mantido como está). Desfeito: o U29 voltou a ser slot mantido, com o nome lido da pedaleira ("RIPPIN'"). Os testes seguintes guardam e devolvem `setlist.json` e `user-presets.json`.
+- 60 testes passando; ainda sem versão nova nem commit.
+
+### 2026-12-08 (versão 0.5.0)
+- Versão 0.5.0: aba Meus presets, importar/exportar `.tsl`, abas pelo teclado, tudo pelo teclado e leitor de telas.
+- Prints do README refeitos nos 6 idiomas (a aba agora se chama "Presets") e um novo, `08-my-presets.png`. No Windows: `bin\screenshots.ps1` (usa as fontes do sistema para os símbolos; o `bin/screenshots` do Linux ganhou o mesmo print).
+- README nos 6 idiomas: seção "Guardar os seus presets", atalhos novos e a nota de teclado e leitor de telas.
+
 ## Próximos passos
-1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
+1. **Repetir a gravação** de um patch com a versão corrigida, num slot sem importância (o U01 já foi restaurado). A gravação do repertório já foi testada pelo dono.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.
 3. "Ouvir na GT-1": enviar o patch só para o temporário, sem gravar.
 4. Revisão das traduções por falantes nativos.

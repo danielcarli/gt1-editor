@@ -26,6 +26,13 @@ Rectangle {
         Text { text: "▾"; color: Pal.muted; font.pixelSize: 13; anchors.verticalCenter: parent.verticalCenter }
     }
     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: list.open() }
+    Press {
+        id: opener
+        role: Accessible.ComboBox
+        name: (picker.block.title || "") + ": " + (picker.block.type || "")
+        description: picker.current.inspiredBy || ""
+        onActivated: list.open()
+    }
 
     Popup {
         id: list
@@ -33,27 +40,44 @@ Rectangle {
         width: 380
         height: Math.min(view.contentHeight + 16, 460)
         padding: 8
+        focus: true
+        // The keyboard starts on the type in use; arrows move, Enter picks.
+        onOpened: {
+            view.focusIndex = (picker.block.types || []).indexOf(picker.block.type)
+            view.positionViewAtIndex(view.focusIndex, ListView.Center)
+            const item = view.itemAtIndex(view.focusIndex)
+            if (item) item.press.forceActiveFocus(Qt.TabFocusReason)
+        }
+        onClosed: opener.forceActiveFocus(Qt.TabFocusReason)
         background: Rectangle { radius: 16; color: "#1f1d1b"; border.color: Pal.line }
         contentItem: ListView {
             id: view
+            property int focusIndex: 0 // the row that takes Tab (see Press)
             clip: true
             spacing: 2
             model: picker.block.types || []
-            currentIndex: (picker.block.types || []).indexOf(picker.block.type)
-            Component.onCompleted: positionViewAtIndex(currentIndex, ListView.Center)
             ScrollBar.vertical: ScrollBar {}
             delegate: Rectangle {
                 id: rowItem
                 required property int index
                 required property string modelData
                 readonly property var entry: library.gearFor(picker.block.id, modelData)
-                readonly property bool current: index === view.currentIndex
+                readonly property bool current: modelData === picker.block.type
+                property alias press: rowPress
                 width: view.width - 10; height: 50; radius: 10
                 color: current ? "#3a352f" : (hov.containsMouse ? "#2a2724" : "transparent")
                 border.color: current ? theme.accent : "transparent"
                 MouseArea {
                     id: hov; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                     onClicked: { patch.setType(picker.block.id, rowItem.modelData); list.close() }
+                }
+                Press {
+                    id: rowPress
+                    container: view; index: rowItem.index
+                    role: Accessible.ListItem; name: rowItem.modelData; selected: rowItem.current
+                    description: [rowItem.entry.inspiredBy || "", rowItem.entry.summary || ""].filter(t => t !== "").join(". ")
+                    ringColor: Pal.text
+                    onActivated: { patch.setType(picker.block.id, rowItem.modelData); list.close() }
                 }
                 GearArt { x: 8; anchors.verticalCenter: parent.verticalCenter; width: 54; height: 38; spec: rowItem.entry.illustration || ({}) }
                 Column {
@@ -71,6 +95,7 @@ Rectangle {
                     visible: !!rowItem.entry.type
                     ink: Pal.text; fill: "#1f1d1b"
                     entry: rowItem.entry.type ? rowItem.entry : null
+                    tabStop: false // the row reads the same text
                 }
             }
         }

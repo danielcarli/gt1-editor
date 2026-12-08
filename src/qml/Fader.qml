@@ -21,6 +21,13 @@ FocusScope {
     activeFocusOnTab: true
     Accessible.role: Accessible.Slider
     Accessible.name: param.label
+    Accessible.description: fader.source.format(blockId, param.id, value) + (param.unit ? " " + param.unit : "")
+    Accessible.focusable: true
+    readonly property int from: param.min
+    readonly property int to: param.max
+    readonly property int stepSize: 1
+    readonly property int minimumValue: from
+    readonly property int maximumValue: to
 
     Rectangle {
         id: track

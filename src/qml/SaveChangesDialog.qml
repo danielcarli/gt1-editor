@@ -12,6 +12,8 @@ Popup {
     signal cancelChosen()
 
     modal: true
+    focus: true
+    onOpened: saveButton.press.forceActiveFocus(Qt.TabFocusReason)
     anchors.centerIn: Overlay.overlay
     width: Math.min(440, (Overlay.overlay ? Overlay.overlay.width : 480) - 40)
     padding: 24
@@ -34,16 +36,20 @@ Popup {
         Text { id: t; anchors.centerIn: parent; text: b.label; color: b.primary ? Pal.cream : Pal.ink; font.family: Pal.ui; font.pixelSize: 14; font.weight: Font.DemiBold }
         HoverHandler { id: h; cursorShape: Qt.PointingHandCursor }
         TapHandler { onTapped: b.clicked() }
+        property alias press: bPress
+        Press { id: bPress; name: b.label; ringColor: Pal.ink; onActivated: b.clicked() }
     }
 
     contentItem: Column {
         spacing: 14
         Text {
+            Accessible.role: Accessible.StaticText; Accessible.name: text
             width: parent.width; wrapMode: Text.WordWrap
             text: dlg.fromPedal ? qsTr("Load the patch from the GT-1?") : qsTr("Save changes?")
             color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 20
         }
         Text {
+            Accessible.role: Accessible.StaticText; Accessible.name: text
             width: parent.width; wrapMode: Text.WordWrap; lineHeight: 1.15
             text: (dlg.fromPedal && device.patchName ? qsTr("The GT-1 switched to \"%1\".").arg(device.patchName) + " " : "")
                   + qsTr("The preset \"%1\" has unsaved changes. Save them first?").arg(patch.name)
@@ -54,7 +60,7 @@ Popup {
             spacing: 8
             Btn { label: qsTr("Cancel"); onClicked: dlg.choose(() => dlg.cancelChosen()) }
             Btn { label: qsTr("Don't save"); onClicked: dlg.choose(() => dlg.discardChosen()) }
-            Btn { label: qsTr("Save"); primary: true; onClicked: dlg.choose(() => dlg.saveChosen()) }
+            Btn { id: saveButton; label: qsTr("Save"); primary: true; onClicked: dlg.choose(() => dlg.saveChosen()) }
         }
     }
 }

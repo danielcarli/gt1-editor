@@ -58,7 +58,7 @@ Item {
             Layout.preferredWidth: 210
             Layout.fillHeight: true
             spacing: 4
-            Text { text: qsTr("Help"); color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5; bottomPadding: 4 }
+            Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: qsTr("Help"); color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5; bottomPadding: 4 }
             Field {
                 width: parent.width
                 placeholder: qsTr("Search all types")
@@ -68,6 +68,7 @@ Item {
             Repeater {
                 model: page.categories
                 Rectangle {
+                    Press { role: Accessible.RadioButton; checkable: true; checked: parent.current; name: modelData[1]; onActivated: page.category = modelData[0] }
                     readonly property bool current: !page.query && page.category === modelData[0]
                     width: parent.width; height: 34; radius: 10
                     color: current ? Pal.cream : (catHover.hovered ? "#262421" : "transparent")
@@ -85,6 +86,7 @@ Item {
             Layout.fillHeight: true
             spacing: 10
             Text {
+                Accessible.role: Accessible.StaticText; Accessible.name: text
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 visible: !page.infoPage
@@ -96,7 +98,9 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: 22; color: Pal.cream
+                KeyScroll { target: namesFlick; name: qsTr("Names on the GT-1") }
                 Flickable {
+                    id: namesFlick
                     anchors.fill: parent
                     contentHeight: names.height + 48
                     clip: true
@@ -105,25 +109,25 @@ Item {
                     Column {
                         id: names
                         x: 28; y: 24; width: parent.width - 56; spacing: 14
-                        Text { text: qsTr("Names on the GT-1"); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5 }
+                        Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: qsTr("Names on the GT-1"); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5 }
                         Repeater {
                             model: [
                                 qsTr("The GT-1 display shows patch names with up to 16 characters: plain letters, numbers and common symbols. It has no accents."),
                                 qsTr("So the editor always shows a name the way the pedal will: an accented letter becomes the plain letter, and a character the pedal cannot show becomes \"?\". Upper and lower case both work."),
                                 qsTr("Amp, effect and parameter names stay in English, exactly as on the pedal, whatever the language of the editor.")
                             ]
-                            Text { width: names.width; wrapMode: Text.WordWrap; text: modelData; color: Pal.ink; font.family: Pal.ui; font.pixelSize: 15; lineHeight: 1.2 }
+                            Text { Accessible.role: Accessible.StaticText; Accessible.name: text; width: names.width; wrapMode: Text.WordWrap; text: modelData; color: Pal.ink; font.family: Pal.ui; font.pixelSize: 15; lineHeight: 1.2 }
                         }
                         SectionLabel { text: qsTr("Examples"); color: Pal.inkMuted; topPadding: 6 }
                         Repeater {
                             model: ["Ação", "Ñandú", "Sonífera Ilha", "Coração Pirata", "Straße", "Café ☕", "Uma música muito comprida"]
                             Row {
                                 spacing: 14
-                                Text { width: 220; elide: Text.ElideRight; text: modelData; color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 15; anchors.verticalCenter: parent.verticalCenter }
+                                Text { Accessible.role: Accessible.StaticText; Accessible.name: text; width: 220; elide: Text.ElideRight; text: modelData; color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 15; anchors.verticalCenter: parent.verticalCenter }
                                 Text { text: "→"; color: Pal.inkMuted; font.pixelSize: 15; anchors.verticalCenter: parent.verticalCenter }
                                 Rectangle {
                                     width: shown.implicitWidth + 16; height: 28; radius: 6; color: "#1d1c1a"
-                                    Text { id: shown; anchors.centerIn: parent; text: patch.displayName(modelData); color: "#9fe0a0"; font.family: Pal.mono; font.pixelSize: 14 }
+                                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; id: shown; anchors.centerIn: parent; text: patch.displayName(modelData); color: "#9fe0a0"; font.family: Pal.mono; font.pixelSize: 14 }
                                 }
                             }
                         }
@@ -134,6 +138,7 @@ Item {
             }
             GridView {
                 id: grid
+                property int focusIndex: 0 // the row that takes Tab (see Press)
                 visible: !page.infoPage
                 Layout.fillWidth: true
                 Layout.fillHeight: true
@@ -143,12 +148,30 @@ Item {
                 model: page.shown
                 boundsBehavior: Flickable.StopAtBounds
                 ScrollBar.vertical: ScrollBar {}
+                Accessible.role: Accessible.List
+                Accessible.name: qsTr("Help")
+                // One Tab stop: the arrows walk the cards and show each one
+                // in the panel.
                 delegate: Item {
+                    id: cell
                     required property var modelData
+                    required property int index
+                    property alias press: cardPress
                     width: grid.cellWidth; height: grid.cellHeight
                     Rectangle {
                         anchors.fill: parent; anchors.margins: 5
                         radius: 16
+                        Press {
+                            id: cardPress
+                            container: grid; index: cell.index
+                            columns: Math.max(1, Math.floor(grid.width / grid.cellWidth))
+                            role: Accessible.ListItem
+                            name: cell.modelData.type + ", " + (cell.modelData.inspiredBy || qsTr("BOSS original design"))
+                            description: cell.modelData.summary || ""
+                            selected: parent.current
+                            onEntered: page.selected = cell.modelData
+                            onActivated: page.selected = cell.modelData
+                        }
                         readonly property bool current: page.same(page.selected, modelData)
                         color: current ? Pal.cream : (cardHover.hovered ? "#262421" : Pal.panel)
                         border.color: current ? Pal.cream : Pal.lineSoft
@@ -177,7 +200,9 @@ Item {
             radius: 22
             color: Pal.cream
             visible: page.selected !== null && !page.infoPage
+            KeyScroll { target: cardFlick; name: page.selected ? page.selected.type : "" }
             Flickable {
+                id: cardFlick
                 anchors.fill: parent
                 contentHeight: card.height + 40
                 clip: true

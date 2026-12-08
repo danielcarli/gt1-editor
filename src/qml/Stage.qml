@@ -32,7 +32,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             Row {
                 spacing: 8
-                Text { text: stage.block.title; color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: stage.height < 360 ? 22 : 28; font.letterSpacing: -1 }
+                Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: stage.block.title; color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: stage.height < 360 ? 22 : 28; font.letterSpacing: -1 }
                 HelpButton {
                     visible: !stage.block.type && !!stage.help.type
                     anchors.verticalCenter: parent.verticalCenter
@@ -40,7 +40,7 @@ Rectangle {
                     entry: stage.help.type ? stage.help : null
                 }
             }
-            Text { text: stage.block.label; color: Pal.muted; font.family: Pal.ui; font.pixelSize: 13 }
+            Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: stage.block.label; color: Pal.muted; font.family: Pal.ui; font.pixelSize: 13 }
         }
         TypePicker {
             visible: (stage.block.types || []).length > 0
@@ -64,7 +64,7 @@ Rectangle {
             id: noticeRow
             anchors.centerIn: parent; spacing: 8
             Rectangle { width: 7; height: 7; radius: 3.5; color: Pal.amber; anchors.verticalCenter: parent.verticalCenter }
-            Text { visible: stage.width >= 900; text: qsTr("Edits stay here until you write to the GT-1"); color: Pal.amber; font.family: Pal.ui; font.pixelSize: 12 }
+            Text { Accessible.role: Accessible.StaticText; Accessible.name: text; visible: stage.width >= 900; text: qsTr("Edits stay here until you write to the GT-1"); color: Pal.amber; font.family: Pal.ui; font.pixelSize: 12 }
         }
         HoverHandler { id: noticeHover }
         ToolTipText { visible: noticeHover.hovered; text: qsTr("Turning knobs here does not change the pedal. Use Write to GT-1… to store the preset in a user slot.") }

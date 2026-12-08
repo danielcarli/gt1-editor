@@ -63,6 +63,7 @@ Popup {
     }
 
     modal: true
+    focus: true
     anchors.centerIn: Overlay.overlay
     width: Math.min(480, (Overlay.overlay ? Overlay.overlay.width : 520) - 40)
     padding: 24
@@ -83,6 +84,7 @@ Popup {
         Text { id: t; anchors.centerIn: parent; text: b.label; color: b.primary ? Pal.cream : Pal.ink; font.family: Pal.ui; font.pixelSize: 14; font.weight: Font.DemiBold }
         HoverHandler { id: h; cursorShape: b.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor }
         TapHandler { enabled: b.enabled; onTapped: b.clicked() }
+        Press { name: b.label; ringColor: Pal.ink; onActivated: b.clicked() }
     }
     // Replace the preset it came from, or save a new one.
     component Choice: Rectangle {
@@ -104,19 +106,22 @@ Popup {
         }
         HoverHandler { id: ch; cursorShape: Qt.PointingHandCursor }
         TapHandler { onTapped: c.picked() }
+        Press { role: Accessible.RadioButton; name: c.label; checkable: true; checked: c.current; ringColor: Pal.ink; onActivated: c.picked() }
     }
 
     contentItem: Column {
         spacing: 14
         Text {
+            Accessible.role: Accessible.StaticText; Accessible.name: text
             width: parent.width; wrapMode: Text.WordWrap
             text: dlg.editOnly ? qsTr("Edit name and notes") : qsTr("Save to My presets")
             color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 20
         }
         Text {
+            Accessible.role: Accessible.StaticText; Accessible.name: text
             width: parent.width; wrapMode: Text.WordWrap; lineHeight: 1.15
             visible: !dlg.editOnly
-            text: qsTr("The whole patch is kept on this computer, every block and value. Find it in Presets › My presets.")
+            text: qsTr("The whole patch is kept on this computer, every block and value. Find it in the My presets tab.")
             color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 13
         }
 
@@ -142,6 +147,8 @@ Popup {
                     anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14
                     verticalAlignment: TextInput.AlignVCenter
                     maximumLength: 60
+                    activeFocusOnTab: true
+                    Accessible.role: Accessible.EditableText
                     color: Pal.ink; selectionColor: Pal.ink; selectedTextColor: Pal.cream
                     font.family: Pal.ui; font.pixelSize: 15
                     clip: true
@@ -149,6 +156,7 @@ Popup {
                     onAccepted: dlg.accept()
                 }
                 Text {
+                    Accessible.role: Accessible.StaticText; Accessible.name: text
                     anchors.fill: nameInput; verticalAlignment: Text.AlignVCenter
                     visible: nameInput.text === "" && !nameInput.activeFocus
                     text: qsTr("e.g. Clean for the verses"); color: "#80000000"
@@ -159,10 +167,10 @@ Popup {
             Row {
                 visible: !dlg.editOnly
                 spacing: 8
-                Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("On the GT-1"); color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 12 }
+                Text { Accessible.role: Accessible.StaticText; Accessible.name: text; anchors.verticalCenter: parent.verticalCenter; text: qsTr("On the GT-1"); color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 12 }
                 Rectangle {
                     width: gtName.implicitWidth + 16; height: 24; radius: 6; color: "#1d1c1a"
-                    Text { id: gtName; anchors.centerIn: parent; text: patch.name || "—"; color: "#9fe0a0"; font.family: Pal.mono; font.pixelSize: 13 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; id: gtName; anchors.centerIn: parent; text: patch.name || "—"; color: "#9fe0a0"; font.family: Pal.mono; font.pixelSize: 13 }
                 }
             }
         }
@@ -186,6 +194,12 @@ Popup {
                         color: Pal.ink; selectionColor: Pal.ink; selectedTextColor: Pal.cream
                         font.family: Pal.ui; font.pixelSize: 13
                         Accessible.name: qsTr("Notes")
+                        Accessible.role: Accessible.EditableText
+                        Accessible.multiLine: true
+                        activeFocusOnTab: true
+                        // Tab leaves the notes instead of typing a tab.
+                        Keys.onTabPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
+                        Keys.onBacktabPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
                         onCursorRectangleChanged: {
                             if (cursorRectangle.y < notesFlick.contentY) notesFlick.contentY = cursorRectangle.y
                             else if (cursorRectangle.y + cursorRectangle.height > notesFlick.contentY + notesFlick.height)
@@ -194,6 +208,7 @@ Popup {
                     }
                 }
                 Text {
+                    Accessible.role: Accessible.StaticText; Accessible.name: text
                     x: 12; y: 12; width: parent.width - 24; wrapMode: Text.WordWrap
                     visible: notesInput.text === "" && !notesInput.activeFocus
                     text: qsTr("Song, guitar, where to use it…"); color: "#80000000"

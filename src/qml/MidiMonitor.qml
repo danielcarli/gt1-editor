@@ -13,12 +13,14 @@ Rectangle {
     component Chip: Rectangle {
         property alias text: t.text
         property bool checked: false
+        property bool toggle: false
         signal clicked()
         height: 24; width: t.width + 20; radius: 12
         color: checked ? Qt.rgba(theme.accent.r, theme.accent.g, theme.accent.b, 0.15) : "transparent"
         border.color: checked ? theme.accent : Pal.line
         Text { id: t; anchors.centerIn: parent; color: parent.checked ? theme.accent : Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: parent.clicked() }
+        Press { name: t.text; checkable: parent.toggle; checked: parent.checked; onActivated: parent.clicked() }
     }
 
     Row {
@@ -29,7 +31,7 @@ Rectangle {
     }
     Row {
         anchors.right: parent.right; anchors.rightMargin: 10; y: 5; spacing: 6
-        Chip { text: qsTr("Show polling"); checked: device.log.showBackground; onClicked: device.log.showBackground = !device.log.showBackground }
+        Chip { text: qsTr("Show polling"); toggle: true; checked: device.log.showBackground; onClicked: device.log.showBackground = !device.log.showBackground }
         Chip { text: qsTr("Clear"); onClicked: device.log.clear() }
         Chip { text: mon.collapsed ? qsTr("Expand") : qsTr("Collapse"); onClicked: mon.collapsed = !mon.collapsed }
     }
@@ -38,6 +40,8 @@ Rectangle {
     ListView {
         id: list
         visible: !mon.collapsed
+        Accessible.role: Accessible.List
+        Accessible.name: qsTr("MIDI monitor")
         anchors.fill: parent; anchors.topMargin: 38; anchors.bottomMargin: 4
         clip: true
         model: device.log
@@ -48,6 +52,8 @@ Rectangle {
         onCountChanged: if (stick) positionViewAtEnd()
         delegate: Item {
             width: ListView.view.width; height: 20
+            Accessible.role: Accessible.ListItem
+            Accessible.name: time + " " + (outgoing ? "OUT" : "IN") + " " + summary
             Row {
                 x: 12; spacing: 12; anchors.verticalCenter: parent.verticalCenter
                 Text { width: 92; text: time; color: Pal.faint; font.family: Pal.mono; font.pixelSize: 12 }

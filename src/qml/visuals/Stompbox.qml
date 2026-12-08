@@ -89,6 +89,7 @@ Item {
                 border.color: "#8a8985"; border.width: 2
             }
             MouseArea { id: footArea; anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: stomp.source.toggle(stomp.block.id) }
+            Press { tabStop: stomp.source === patch; role: Accessible.CheckBox; name: (stomp.block.title || "") + " ON"; checkable: true; checked: stomp.source.isOn(stomp.block.id); ringRadius: 10; onActivated: stomp.source.toggle(stomp.block.id) }
         }
     }
 }

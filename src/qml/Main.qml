@@ -39,7 +39,10 @@ ApplicationWindow {
         }
     }
 
-    property string tab: "editor" // editor, presets, setlist, help, credits
+    property string tab: "editor" // one of tabIds
+    readonly property var tabIds: ["editor", "mine", "presets", "setlist", "help", "credits"]
+    // Tabs by keyboard, as in a web browser.
+    function stepTab(delta) { tab = tabIds[(tabIds.indexOf(tab) + delta + tabIds.length) % tabIds.length] }
     // Single-key shortcuts must not fire while typing a name or a search.
     readonly property bool typing: activeFocusItem !== null && activeFocusItem.hasOwnProperty("cursorPosition")
 
@@ -79,11 +82,10 @@ ApplicationWindow {
             saveDialog.open()
         }
     }
-    // Shows the owner's presets in the Presets tab, on a given one.
+    // Shows the My presets tab, on a given preset.
     function showUserPresets(id) {
-        win.tab = "presets"
-        presetsLoader.item.source = "mine"
-        if (id) presetsLoader.item.selectedMineId = id
+        win.tab = "mine"
+        if (id) mineLoader.item.selectedMineId = id
     }
     property string lastUserPreset: ""
     // Switching patch on the GT-1 loads it into the editor.
@@ -132,6 +134,13 @@ ApplicationWindow {
     Shortcut { sequences: [StandardKey.Save]; context: Qt.ApplicationShortcut; onActivated: win.savePatch() }
     Shortcut { sequences: [StandardKey.SaveAs]; context: Qt.ApplicationShortcut; onActivated: saveDialog.open() }
     Shortcut { sequence: "Ctrl+B"; context: Qt.ApplicationShortcut; autoRepeat: false; onActivated: userPresetDialog.begin() }
+    Shortcut { sequences: ["Ctrl+Tab", "Ctrl+PgDown"]; context: Qt.ApplicationShortcut; onActivated: win.stepTab(1) }
+    Shortcut { sequences: ["Ctrl+Shift+Tab", "Ctrl+Shift+Backtab", "Ctrl+PgUp"]; context: Qt.ApplicationShortcut; onActivated: win.stepTab(-1) }
+    // Ctrl+1 … Ctrl+8: that tab; Ctrl+9: the last one.
+    Repeater {
+        model: 9
+        Item { Shortcut { sequence: "Ctrl+" + (index + 1); context: Qt.ApplicationShortcut; enabled: index === 8 || index < win.tabIds.length; onActivated: win.tab = win.tabIds[index === 8 ? win.tabIds.length - 1 : index] } }
+    }
     Shortcut { sequence: "F1"; context: Qt.ApplicationShortcut; onActivated: win.tab = "help" }
     function moveSelected(delta) {
         const ids = patch.blocks.map(b => b.id)
@@ -190,6 +199,8 @@ ApplicationWindow {
         if (dialog === "saveuserpreset") win.screenshotUserPresets(0)
         if (dialog === "mypresets") win.showUserPresets(userPresets.presets.length ? userPresets.presets[userPresets.presets.length - 1].id : "")
         if (dialog === "saveuserpreset") userPresetDialog.begin()
+        // import:<file.tsl>, a path with forward slashes
+        if (dialog.startsWith("import:")) { win.tab = "mine"; mineLoader.item.importFiles(["file:///" + dialog.slice(7).replace(/^\//, "")]) }
         if (dialog === "pedalswitch") { patch.setValue("preamp", "gain", 80); win.guarded(() => pedal.openCurrent(), true) }
         if (dialog.startsWith("help:")) {
             const h = dialog.slice(5).split(","); win.tab = "help"; const help = helpLoader.item; help.category = h[0]
@@ -241,15 +252,15 @@ ApplicationWindow {
                         Rectangle { width: 7; height: 12; radius: 4; color: theme.accent; y: 6 }
                         Rectangle { width: 7; height: 15; radius: 4; color: Pal.taupe; y: 1.5 }
                     }
-                    Text { text: "gt1"; color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 20 }
-                    Text { text: "editor"; color: Pal.muted; font.family: Pal.ui; font.pixelSize: 15; Layout.leftMargin: -6 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: "gt1"; color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 20 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: "editor"; color: Pal.muted; font.family: Pal.ui; font.pixelSize: 15; Layout.leftMargin: -6 }
                     Rectangle {
                         Layout.leftMargin: 14
                         implicitWidth: tabRow.width + 8; implicitHeight: 34; radius: 17; color: Pal.panel; border.color: Pal.line
                         Row {
                             id: tabRow; anchors.centerIn: parent; spacing: 2
                             Repeater {
-                                model: [["editor", qsTr("Editor")], ["presets", qsTr("Presets")], ["setlist", setList.count ? qsTr("Set list") + " · " + setList.count : qsTr("Set list")], ["help", qsTr("Help")], ["credits", qsTr("Credits")]]
+                                model: [["editor", qsTr("Editor")], ["mine", userPresets.count ? qsTr("My presets") + " · " + userPresets.count : qsTr("My presets")], ["presets", qsTr("Presets")], ["setlist", setList.count ? qsTr("Set list") + " · " + setList.count : qsTr("Set list")], ["help", qsTr("Help")], ["credits", qsTr("Credits")]]
                                 Rectangle {
                                     readonly property bool current: win.tab === modelData[0]
                                     width: tabText.implicitWidth + 26; height: 28; radius: 14
@@ -257,6 +268,8 @@ ApplicationWindow {
                                     Text { id: tabText; anchors.centerIn: parent; text: modelData[1]; color: parent.current ? Pal.ink : Pal.text; font.family: Pal.ui; font.weight: parent.current ? Font.DemiBold : Font.Normal; font.pixelSize: 13 }
                                     HoverHandler { id: tabHover }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.tab = modelData[0] }
+                                    // A radio button: Windows only reports a tab as selected while it has the focus.
+                                    Press { role: Accessible.RadioButton; name: modelData[1]; checkable: true; checked: parent.current; onActivated: win.tab = modelData[0] }
                                 }
                             }
                         }
@@ -279,6 +292,7 @@ ApplicationWindow {
                                 SequentialAnimation on opacity { running: device.state === "searching" || device.state === "connecting"; loops: Animation.Infinite; NumberAnimation { to: 0.25; duration: 600 } NumberAnimation { to: 1; duration: 600 } }
                             }
                             Text {
+                                Accessible.role: Accessible.StaticText; Accessible.name: text
                                 width: Math.min(implicitWidth, win.narrow ? 120 : 360); elide: Text.ElideRight
                                 text: device.state === "connected" ? "GT-1" : win.stateText[device.state]
                                 color: Pal.text; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 13; font.letterSpacing: 1.2; font.capitalization: Font.AllUppercase
@@ -289,6 +303,7 @@ ApplicationWindow {
                         implicitWidth: rc.width + 28; implicitHeight: 32; radius: 16; color: "transparent"; border.color: Pal.line
                         Text { id: rc; anchors.centerIn: parent; text: qsTr("Reconnect"); color: Pal.text; font.family: Pal.ui; font.pixelSize: 13 }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: device.reconnect() }
+                        Press { name: qsTr("Reconnect"); onActivated: device.reconnect() }
                     }
                 }
                 Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Pal.lineSoft }
@@ -311,7 +326,7 @@ ApplicationWindow {
                 StackLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    currentIndex: ["editor", "presets", "setlist", "help", "credits"].indexOf(win.tab)
+                    currentIndex: win.tabIds.indexOf(win.tab)
 
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -383,15 +398,23 @@ ApplicationWindow {
 
                 // Built at start-up, behind the splash (see PageLoader).
                 PageLoader {
+                    id: mineLoader
+                    tabName: "mine"; order: 0
+                    sourceComponent: PresetsPage {
+                        source: "mine"
+                        onLoadRequested: recipe => win.guarded(() => { patch.loadRecipe(recipe); win.tab = "editor" })
+                    }
+                }
+                PageLoader {
                     id: presetsLoader
-                    tabName: "presets"; order: 0
+                    tabName: "presets"; order: 1
                     sourceComponent: PresetsPage {
                         onLoadRequested: recipe => win.guarded(() => { patch.loadRecipe(recipe); win.tab = "editor" })
                     }
                 }
-                PageLoader { id: setListLoader; tabName: "setlist"; order: 1; sourceComponent: SetListPage {} }
-                PageLoader { id: helpLoader; tabName: "help"; order: 2; sourceComponent: HelpPage {} }
-                PageLoader { id: creditsLoader; tabName: "credits"; order: 3; sourceComponent: CreditsPage {} }
+                PageLoader { id: setListLoader; tabName: "setlist"; order: 2; sourceComponent: SetListPage {} }
+                PageLoader { id: helpLoader; tabName: "help"; order: 3; sourceComponent: HelpPage {} }
+                PageLoader { id: creditsLoader; tabName: "credits"; order: 4; sourceComponent: CreditsPage {} }
                 }
             }
 
@@ -404,16 +427,21 @@ ApplicationWindow {
                 Row {
                     anchors.verticalCenter: parent.verticalCenter; x: 16; spacing: 18
                     Text {
+                        Accessible.role: Accessible.StaticText; Accessible.name: text
+                        // The connection, read out when it changes.
+                        onTextChanged: () => Accessible.announce(text)
                         text: win.stateText[device.state] + (device.error ? ": " + win.errorText(device.error) : "")
                         color: device.state === "connected" ? Pal.green : Pal.muted; font.family: Pal.ui; font.pixelSize: 12
                     }
-                    Text { visible: !win.narrow; text: device.portName ? qsTr("Port %1").arg(device.portName) : qsTr("No port"); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
-                    Text { visible: pedal.status !== ""; text: pedal.status; color: pedal.failed ? Pal.red : Pal.amber; font.family: Pal.ui; font.pixelSize: 12 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; visible: !win.narrow; text: device.portName ? qsTr("Port %1").arg(device.portName) : qsTr("No port"); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text
+                           onTextChanged: () => { if (text !== "") Accessible.announce(text) }
+                           visible: pedal.status !== ""; text: pedal.status; color: pedal.failed ? Pal.red : Pal.amber; font.family: Pal.ui; font.pixelSize: 12 }
                 }
                 Row {
                     anchors.right: parent.right; anchors.rightMargin: 16; anchors.verticalCenter: parent.verticalCenter
                     spacing: 0
-                    Text { visible: !win.narrow; text: qsTr("Unofficial editor · "); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; visible: !win.narrow; text: qsTr("Unofficial editor · "); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
                     // The version: click to look for an update.
                     Text {
                         id: versionLink
@@ -422,8 +450,7 @@ ApplicationWindow {
                         font.family: Pal.ui; font.pixelSize: 12; font.underline: versionHover.hovered
                         HoverHandler { id: versionHover; cursorShape: Qt.PointingHandCursor }
                         TapHandler { onTapped: updatePopup.opened ? updatePopup.close() : updatePopup.open() }
-                        Accessible.role: Accessible.Button
-                        Accessible.name: qsTr("Check for updates")
+                        Press { name: qsTr("Check for updates") + ", " + versionLink.text; ringRadius: 4; onActivated: updatePopup.opened ? updatePopup.close() : updatePopup.open() }
                         ToolTip.visible: versionHover.hovered && !updatePopup.opened
                         ToolTip.delay: 500
                         ToolTip.text: qsTr("Check for updates")
@@ -436,8 +463,9 @@ ApplicationWindow {
                         font.family: Pal.ui; font.pixelSize: 12; font.underline: creditsHover.hovered
                         HoverHandler { id: creditsHover; cursorShape: Qt.PointingHandCursor }
                         TapHandler { onTapped: win.tab = "credits" }
+                        Press { role: Accessible.Link; name: qsTr("Credits"); ringRadius: 4; onActivated: win.tab = "credits" }
                     }
-                    Text { visible: !win.narrow; text: qsTr("  ·  ? shortcuts"); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; visible: !win.narrow; text: qsTr("  ·  ? shortcuts"); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
                 }
             }
         }
@@ -447,13 +475,15 @@ ApplicationWindow {
             anchors.fill: parent
             visible: win.helpVisible
             color: "#aa000000"
+            Accessible.role: Accessible.Dialog
+            Accessible.name: qsTr("Shortcuts")
             MouseArea { anchors.fill: parent; onClicked: win.helpVisible = false }
             Rectangle {
                 anchors.centerIn: parent
                 width: 480; height: helpCol.height + 40; radius: 22; color: Pal.cream
                 Column {
                     id: helpCol; x: 24; y: 20; width: parent.width - 48; spacing: 8
-                    Text { text: qsTr("Shortcuts"); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: qsTr("Shortcuts"); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24 }
                     Repeater {
                         model: [
                             ["1 … 0", qsTr("Select a block")],
@@ -467,13 +497,19 @@ ApplicationWindow {
                             ["Ctrl+O", qsTr("Open a preset")],
                             ["Ctrl+S", qsTr("Save the preset")],
                             ["Ctrl+B", qsTr("Save to My presets")],
+                            ["Tab", qsTr("Next control (Enter or Space: press it)")],
+                            ["← ↑ ↓ →", qsTr("Move in a list (Alt+↑ ↓: move a song)")],
+                            ["Ctrl+Tab", qsTr("Next tab (with Shift: previous)")],
+                            ["Ctrl+1…9", qsTr("Go to a tab (9: the last one)")],
                             ["F1", qsTr("Help: every amp and effect")],
                             ["?", qsTr("Show or hide this help")],
                             ["Q", qsTr("Quit")]
                         ]
                         Row {
                             spacing: 14
-                            Rectangle { width: 64; height: 24; radius: 6; color: Pal.ink
+                            Accessible.role: Accessible.StaticText
+                            Accessible.name: modelData[0] + ": " + modelData[1]
+                            Rectangle { width: 76; height: 24; radius: 6; color: Pal.ink
                                 Text { anchors.centerIn: parent; text: modelData[0]; color: Pal.cream; font.family: Pal.mono; font.pixelSize: 12 } }
                             Text { text: modelData[1]; color: Pal.ink; font.family: Pal.ui; font.pixelSize: 14; anchors.verticalCenter: parent.verticalCenter }
                         }

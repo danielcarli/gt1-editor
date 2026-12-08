@@ -69,6 +69,9 @@ Item {
         property string label
         property bool primary: false
         property bool current: false
+        // What a screen reader says, when the label is only a sign.
+        property string spoken
+        property bool choice: false // one of a set: says whether it is the chosen one
         signal clicked()
         implicitWidth: pillText.implicitWidth + 28; implicitHeight: 34; radius: 17
         opacity: enabled ? 1 : 0.4
@@ -78,6 +81,7 @@ Item {
         Text { id: pillText; anchors.centerIn: parent; text: pill.label; color: pill.primary ? theme.accentForeground : (pill.current ? Pal.ink : Pal.text); font.family: Pal.ui; font.pixelSize: 13; font.weight: pill.primary ? Font.DemiBold : Font.Normal }
         HoverHandler { id: pillHover; cursorShape: pill.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor }
         TapHandler { enabled: pill.enabled; onTapped: pill.clicked() }
+        Press { name: pill.spoken || pill.label; role: pill.choice ? Accessible.RadioButton : Accessible.Button; checkable: pill.choice; checked: pill.current; onActivated: pill.clicked() }
     }
 
     RowLayout {
@@ -98,8 +102,9 @@ Item {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
                     spacing: 0
-                    Text { Layout.fillWidth: true; elide: Text.ElideRight; text: qsTr("Set list"); color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; Layout.fillWidth: true; elide: Text.ElideRight; text: qsTr("Set list"); color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5 }
                     Text {
+                        Accessible.role: Accessible.StaticText; Accessible.name: text
                         Layout.fillWidth: true; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
                         text: qsTr("%1 of %2 slots · %3 to %4").arg(setList.count).arg(setList.room).arg(setList.slotLabel(0)).arg(setList.count ? setList.slotLabel(setList.count - 1) : setList.slotLabel(0))
                         color: Pal.muted; font.family: Pal.ui; font.pixelSize: 13
@@ -108,13 +113,15 @@ Item {
                 // First slot: where the list starts on the GT-1.
                 Row {
                     spacing: 6
-                    Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("Start at"); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
-                    Pill { label: "−"; enabled: !page.working && setList.firstSlot > 0; onClicked: setList.firstSlot = setList.firstSlot - 1 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Start at"); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+                    Pill { label: "−"; spoken: qsTr("Start one slot earlier"); enabled: !page.working && setList.firstSlot > 0; onClicked: setList.firstSlot = setList.firstSlot - 1 }
                     Rectangle {
                         width: 52; height: 34; radius: 8; color: "#1d1c1a"
                         Text { anchors.centerIn: parent; text: setList.slotLabel(0); color: "#9fe0a0"; font.family: Pal.mono; font.pixelSize: 14 }
+                        Accessible.role: Accessible.StaticText
+                        Accessible.name: qsTr("Start at") + " " + setList.slotLabel(0)
                     }
-                    Pill { label: "+"; enabled: !page.working && setList.firstSlot < setList.capacity - 1; onClicked: setList.firstSlot = setList.firstSlot + 1 }
+                    Pill { label: "+"; spoken: qsTr("Start one slot later"); enabled: !page.working && setList.firstSlot < setList.capacity - 1; onClicked: setList.firstSlot = setList.firstSlot + 1 }
                 }
                 Pill { label: qsTr("Read from the GT-1"); enabled: page.connected && !page.working; onClicked: page.readFromUnit() }
                 Pill { label: qsTr("Clear"); enabled: !page.working && setList.count > 0; onClicked: setList.clear() }
@@ -126,6 +133,7 @@ Item {
                 }
             }
             Text {
+                Accessible.role: Accessible.StaticText; Accessible.name: text
                 Layout.fillWidth: true; wrapMode: Text.WordWrap
                 visible: !page.connected
                 text: device.state === "connected" ? qsTr("Reading the patch names…") : qsTr("Connect the GT-1 to write the set list. You can build and order it now.")
@@ -133,6 +141,7 @@ Item {
             }
 
             Text {
+                Accessible.role: Accessible.StaticText; Accessible.name: text
                 Layout.fillWidth: true; wrapMode: Text.WordWrap
                 visible: win.setListNotice !== ""
                 text: win.setListNotice
@@ -140,6 +149,7 @@ Item {
             }
             ListView {
                 id: list
+                property int focusIndex: 0 // the row that takes Tab (see Press)
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
@@ -148,13 +158,66 @@ Item {
                 boundsBehavior: Flickable.StopAtBounds
                 ScrollBar.vertical: ScrollBar {}
                 move: Transition { NumberAnimation { properties: "y"; duration: 120 } }
+                Accessible.role: Accessible.List
+                Accessible.name: qsTr("Set list")
+                // After a move or a removal by keyboard the rows are rebuilt:
+                // the focus goes back to the song at `to`, or to its button
+                // `button` (0 up, 1 down) when that was what moved it.
+                function refocus(to, button) {
+                    Qt.callLater(() => {
+                        if (count === 0) return
+                        focusIndex = Math.max(0, Math.min(count - 1, to))
+                        positionViewAtIndex(focusIndex, ListView.Contain)
+                        const item = itemAtIndex(focusIndex)
+                        if (!item) return
+                        const b = button === undefined ? null : item.buttonPress(button)
+                        if (b && b.enabled) b.forceActiveFocus(Qt.TabFocusReason)
+                        else item.press.forceActiveFocus(Qt.TabFocusReason)
+                    })
+                }
 
                 delegate: Rectangle {
                     id: row
                     required property var modelData
                     required property int index
                     readonly property string replaced: page.slotName(index)
+                    property alias press: rowPress
                     width: list.width - 10; height: 56; radius: 14
+                    function buttonPress(i) {
+                        const b = buttonRepeater.itemAt(i)
+                        return b ? b.press : null
+                    }
+                    function shift(delta, button) {
+                        const to = index + delta
+                        if (page.working || to < 0 || to >= page.entries.length) return
+                        const view = list // this row is gone once the list changes
+                        setList.move(index, to)
+                        view.refocus(to, button)
+                    }
+                    function drop() {
+                        if (page.working) return
+                        const at = index, view = list
+                        setList.removeAt(at)
+                        view.refocus(at)
+                    }
+                    // Arrows walk the list; Alt+Up / Alt+Down move the song to
+                    // another slot; Delete takes it out. Tab goes on to this
+                    // row's own buttons (up, down, remove), then leaves the list.
+                    Press {
+                        id: rowPress
+                        container: list; index: row.index
+                        role: Accessible.ListItem
+                        name: setList.slotLabel(row.index) + " " + rowTitle.text + ", " + rowSub.text
+                        description: replacedText.visible ? replacedText.text : ""
+                        onOtherKey: event => {
+                            const alt = event.modifiers & (Qt.AltModifier | Qt.ControlModifier)
+                            if (alt && event.key === Qt.Key_Up) row.shift(-1)
+                            else if (alt && event.key === Qt.Key_Down) row.shift(1)
+                            else if (event.key === Qt.Key_Delete || event.key === Qt.Key_Backspace) row.drop()
+                            else return
+                            event.accepted = true
+                        }
+                    }
                     color: dragArea.drag.active ? "#33302c" : (rowHover.hovered ? "#262421" : Pal.panel)
                     border.color: dragArea.drag.active ? theme.accent : Pal.lineSoft
                     z: dragArea.drag.active ? 2 : 1
@@ -197,6 +260,7 @@ Item {
                         Row {
                             width: parent.width; spacing: 8
                             Text {
+                                id: rowTitle
                                 width: Math.min(implicitWidth, parent.width - rowTag.width - 8); elide: Text.ElideRight
                                 // A custom slot shows what the GT-1 holds there now.
                                 text: row.custom ? (page.connected && row.replaced ? row.replaced : row.modelData.patchName) || "—" : row.modelData.song
@@ -205,6 +269,7 @@ Item {
                             Tag { id: rowTag; custom: row.custom; user: !!row.modelData.user; anchors.verticalCenter: parent.verticalCenter }
                         }
                         Text {
+                            id: rowSub
                             width: parent.width; elide: Text.ElideRight
                             text: row.custom ? qsTr("Kept as it is on the GT-1") : (row.modelData.user ? qsTr("My preset") : row.modelData.artist) + "  ·  " + row.modelData.patchName
                             color: Pal.muted; font.family: Pal.ui; font.pixelSize: 11
@@ -212,6 +277,7 @@ Item {
                     }
                     // What is in that slot now and will be replaced.
                     Text {
+                        id: replacedText
                         anchors.right: buttons.left; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter
                         width: 140; elide: Text.ElideRight; horizontalAlignment: Text.AlignRight
                         visible: page.connected && !row.custom
@@ -223,8 +289,12 @@ Item {
                         anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
                         spacing: 2
                         Repeater {
+                            id: buttonRepeater
                             model: [["↑", -1], ["↓", 1], ["×", 0]]
                             Rectangle {
+                                required property var modelData
+                                required property int index
+                                property alias press: buttonPress
                                 width: 28; height: 28; radius: 14
                                 readonly property bool ok: !page.working && (modelData[1] === 0 || (row.index + modelData[1] >= 0 && row.index + modelData[1] < page.entries.length))
                                 opacity: ok ? 1 : 0.3
@@ -234,6 +304,14 @@ Item {
                                 TapHandler {
                                     enabled: parent.ok
                                     onTapped: modelData[1] === 0 ? setList.removeAt(row.index) : setList.move(row.index, row.index + modelData[1])
+                                }
+                                // Tab stops only in the row that has the focus:
+                                // 97 rows of three buttons would be too many.
+                                Press {
+                                    id: buttonPress
+                                    tabStop: list.focusIndex === row.index; enabled: parent.ok
+                                    name: [qsTr("Move up"), qsTr("Remove"), qsTr("Move down")][modelData[1] + 1] + ": " + rowTitle.text
+                                    onActivated: modelData[1] === 0 ? row.drop() : row.shift(modelData[1], parent.index)
                                 }
                             }
                         }
@@ -262,7 +340,7 @@ Item {
                 anchors.margins: 16
                 spacing: 10
 
-                Text { text: qsTr("Add songs"); color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 18 }
+                Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: qsTr("Add songs"); color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 18 }
                 Field {
                     Layout.fillWidth: true
                     placeholder: qsTr("Search song, artist, guitarist")
@@ -273,20 +351,25 @@ Item {
                     spacing: 6
                     Repeater {
                         model: page.regions
-                        Pill { implicitHeight: 28; label: modelData[1]; current: page.region === modelData[0]; onClicked: page.region = modelData[0] }
+                        Pill { implicitHeight: 28; choice: true; label: modelData[1]; current: page.region === modelData[0]; onClicked: page.region = modelData[0] }
                     }
                 }
                 ListView {
                     id: choiceList
+                    property int focusIndex: 0 // the row that takes Tab (see Press)
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
                     model: page.choices
                     boundsBehavior: Flickable.StopAtBounds
                     ScrollBar.vertical: ScrollBar {}
+                    Accessible.role: Accessible.List
+                    Accessible.name: qsTr("Add songs")
                     delegate: Rectangle {
                         id: choice
                         required property var modelData
+                        required property int index
+                        property alias press: choicePress
                         readonly property bool inList: setList.ids.indexOf(modelData.id) >= 0
                         readonly property bool canAdd: inList || setList.count < setList.room
                         width: choiceList.width - 10; height: 46; radius: 10
@@ -310,9 +393,17 @@ Item {
                         }
                         HoverHandler { id: choiceHover; cursorShape: choice.canAdd && !page.working ? Qt.PointingHandCursor : Qt.ArrowCursor }
                         TapHandler { enabled: choice.canAdd && !page.working; onTapped: setList.toggle(choice.modelData.id) }
+                        Press {
+                            id: choicePress
+                            container: choiceList; index: choice.index
+                            role: Accessible.CheckBox; checkable: true; checked: choice.inList
+                            name: choice.modelData.song + ", " + (choice.modelData.user ? qsTr("My preset") : choice.modelData.artist)
+                            onActivated: if (choice.canAdd && !page.working) setList.toggle(choice.modelData.id)
+                        }
                     }
                 }
                 Text {
+                    Accessible.role: Accessible.StaticText; Accessible.name: text
                     Layout.fillWidth: true; wrapMode: Text.WordWrap
                     text: setList.count >= setList.room
                           ? qsTr("The list is full: the GT-1 has %1 user slots from %2 to U99.").arg(setList.room).arg(setList.slotLabel(0))
@@ -327,14 +418,17 @@ Item {
     Popup {
         id: readConfirm
         modal: true
+        focus: true
+        onOpened: readCancel.forceActiveFocus(Qt.TabFocusReason)
         anchors.centerIn: Overlay.overlay
         width: Math.min(460, (Overlay.overlay ? Overlay.overlay.width : 500) - 40)
         padding: 24
         background: Rectangle { radius: 22; color: Pal.cream }
         contentItem: Column {
             spacing: 14
-            Text { width: parent.width; wrapMode: Text.WordWrap; text: qsTr("Read the set list from the GT-1?"); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 20 }
+            Text { Accessible.role: Accessible.StaticText; Accessible.name: text; width: parent.width; wrapMode: Text.WordWrap; text: qsTr("Read the set list from the GT-1?"); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 20 }
             Text {
+                Accessible.role: Accessible.StaticText; Accessible.name: text
                 width: parent.width; wrapMode: Text.WordWrap
                 text: qsTr("The list here is replaced by the 99 patches on the GT-1, U01 to U99. Nothing is written to the pedal.")
                 color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 14
@@ -346,12 +440,14 @@ Item {
                     Text { id: cancelText; anchors.centerIn: parent; text: qsTr("Cancel"); color: Pal.ink; font.family: Pal.ui; font.pixelSize: 14; font.weight: Font.DemiBold }
                     HoverHandler { id: cancelHover; cursorShape: Qt.PointingHandCursor }
                     TapHandler { onTapped: readConfirm.close() }
+                    Press { id: readCancel; name: qsTr("Cancel"); ringColor: Pal.ink; onActivated: readConfirm.close() }
                 }
                 Rectangle {
                     width: readText.implicitWidth + 32; height: 40; radius: 20; color: "#1d1c1a"
                     Text { id: readText; anchors.centerIn: parent; text: qsTr("Read from the GT-1"); color: Pal.cream; font.family: Pal.ui; font.pixelSize: 14; font.weight: Font.DemiBold }
                     HoverHandler { cursorShape: Qt.PointingHandCursor }
                     TapHandler { onTapped: { readConfirm.close(); win.readSetListFromUnit() } }
+                    Press { name: qsTr("Read from the GT-1"); ringColor: Pal.ink; onActivated: { readConfirm.close(); win.readSetListFromUnit() } }
                 }
             }
         }
@@ -361,6 +457,16 @@ Item {
     Popup {
         id: writeList
         modal: true
+        focus: true
+        // The keyboard starts on "I understand"; then on the button left.
+        function focusStep() {
+            if (!opened) return
+            if (stage === "confirm") understoodPress.forceActiveFocus(Qt.TabFocusReason)
+            else if (stage === "working") stopButton.press.forceActiveFocus(Qt.TabFocusReason)
+            else closeButton.press.forceActiveFocus(Qt.TabFocusReason)
+        }
+        onOpened: focusStep()
+        onStageChanged: Qt.callLater(focusStep)
         anchors.centerIn: Overlay.overlay
         width: Math.min(560, (Overlay.overlay ? Overlay.overlay.width : 600) - 40)
         height: Math.min(620, (Overlay.overlay ? Overlay.overlay.height : 700) - 40)
@@ -405,6 +511,8 @@ Item {
             Text { id: dbText; anchors.centerIn: parent; text: db.label; color: db.primary ? Pal.cream : Pal.ink; font.family: Pal.ui; font.pixelSize: 14; font.weight: Font.DemiBold }
             HoverHandler { id: dbHover; cursorShape: db.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor }
             TapHandler { enabled: db.enabled; onTapped: db.clicked() }
+            property alias press: dbPress
+            Press { id: dbPress; name: db.label; ringColor: Pal.ink; onActivated: db.clicked() }
         }
 
         contentItem: ColumnLayout {
@@ -412,8 +520,9 @@ Item {
             anchors.margins: 24
             spacing: 12
 
-            Text { text: qsTr("Write the set list"); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5 }
+            Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: qsTr("Write the set list"); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5 }
             Text {
+                Accessible.role: Accessible.StaticText; Accessible.name: text
                 Layout.fillWidth: true; wrapMode: Text.WordWrap
                 text: writeList.stage === "confirm"
                       ? qsTr("%n user slots will be replaced, from %1 to %2. Each one is backed up before it is written.", "", page.toWrite)
@@ -451,8 +560,9 @@ Item {
                     required property int index
                     readonly property bool written: writeList.stage === "done" ? index < writeList.done : (writeList.stage === "working" && index < pedal.batchDone)
                     width: ListView.view.width - 10; height: 30
-                    Text { x: 0; anchors.verticalCenter: parent.verticalCenter; text: setList.slotLabel(parent.index); color: Pal.inkMuted; font.family: Pal.mono; font.pixelSize: 12 }
+                    Text { Accessible.role: Accessible.StaticText; Accessible.name: text; x: 0; anchors.verticalCenter: parent.verticalCenter; text: setList.slotLabel(parent.index); color: Pal.inkMuted; font.family: Pal.mono; font.pixelSize: 12 }
                     Text {
+                        Accessible.role: Accessible.StaticText; Accessible.name: text
                         x: 48; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 48 - 24; elide: Text.ElideRight
                         text: parent.modelData.custom
                               ? (page.slotName(parent.index) || parent.modelData.patchName || "—") + "  ·  " + qsTr("kept")
@@ -464,12 +574,14 @@ Item {
             }
 
             Text {
+                Accessible.role: Accessible.StaticText; Accessible.name: text
                 Layout.fillWidth: true; wrapMode: Text.WordWrap
                 visible: writeList.stage === "done" && pedal.adjusted.length > 0
                 text: qsTr("The GT-1 adjusted: %1").arg(pedal.adjusted.join(", "))
                 color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 12; maximumLineCount: 4; elide: Text.ElideRight
             }
             Text {
+                Accessible.role: Accessible.StaticText; Accessible.name: text
                 Layout.fillWidth: true; wrapMode: Text.WordWrap
                 visible: writeList.stage !== "working"
                 text: qsTr("Backups go to %1. Restore any slot with \"Restore a backup…\" in the editor.").arg(pedal.backupFolderShown)
@@ -483,8 +595,10 @@ Item {
                     color: writeList.understood ? "#1d1c1a" : "transparent"; border.color: "#55000000"
                     Text { anchors.centerIn: parent; visible: writeList.understood; text: "✓"; color: Pal.cream; font.pixelSize: 13 }
                     TapHandler { onTapped: writeList.understood = !writeList.understood }
+                    Press { id: understoodPress; role: Accessible.CheckBox; checkable: true; checked: writeList.understood; name: qsTr("I understand that these slots will be replaced."); ringColor: Pal.ink; onActivated: writeList.understood = !writeList.understood }
                 }
                 Text {
+                    Accessible.role: Accessible.StaticText; Accessible.name: text
                     anchors.verticalCenter: parent.verticalCenter; width: writeList.width - 100; wrapMode: Text.WordWrap
                     text: qsTr("I understand that these slots will be replaced.")
                     color: Pal.ink; font.family: Pal.ui; font.pixelSize: 13
@@ -496,11 +610,13 @@ Item {
                 spacing: 10
                 Item { Layout.fillWidth: true }
                 DlgButton {
+                    id: stopButton
                     visible: writeList.stage === "working"
                     label: qsTr("Stop after this slot")
                     onClicked: pedal.cancelBatch()
                 }
                 DlgButton {
+                    id: closeButton
                     visible: writeList.stage !== "working"
                     label: writeList.stage === "done" ? qsTr("Close") : qsTr("Cancel")
                     onClicked: writeList.close()
