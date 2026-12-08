@@ -37,10 +37,9 @@
         <file>qml/visuals/GatePlot.qml</file>
         <file>qml/visuals/GearArt.qml</file>
         <file>qml/visuals/Jack.qml</file>
-        <file>qml/visuals/ReverbRoom.qml</file>
+        <file>qml/visuals/EffectUnit.qml</file>
         <file>qml/visuals/Screw.qml</file>
         <file>qml/visuals/Stompbox.qml</file>
-        <file>qml/visuals/TapeLoop.qml</file>
         <file>qml/visuals/VolumeGauge.qml</file>
         <file>i18n/en.json</file>
         <file>i18n/pt-BR.json</file>

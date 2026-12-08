@@ -268,6 +268,11 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 ### 2026-12-08 (versão 0.5.1)
 - Versão 0.5.1: novos desenhos do reverb e do delay. Tag `v0.5.1`.
 
+### 2026-12-08 (delay e reverb como aparelhos, versão 0.5.2)
+- Delay e reverb passam a ser desenhados como aparelhos, do jeito do cabeçote do amp (`EffectUnit`, com `kind: "delay"` ou `"reverb"`): alça, gabinete, painel com jacks, knobs, LED e chave ON. No lugar da tela do alto-falante fica uma janela com o que o efeito faz: o laço de fita com REC e PLAY no delay, as ondas se espalhando no reverb.
+- `TapeLoop` e `ReverbRoom` saíram; os desenhos deles foram para dentro da janela do `EffectUnit`. A chave ON do aparelho liga e desliga o bloco e é alcançável pelo teclado, como a do amp.
+- Capturas do README regeneradas nos 6 idiomas. Versão 0.5.2, tag `v0.5.2`.
+
 ## Próximos passos
 1. **Repetir a gravação** de um patch com a versão corrigida, num slot sem importância (o U01 já foi restaurado). A gravação do repertório já foi testada pelo dono.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.
