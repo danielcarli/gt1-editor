@@ -219,6 +219,7 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 ### 2026-12-08 (troca de patch avisada duas vezes)
 - O CI do Windows falhou na v0.4.0 em `loadsThePatchTheUnitSwitchedTo` (2 avisos de troca em vez de 1). Causa, antiga: o polling do nome podia notar o patch novo antes de o Program Change ser tratado, e o Program Change contava como outra troca; no app, o patch carregaria duas vezes. Agora um anúncio (Program Change ou número) que chega logo depois de o polling já ter avisado, com o mesmo nome, é a mesma troca (`m_pollReported`, janela de 2 pollings, mínimo 500 ms). Teste `aSwitchThePollSawFirstIsReportedOnce`.
 - `--screenshot` travava no Windows (e a etapa do CI que abre o app empacotado falhava): sem splash, nada acordava a espera pela compilação do QML em `main.cpp`. Um timer de 10 ms acorda essa espera.
+- Versão 0.4.1 (a tag v0.4.0 ficou sem release: o CI do Windows falhou nela).
 
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.

@@ -1,5 +1,5 @@
 pkgname=gt1-editor
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='Free, unofficial editor for the BOSS GT-1 multi-effects pedal'
 arch=('x86_64' 'aarch64')
