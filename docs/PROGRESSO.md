@@ -214,11 +214,11 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 ### 2026-12-07 (build nativo no Windows; preset do usuário salvo várias vezes)
 - Scripts de Windows: `binuild.ps1`, `bin	est.ps1` e `binun.ps1` (configuração em `bin\env.ps1`), com Qt 6.8.3 MinGW e MinGW 13.1 instalados por `aqtinstall` em `D:\Qt` (ou `GT1_QT_DIR` / `GT1_MINGW_DIR`). Na máquina do dono: build sem avisos, 58 testes passando, editor abrindo e conectando na GT-1 real (confirma o pareamento de portas no Windows 11). O CI continua com MSVC.
 - "Salvar em Meus presets" criava vários presets iguais: a janela continuava aceitando Enter e cliques enquanto fechava (animação), e cada um salvava de novo como preset novo. Agora ela aceita uma vez por abertura (`accepted`); Ctrl+B não repete com a tecla segurada nem reabre a janela aberta. Reproduzido com 3 Enters seguidos: antes 3 presets, depois 1.
-- O modo `--screenshot` (offscreen) não funciona no Windows: trava sem gerar a imagem. Os prints continuam sendo feitos no Linux.
 - Versão 0.4.0.
 
 ### 2026-12-08 (troca de patch avisada duas vezes)
 - O CI do Windows falhou na v0.4.0 em `loadsThePatchTheUnitSwitchedTo` (2 avisos de troca em vez de 1). Causa, antiga: o polling do nome podia notar o patch novo antes de o Program Change ser tratado, e o Program Change contava como outra troca; no app, o patch carregaria duas vezes. Agora um anúncio (Program Change ou número) que chega logo depois de o polling já ter avisado, com o mesmo nome, é a mesma troca (`m_pollReported`, janela de 2 pollings, mínimo 500 ms). Teste `aSwitchThePollSawFirstIsReportedOnce`.
+- `--screenshot` travava no Windows (e a etapa do CI que abre o app empacotado falhava): sem splash, nada acordava a espera pela compilação do QML em `main.cpp`. Um timer de 10 ms acorda essa espera.
 
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.

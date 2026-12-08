@@ -150,8 +150,14 @@ int main(int argc, char *argv[]) {
     QQmlIncubationController incubation;
     engine.setIncubationController(&incubation);
     QQmlComponent component(&engine, QUrl("qrc:/qml/Main.qml"), QQmlComponent::Asynchronous);
-    while (component.isLoading())
-        QCoreApplication::processEvents(QEventLoop::WaitForMoreEvents);
+    {
+        // Wakes the wait below: with no splash (screenshots) nothing else does,
+        // and on Windows it then slept past the end of the loading for good.
+        QTimer wake;
+        wake.start(10);
+        while (component.isLoading())
+            QCoreApplication::processEvents(QEventLoop::WaitForMoreEvents);
+    }
     std::unique_ptr<QObject> root(component.isReady() ? component.createWithInitialProperties({{"visible", false}}) : nullptr);
     auto *window = qobject_cast<QQuickWindow *>(root.get());
     if (!window) {
