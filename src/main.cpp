@@ -43,7 +43,7 @@ int main(int argc, char *argv[]) {
 
     QGuiApplication app(argc, argv);
     app.setApplicationName("gt1-editor");
-    app.setApplicationVersion("0.4.1");
+    app.setApplicationVersion("0.5.0");
 
     // Matches the window to gt1-editor.desktop, so the compositor (Wayland
     // app_id) and the launcher pick up the installed icon.
@@ -56,11 +56,11 @@ int main(int argc, char *argv[]) {
     QCommandLineOption shotOption("screenshot", "Render offscreen, save a PNG and quit.", "file");
     QCommandLineOption sizeOption("size", "Window size for --screenshot, WIDTHxHEIGHT.", "size", "1342x714");
     QCommandLineOption selectOption("select", "Block to select for --screenshot.", "block");
-    QCommandLineOption tabOption("tab", "Tab to show for --screenshot: editor, presets, setlist, help, credits.", "tab");
+    QCommandLineOption tabOption("tab", "Tab to show for --screenshot: editor, mine, presets, setlist, help, credits.", "tab");
     QCommandLineOption languageOption("language", "Interface language (en, pt-BR, fr, de, es, it) instead of the system's.", "code");
     QCommandLineOption offlineOption("offline", "Do not look for the GT-1 (reproducible screenshots).");
     QCommandLineOption setListOption("setlist", "Set list for --screenshot: comma-separated preset ids, or custom:NAME for a kept slot (not saved).", "ids");
-    QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, setlist, filter:<country>,<genre family>, help:<category>,<type>, update, pedalswitch, restore:<backup.bin>, mypresets, saveuserpreset.", "dialog");
+    QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, setlist, filter:<country>,<genre family>, help:<category>,<type>, update, pedalswitch, restore:<backup.bin>, mypresets, saveuserpreset, import:<file.tsl>.", "dialog");
     cli.addOptions({shotOption, sizeOption, selectOption, tabOption, setListOption, dialogOption, offlineOption, languageOption});
     cli.process(app);
 
