@@ -17,6 +17,7 @@ HEADERS += \
     src/app/theme.h \
     src/app/translator.h \
     src/app/updater.h \
+    src/app/userpresets.h \
     src/app/splash.h
 
 SOURCES += \
@@ -28,6 +29,7 @@ SOURCES += \
     src/app/theme.cpp \
     src/app/translator.cpp \
     src/app/updater.cpp \
+    src/app/userpresets.cpp \
     src/app/splash.cpp
 
 RESOURCES += src/resources.qrc

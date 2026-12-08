@@ -55,6 +55,8 @@ public:
     // A suggested preset recipe: {"patchName", "chain": [{"block", "type", "params": {…}}]}.
     // Blocks in the recipe are switched on and ordered as listed; the rest are
     // switched off. Parameter names follow docs (display units).
+    // A recipe with a "tsl" object (toTslParams(), as the owner's own presets
+    // keep it) is that whole patch instead; "patchName" still renames it.
     static Patch fromRecipe(const QJsonObject &recipe);
     // What fromRecipe() would skip: unknown blocks, types and parameters.
     static QStringList recipeProblems(const QJsonObject &recipe);

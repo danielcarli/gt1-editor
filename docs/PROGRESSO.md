@@ -200,6 +200,22 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - Medido (offscreen): carga de ~1,5 s + ~1,8 s de splash até assentar; depois disso nenhuma pausa acima de 80 ms. Antes: splash de ~1,5 s e ~4 s de travadas com a janela já aberta.
 - Versão 0.3.6.
 
+### 2026-12-07 (Meus presets, splash animada, sliders arrastáveis)
+- **Meus presets:** no editor, "Salvar em Meus presets…" (Ctrl+B) guarda o patch inteiro (todos os parâmetros, via `toTslParams`) com nome e notas em `user-presets.json`, na pasta de dados do app (`UserPresets`, em `src/app`). Se o patch veio de um preset do usuário, a janela oferece substituí-lo ou salvar como novo; depois disso Ctrl+S também atualiza esse preset.
+- A aba "Presets sugeridos" virou "Presets", com duas áreas: Sugeridos e Meus presets. Em Meus presets: busca por nome e notas, cadeia com os valores na ordem do bloco, abrir no editor, pôr no repertório, editar nome e notas, excluir (com confirmação; sai também do repertório).
+- Receita com `tsl` (`Patch::fromRecipe`) é o patch salvo inteiro; os ids `user:<hex>` entram no repertório e na gravação em lote como os sugeridos, e a leitura do repertório da GT-1 reconhece os nomes deles. Teste `keepsTheOwnersPresets`.
+- **Splash animada:** as três barrinhas acendem uma a uma, ficam acesas, apagam uma a uma, em ciclo de 2,4 s (`Splash::barLevel`), até a interface assentar.
+- Para a animação não congelar, `main.cpp` não usa mais `engine.load()`: o QML compila fora da thread principal, a janela é criada escondida e as páginas (`PageLoader`, agora assíncrono) são montadas em fatias de ~12 ms; a janela só aparece com tudo pronto. Criar a raiz de forma assíncrona deixava a janela vazia, por isso só as páginas são fatiadas.
+- Causa da maior parte da demora ao abrir: `Library::presets()`/`gear()` convertiam a lista inteira a cada acesso por índice do QML (O(n²) ao filtrar). Agora as listas são convertidas uma vez por idioma. Medido (offscreen, container Debian/Qt 6.8.2): compilação ~30 ms, janela ~50 ms, páginas ~90 ms em fatias de no máximo 15 ms (antes ~1,5 s de bloqueio).
+- **Sliders arrastáveis:** cada parâmetro da lista à direita do editor tem uma bolinha; clicar na barra leva ao valor, arrastar ajusta, duplo clique volta ao padrão. O slider clicado recebe o teclado e as setas funcionam como nos knobs (Shift ×10, Home/End). A lista não é mais recriada a cada valor (o arraste quebrava).
+- `--dialog mypresets` e `--dialog saveuserpreset` para screenshots.
+- Falta: o dono testar no Windows (abertura, splash, Meus presets) e refazer os prints do README (`bin/screenshots`; a aba agora se chama "Presets").
+
+### 2026-12-07 (build nativo no Windows; preset do usuário salvo várias vezes)
+- Scripts de Windows: `binuild.ps1`, `bin	est.ps1` e `binun.ps1` (configuração em `bin\env.ps1`), com Qt 6.8.3 MinGW e MinGW 13.1 instalados por `aqtinstall` em `D:\Qt` (ou `GT1_QT_DIR` / `GT1_MINGW_DIR`). Na máquina do dono: build sem avisos, 58 testes passando, editor abrindo e conectando na GT-1 real (confirma o pareamento de portas no Windows 11). O CI continua com MSVC.
+- "Salvar em Meus presets" criava vários presets iguais: a janela continuava aceitando Enter e cliques enquanto fechava (animação), e cada um salvava de novo como preset novo. Agora ela aceita uma vez por abertura (`accepted`); Ctrl+B não repete com a tecla segurada nem reabre a janela aberta. Reproduzido com 3 Enters seguidos: antes 3 presets, depois 1.
+- O modo `--screenshot` (offscreen) não funciona no Windows: trava sem gerar a imagem. Os prints continuam sendo feitos no Linux.
+
 ## Próximos passos
 1. **Repetir a gravação** com a versão corrigida, num slot sem importância (o U01 já foi restaurado). Depois, testar o repertório com 2 ou 3 músicas em slots sem importância.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

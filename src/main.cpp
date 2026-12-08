@@ -7,7 +7,9 @@
 #include <QLocalServer>
 #include <QLocalSocket>
 #include <QQmlApplicationEngine>
+#include <QQmlComponent>
 #include <QQmlEngine>
+#include <QQmlIncubator>
 #include <QQmlContext>
 #include <QQuickStyle>
 #include <QQuickWindow>
@@ -26,6 +28,7 @@
 #include "app/splash.h"
 #include "app/translator.h"
 #include "app/updater.h"
+#include "app/userpresets.h"
 #include "core/gt1device.h"
 #include "platform/rtmidibackend.h"
 
@@ -57,7 +60,7 @@ int main(int argc, char *argv[]) {
     QCommandLineOption languageOption("language", "Interface language (en, pt-BR, fr, de, es, it) instead of the system's.", "code");
     QCommandLineOption offlineOption("offline", "Do not look for the GT-1 (reproducible screenshots).");
     QCommandLineOption setListOption("setlist", "Set list for --screenshot: comma-separated preset ids, or custom:NAME for a kept slot (not saved).", "ids");
-    QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, setlist, filter:<country>,<genre family>, help:<category>,<type>, update, pedalswitch, restore:<backup.bin>.", "dialog");
+    QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, setlist, filter:<country>,<genre family>, help:<category>,<type>, update, pedalswitch, restore:<backup.bin>, mypresets, saveuserpreset.", "dialog");
     cli.addOptions({shotOption, sizeOption, selectOption, tabOption, setListOption, dialogOption, offlineOption, languageOption});
     cli.process(app);
 
@@ -115,6 +118,8 @@ int main(int argc, char *argv[]) {
     SetList setList(cli.isSet(setListOption) ? QString() : SetList::defaultFile());
     for (const QString &id : cli.value(setListOption).split(',', Qt::SkipEmptyParts))
         SetList::isCustom(id) ? setList.addCustom(SetList::customName(id)) : setList.add(id);
+    // The owner's own presets; screenshots keep them in memory, like the set list.
+    UserPresets userPresets(&patch, cli.isSet(shotOption) ? QString() : UserPresets::defaultFile());
     library.setLanguage(translator.language());
     QObject::connect(&translator, &Translator::changed, &library, [&] { library.setLanguage(translator.language()); });
 
@@ -133,13 +138,35 @@ int main(int argc, char *argv[]) {
     engine.rootContext()->setContextProperty("library", &library);
     engine.rootContext()->setContextProperty("pedal", &pedal);
     engine.rootContext()->setContextProperty("setList", &setList);
+    engine.rootContext()->setContextProperty("userPresets", &userPresets);
     engine.rootContext()->setContextProperty("updater", &updater);
     engine.rootContext()->setContextProperty("screenshotMode", screenshot);
-    engine.load(QUrl("qrc:/qml/Main.qml"));
-    if (engine.rootObjects().isEmpty())
+
+    // The interface is built in slices instead of at one go (engine.load), so
+    // the splash keeps animating: the QML is compiled off the main thread, the
+    // window is made (hidden), then this loop drives the building of the pages
+    // ~12 ms at a time (PageLoader is asynchronous). The window shows only once
+    // everything is built.
+    QQmlIncubationController incubation;
+    engine.setIncubationController(&incubation);
+    QQmlComponent component(&engine, QUrl("qrc:/qml/Main.qml"), QQmlComponent::Asynchronous);
+    while (component.isLoading())
+        QCoreApplication::processEvents(QEventLoop::WaitForMoreEvents);
+    std::unique_ptr<QObject> root(component.isReady() ? component.createWithInitialProperties({{"visible", false}}) : nullptr);
+    auto *window = qobject_cast<QQuickWindow *>(root.get());
+    if (!window) {
+        for (const QQmlError &error : component.errors())
+            qWarning().noquote() << error.toString();
         return 1;
+    }
+    while (incubation.incubatingObjectCount() > 0) {
+        incubation.incubateFor(12);
+        QCoreApplication::processEvents();
+    }
+    // From now on, anything built later is spliced between the window's frames.
+    engine.setIncubationController(window->incubationController());
+    window->setVisible(true);
     {
-        auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
         QObject::connect(&instanceServer, &QLocalServer::newConnection, window, [&instanceServer, window] {
             while (QLocalSocket *other = instanceServer.nextPendingConnection())
                 QObject::connect(other, &QLocalSocket::disconnected, other, &QObject::deleteLater);
@@ -156,7 +183,6 @@ int main(int argc, char *argv[]) {
         // first frames still paint them all. The splash stays in front until
         // the interface is settled: 300 ms in a row without the event loop
         // stalling, or 6 s at most.
-        auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
         QObject::connect(window, &QQuickWindow::frameSwapped, splash.get(), [&splash] {
             auto *settle = new QTimer(splash.get());
             settle->setInterval(15);
@@ -180,7 +206,6 @@ int main(int argc, char *argv[]) {
         device.start();
 
     if (cli.isSet(shotOption)) {
-        auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
         const auto size = cli.value(sizeOption).split('x');
         if (size.size() == 2)
             window->resize(size[0].toInt(), size[1].toInt());

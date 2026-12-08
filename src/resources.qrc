@@ -6,6 +6,7 @@
         <file>qml/Field.qml</file>
         <file>qml/TypePicker.qml</file>
         <file>qml/UpdatePopup.qml</file>
+        <file>qml/UserPresetDialog.qml</file>
         <file>qml/WriteDialog.qml</file>
         <file>qml/PresetsPage.qml</file>
         <file>qml/SetListPage.qml</file>

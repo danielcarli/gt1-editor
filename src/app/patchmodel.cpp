@@ -170,9 +170,10 @@ void PatchModel::moveBlock(const QString &blockId, int toIndex) {
         changed();
 }
 
-void PatchModel::replace(const gt1::Patch &patch, const QUrl &url) {
+void PatchModel::replace(const gt1::Patch &patch, const QUrl &url, const QString &userPresetId) {
     m_patch = patch;
     m_fileUrl = url;
+    m_userPresetId = userPresetId;
     m_dirty = false;
     ++m_revision;
     emit revisionChanged();
@@ -226,8 +227,28 @@ bool PatchModel::saveFile(const QUrl &url) {
 }
 
 void PatchModel::loadRecipe(const QVariantMap &recipe) {
+    const QString id = recipe.value("id").toString();
+    // The owner's preset is saved as it is; a suggestion is not saved anywhere.
+    if (id.startsWith(QLatin1String("user:"))) {
+        replace(gt1::Patch::fromRecipe(QJsonObject::fromVariantMap(recipe)), {}, id);
+        return;
+    }
     replace(gt1::Patch::fromRecipe(QJsonObject::fromVariantMap(recipe)), {});
     m_dirty = true;
+}
+
+void PatchModel::savedAsUserPreset(const QString &id) {
+    m_userPresetId = id;
+    m_dirty = false;
+    ++m_revision;
+    emit revisionChanged();
+}
+
+void PatchModel::userPresetRemoved(const QString &id) {
+    if (id.isEmpty() || id != m_userPresetId)
+        return;
+    m_userPresetId.clear();
+    changed(); // saved nowhere now
 }
 
 void PatchModel::loadPatch(const gt1::Patch &patch) {

@@ -19,8 +19,10 @@ public:
 
     QString language() const { return m_language; }
     void setLanguage(const QString &language);
-    QVariantList gear() const;
-    QVariantList presets() const;
+    // Converted once per language: QML reads these lists element by element,
+    // and each read used to convert the whole list again.
+    QVariantList gear() const { return m_gearList; }
+    QVariantList presets() const { return m_presetList; }
 
     // Encyclopedia entry for a block type; FX1/FX2 share "fx". Empty when unknown.
     Q_INVOKABLE QVariantMap gearFor(const QString &blockId, const QString &typeName) const;
@@ -32,8 +34,10 @@ signals:
 
 private:
     QVariantMap localized(const QJsonObject &entry) const;
+    void rebuild();
 
     QString m_language = QStringLiteral("en");
     QJsonArray m_gear;
     QJsonArray m_presets;
+    QVariantList m_gearList, m_presetList;
 };

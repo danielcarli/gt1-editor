@@ -4,13 +4,22 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import "visuals"
 
-// Suggested presets: classic tones and the best-known guitar songs of the world,
-// Brazil, France, Germany, Spain and Italy, the gear each guitarist used, and a
-// GT-1 signal chain to start from (src/data/presets.json). Filtered by country
-// and genre; songs can go into the set list.
+// Two libraries, picked at the top:
+// - Suggested presets: classic tones and the best-known guitar songs of the
+//   world, Brazil, France, Germany, Spain and Italy, the gear each guitarist
+//   used, and a GT-1 signal chain to start from (src/data/presets.json).
+//   Filtered by country and genre.
+// - My presets: the owner's own, saved from the editor (UserPresets), with a
+//   name and notes; renamed or deleted here.
+// Both load into the editor and go into the set list.
 Item {
     id: page
     signal loadRequested(var recipe)
+
+    // "suggested" or "mine"
+    property string source: "suggested"
+    readonly property bool mine: source === "mine"
+    onSourceChanged: search.text = ""
 
     property string query: ""
     // Two filters: the country a song comes from, and its genre, picked by
@@ -43,6 +52,21 @@ Item {
         return !q || [p.song, p.artist, p.guitarist, String(p.year)].join(" ").toLowerCase().indexOf(q) >= 0
     }
     readonly property var shown: all.filter(p => matches(p, region, family, genre))
+
+    // The owner's presets, searched by name, notes and name on the GT-1.
+    readonly property var mineAll: userPresets.presets
+    readonly property var mineShown: {
+        const q = query.trim().toLowerCase()
+        return mineAll.filter(p => !q || [p.title, p.notes, p.patchName].join(" ").toLowerCase().indexOf(q) >= 0)
+    }
+    property string selectedMineId: ""
+    readonly property var selectedMine: mineShown.find(p => p.id === selectedMineId) || (mineShown.length ? mineShown[0] : null)
+    // What the grid and the detail panel show.
+    readonly property var current: mine ? selectedMine : selected
+    function dateText(iso) {
+        if (!iso) return ""
+        return new Date(iso).toLocaleDateString(Qt.locale(translator.language), Locale.ShortFormat)
+    }
     // How many a chip would show, keeping the other filters.
     function regionCount(r) { return all.filter(p => matches(p, r, family, genre)).length }
     function familyCount(f) { return all.filter(p => matches(p, region, f, "")).length }
@@ -82,14 +106,43 @@ Item {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
                     spacing: 0
-                    Text { Layout.fillWidth: true; Layout.minimumWidth: 0; elide: Text.ElideRight; text: qsTr("Suggested presets"); color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5 }
-                    Text { Layout.fillWidth: true; Layout.minimumWidth: 0; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight; text: qsTr("Classic tones, the gear behind them and a GT-1 chain to start from."); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 13 }
+                    Text { Layout.fillWidth: true; Layout.minimumWidth: 0; elide: Text.ElideRight; text: page.mine ? qsTr("My presets") : qsTr("Suggested presets"); color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 24; font.letterSpacing: -0.5 }
+                    Text {
+                        Layout.fillWidth: true; Layout.minimumWidth: 0; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
+                        text: page.mine ? qsTr("Your own patches, saved from the editor with every block and value.") : qsTr("Classic tones, the gear behind them and a GT-1 chain to start from.")
+                        color: Pal.muted; font.family: Pal.ui; font.pixelSize: 13
+                    }
                 }
                 Field {
                     id: search
                     Layout.preferredWidth: Math.min(260, page.width * 0.25)
-                    placeholder: qsTr("Search song, artist, guitarist")
+                    placeholder: page.mine ? qsTr("Search name or notes") : qsTr("Search song, artist, guitarist")
                     onTextChanged: page.query = text
+                }
+            }
+            // Which library: the suggestions or the owner's own.
+            Rectangle {
+                implicitWidth: sourceRow.width + 8; implicitHeight: 40; radius: 20
+                color: Pal.panel; border.color: Pal.line
+                Row {
+                    id: sourceRow; anchors.centerIn: parent; spacing: 2
+                    Repeater {
+                        model: [["suggested", qsTr("Suggested"), page.all.length], ["mine", qsTr("My presets"), page.mineAll.length]]
+                        Rectangle {
+                            readonly property bool current: page.source === modelData[0]
+                            width: srcText.implicitWidth + srcCount.implicitWidth + 40; height: 32; radius: 16
+                            color: current ? Pal.cream : (srcHover.hovered ? "#2e2b28" : "transparent")
+                            Row {
+                                anchors.centerIn: parent; spacing: 8
+                                Text { id: srcText; text: modelData[1]; color: parent.parent.current ? Pal.ink : Pal.text; font.family: Pal.ui; font.weight: parent.parent.current ? Font.DemiBold : Font.Normal; font.pixelSize: 14 }
+                                Text { id: srcCount; anchors.verticalCenter: parent.verticalCenter; text: modelData[2]; color: parent.parent.current ? Pal.inkMuted : Pal.faint; font.family: Pal.mono; font.pixelSize: 11 }
+                            }
+                            HoverHandler { id: srcHover }
+                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.source = modelData[0] }
+                            Accessible.role: Accessible.Button
+                            Accessible.name: modelData[1]
+                        }
+                    }
                 }
             }
             component Chip: Rectangle {
@@ -125,6 +178,7 @@ Item {
             }
 
             FilterRow {
+                visible: !page.mine
                 label: qsTr("Country")
                 Repeater {
                     model: page.regions
@@ -132,6 +186,7 @@ Item {
                 }
             }
             FilterRow {
+                visible: !page.mine
                 label: qsTr("Genre")
                 Repeater {
                     model: page.families
@@ -140,7 +195,7 @@ Item {
             }
             // The genres of the chosen family.
             FilterRow {
-                visible: page.familyGenres.length > 1
+                visible: !page.mine && page.familyGenres.length > 1
                 Repeater {
                     model: [""].concat(page.familyGenres.filter(g => page.genreCount(g) > 0 || page.genre === g))
                     Chip { small: true; label: modelData === "" ? qsTr("All") : (page.genreNames[modelData] || modelData); count: page.genreCount(modelData); current: page.genre === modelData; onPicked: page.genre = modelData }
@@ -149,9 +204,9 @@ Item {
 
             RowLayout {
                 Layout.fillWidth: true
-                Text { text: qsTr("%n presets", "", page.shown.length); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
+                Text { text: qsTr("%n presets", "", page.mine ? page.mineShown.length : page.shown.length); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 12 }
                 Text {
-                    visible: page.region !== "" || page.family !== "" || page.query.trim() !== ""
+                    visible: page.mine ? page.query.trim() !== "" : (page.region !== "" || page.family !== "" || page.query.trim() !== "")
                     text: qsTr("Clear filters"); color: theme.accent; font.family: Pal.ui; font.pixelSize: 12; font.underline: clearHover.hovered
                     HoverHandler { id: clearHover; cursorShape: Qt.PointingHandCursor }
                     TapHandler { onTapped: { page.region = ""; page.family = ""; page.genre = ""; search.text = "" } }
@@ -166,7 +221,7 @@ Item {
                 clip: true
                 cellWidth: Math.floor(width / Math.max(1, Math.floor(width / 250)))
                 cellHeight: 132
-                model: page.shown
+                model: page.mine ? page.mineShown : page.shown
                 boundsBehavior: Flickable.StopAtBounds
                 ScrollBar.vertical: ScrollBar {}
                 delegate: Item {
@@ -175,11 +230,11 @@ Item {
                     Rectangle {
                         anchors.fill: parent; anchors.margins: 5
                         radius: 16
-                        readonly property bool current: page.selected && page.selected.id === modelData.id
+                        readonly property bool current: page.current && page.current.id === modelData.id
                         color: current ? Pal.cream : (cardHover.hovered ? "#262421" : Pal.panel)
                         border.color: current ? Pal.cream : Pal.lineSoft
                         HoverHandler { id: cardHover }
-                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.selected = modelData; onDoubleClicked: page.loadRequested(modelData) }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: modelData.user ? page.selectedMineId = modelData.id : page.selected = modelData; onDoubleClicked: page.loadRequested(modelData) }
                         Rectangle {
                             visible: setList.ids.indexOf(modelData.id) >= 0
                             anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 10
@@ -191,8 +246,17 @@ Item {
                             readonly property color ink: parent.current ? Pal.ink : Pal.text
                             readonly property color sub: parent.current ? Pal.inkMuted : Pal.muted
                             Text { width: parent.width; elide: Text.ElideRight; text: modelData.song; color: parent.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 16 }
-                            Text { width: parent.width; elide: Text.ElideRight; text: modelData.artist + " · " + modelData.year; color: parent.sub; font.family: Pal.ui; font.pixelSize: 12 }
-                            Text { width: parent.width; elide: Text.ElideRight; text: modelData.guitarist; color: parent.sub; font.family: Pal.ui; font.pixelSize: 12 }
+                            // Mine: the notes' first line (or the date) and the name on the GT-1.
+                            Text {
+                                width: parent.width; elide: Text.ElideRight
+                                text: modelData.user ? ((modelData.notes || "").split("\n")[0] || qsTr("Saved %1").arg(page.dateText(modelData.updated))) : modelData.artist + " · " + modelData.year
+                                color: parent.sub; font.family: Pal.ui; font.pixelSize: 12
+                            }
+                            Text {
+                                width: parent.width; elide: Text.ElideRight
+                                text: modelData.user ? modelData.patchName : modelData.guitarist
+                                color: parent.sub; font.family: modelData.user ? Pal.mono : Pal.ui; font.pixelSize: 12
+                            }
                             Item { width: 1; height: 6 }
                             Row {
                                 spacing: 4
@@ -210,8 +274,29 @@ Item {
                 }
                 Text {
                     anchors.centerIn: parent
-                    visible: page.shown.length === 0
+                    visible: page.mine ? page.mineAll.length > 0 && page.mineShown.length === 0 : page.shown.length === 0
                     text: qsTr("No preset matches."); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 14
+                }
+                // My presets, still empty: how to make one.
+                Column {
+                    anchors.centerIn: parent
+                    width: Math.min(420, parent.width - 40)
+                    spacing: 14
+                    visible: page.mine && page.mineAll.length === 0
+                    Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; text: qsTr("No presets of your own yet"); color: Pal.text; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 18 }
+                    Text {
+                        width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; lineHeight: 1.15
+                        text: qsTr("Build a sound in the editor, then use \"Save to My presets\" (Ctrl+B). It is kept here with its name and notes, ready to load or to go into the set list.")
+                        color: Pal.muted; font.family: Pal.ui; font.pixelSize: 13
+                    }
+                    Rectangle {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: goText.implicitWidth + 32; height: 40; radius: 20
+                        color: goHover.hovered ? Qt.lighter(theme.accent, 1.1) : theme.accent
+                        Text { id: goText; anchors.centerIn: parent; text: qsTr("Go to the editor"); color: theme.accentForeground; font.family: Pal.ui; font.weight: Font.DemiBold; font.pixelSize: 14 }
+                        HoverHandler { id: goHover; cursorShape: Qt.PointingHandCursor }
+                        TapHandler { onTapped: win.tab = "editor" }
+                    }
                 }
             }
         }
@@ -222,11 +307,11 @@ Item {
             Layout.fillHeight: true
             radius: 22
             color: Pal.cream
-            visible: page.selected !== null
+            visible: page.current !== null
 
             Flickable {
                 anchors.fill: parent
-                anchors.bottomMargin: 72
+                anchors.bottomMargin: page.mine ? 118 : 72
                 contentHeight: detail.height + 32
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
@@ -235,12 +320,21 @@ Item {
                 Column {
                     id: detail
                     x: 22; y: 20; width: parent.width - 44; spacing: 14
-                    readonly property var p: page.selected || ({ chain: [], gear: { effects: [] }, sources: [] })
+                    readonly property var p: page.current || ({ chain: [], gear: { effects: [] }, sources: [] })
+                    readonly property bool user: !!p.user
 
                     Column {
                         width: parent.width; spacing: 2
                         Text { width: parent.width; wrapMode: Text.WordWrap; text: detail.p.song || ""; color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 26; font.letterSpacing: -0.5 }
-                        Text { width: parent.width; wrapMode: Text.WordWrap; text: (detail.p.artist || "") + " · " + (detail.p.year || ""); color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 14 }
+                        Text {
+                            width: parent.width; wrapMode: Text.WordWrap
+                            text: detail.user
+                                  ? (detail.p.created && detail.p.created !== detail.p.updated
+                                     ? qsTr("Saved %1 · changed %2").arg(page.dateText(detail.p.created)).arg(page.dateText(detail.p.updated))
+                                     : qsTr("Saved %1").arg(page.dateText(detail.p.updated)))
+                                  : (detail.p.artist || "") + " · " + (detail.p.year || "")
+                            color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 14
+                        }
                         // The name exactly as the GT-1 display will show it.
                         Row {
                             topPadding: 6; spacing: 8
@@ -251,10 +345,22 @@ Item {
                             }
                         }
                     }
-                    Text { width: parent.width; wrapMode: Text.WordWrap; text: detail.p.tone || ""; color: Pal.ink; font.family: Pal.ui; font.pixelSize: 14; lineHeight: 1.15 }
+                    Text { width: parent.width; visible: !detail.user; wrapMode: Text.WordWrap; text: detail.p.tone || ""; color: Pal.ink; font.family: Pal.ui; font.pixelSize: 14; lineHeight: 1.15 }
+
+                    Column {
+                        width: parent.width; spacing: 4
+                        visible: detail.user
+                        SectionLabel { text: qsTr("Notes"); color: Pal.inkMuted }
+                        Text {
+                            width: parent.width; wrapMode: Text.WordWrap; lineHeight: 1.15
+                            text: detail.p.notes || qsTr("No notes.")
+                            color: detail.p.notes ? Pal.ink : Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 14
+                        }
+                    }
 
                     Column {
                         width: parent.width; spacing: 6
+                        visible: !detail.user
                         SectionLabel { text: qsTr("Original gear") + " · " + (detail.p.guitarist || ""); color: Pal.inkMuted }
                         Repeater {
                             model: [
@@ -293,7 +399,8 @@ Item {
                                     }
                                     Text {
                                         width: parent.width; elide: Text.ElideRight
-                                        text: Object.keys(step.modelData.params || {}).map(k => k.replace(/_/g, " ") + " " + step.modelData.params[k]).join(" · ")
+                                        // My presets bring the text, in the block's order.
+                                        text: step.modelData.summary || Object.keys(step.modelData.params || {}).map(k => k.replace(/_/g, " ") + " " + step.modelData.params[k]).join(" · ")
                                         color: Pal.inkMuted; font.family: Pal.mono; font.pixelSize: 10
                                     }
                                 }
@@ -315,6 +422,7 @@ Item {
                     }
                     Column {
                         width: parent.width; spacing: 3
+                        visible: !detail.user
                         SectionLabel { text: qsTr("Sources"); color: Pal.inkMuted }
                         Repeater {
                             model: detail.p.sources || []
@@ -329,9 +437,30 @@ Item {
                     }
                 }
             }
+            // My presets: name and notes, or delete.
+            Row {
+                visible: page.mine
+                anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: setListButton.top
+                anchors.leftMargin: 14; anchors.rightMargin: 14; anchors.bottomMargin: 8
+                spacing: 8
+                component SmallButton: Rectangle {
+                    id: sb
+                    property string label
+                    property bool danger: false
+                    signal clicked()
+                    width: (parent.width - 8) / 2; height: 38; radius: 19
+                    color: sbHover.hovered ? (danger ? "#22e5484d" : "#14000000") : "transparent"
+                    border.color: danger ? "#66b3261e" : "#33000000"
+                    Text { anchors.centerIn: parent; width: parent.width - 20; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; text: sb.label; color: sb.danger ? "#b3261e" : Pal.ink; font.family: Pal.ui; font.weight: Font.DemiBold; font.pixelSize: 13 }
+                    HoverHandler { id: sbHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: sb.clicked() }
+                }
+                SmallButton { label: qsTr("Edit name and notes"); onClicked: userPresetDialog.beginEdit(page.current.id) }
+                SmallButton { label: qsTr("Delete…"); danger: true; onClicked: deleteConfirm.open() }
+            }
             Rectangle {
                 id: setListButton
-                readonly property bool inList: page.selected !== null && setList.ids.indexOf(page.selected.id) >= 0
+                readonly property bool inList: page.current !== null && setList.ids.indexOf(page.current.id) >= 0
                 readonly property bool canAdd: inList || setList.count < setList.room
                 anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: 14
                 width: setListText.implicitWidth + 32; height: 46; radius: 23
@@ -339,18 +468,63 @@ Item {
                 color: setListHover.hovered && canAdd ? "#14000000" : "transparent"; border.color: "#33000000"
                 Text {
                     id: setListText; anchors.centerIn: parent
-                    text: setListButton.inList ? qsTr("In set list · %1").arg(setList.slotLabel(setList.ids.indexOf(page.selected.id))) : qsTr("Add to set list")
+                    text: setListButton.inList ? qsTr("In set list · %1").arg(setList.slotLabel(setList.ids.indexOf(page.current.id))) : qsTr("Add to set list")
                     color: Pal.ink; font.family: Pal.ui; font.weight: Font.DemiBold; font.pixelSize: 14
                 }
                 HoverHandler { id: setListHover; cursorShape: setListButton.canAdd ? Qt.PointingHandCursor : Qt.ArrowCursor }
-                MouseArea { anchors.fill: parent; enabled: setListButton.canAdd && pedal.batchTotal === 0; onClicked: setList.toggle(page.selected.id) }
+                MouseArea { anchors.fill: parent; enabled: setListButton.canAdd && pedal.batchTotal === 0; onClicked: setList.toggle(page.current.id) }
             }
             Rectangle {
                 anchors.left: parent.left; anchors.right: setListButton.left; anchors.bottom: parent.bottom; anchors.margins: 14
                 height: 46; radius: 23; color: loadHover.hovered ? Qt.lighter(theme.accent, 1.1) : theme.accent
                 Text { anchors.centerIn: parent; text: qsTr("Load into the editor"); color: theme.accentForeground; font.family: Pal.ui; font.weight: Font.DemiBold; font.pixelSize: 15 }
                 HoverHandler { id: loadHover }
-                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.loadRequested(page.selected) }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.loadRequested(page.current) }
+            }
+        }
+    }
+    // ── Deleting one of My presets ────────────────────────────────
+    Popup {
+        id: deleteConfirm
+        modal: true
+        anchors.centerIn: Overlay.overlay
+        width: Math.min(440, (Overlay.overlay ? Overlay.overlay.width : 480) - 40)
+        padding: 24
+        readonly property var target: page.mine ? page.current : null
+        readonly property bool inList: target !== null && setList.ids.indexOf(target.id) >= 0
+        background: Rectangle { radius: 22; color: Pal.cream }
+        contentItem: Column {
+            spacing: 14
+            Text { width: parent.width; wrapMode: Text.WordWrap; text: qsTr("Delete \"%1\"?").arg(deleteConfirm.target ? deleteConfirm.target.title : ""); color: Pal.ink; font.family: Pal.ui; font.weight: Font.Bold; font.pixelSize: 20 }
+            Text {
+                width: parent.width; wrapMode: Text.WordWrap; lineHeight: 1.15
+                text: qsTr("It is removed from My presets on this computer. Patches already written to the GT-1 stay there.")
+                      + (deleteConfirm.inList ? " " + qsTr("It also leaves the set list.") : "")
+                color: Pal.inkMuted; font.family: Pal.ui; font.pixelSize: 14
+            }
+            Row {
+                anchors.right: parent.right; spacing: 10
+                Rectangle {
+                    width: keepText.implicitWidth + 32; height: 40; radius: 20; color: keepHover.hovered ? "#14000000" : "transparent"; border.color: "#33000000"
+                    Text { id: keepText; anchors.centerIn: parent; text: qsTr("Cancel"); color: Pal.ink; font.family: Pal.ui; font.pixelSize: 14; font.weight: Font.DemiBold }
+                    HoverHandler { id: keepHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { onTapped: deleteConfirm.close() }
+                }
+                Rectangle {
+                    width: delText.implicitWidth + 32; height: 40; radius: 20; color: "#b3261e"
+                    Text { id: delText; anchors.centerIn: parent; text: qsTr("Delete"); color: "#ffffff"; font.family: Pal.ui; font.pixelSize: 14; font.weight: Font.DemiBold }
+                    HoverHandler { cursorShape: Qt.PointingHandCursor }
+                    TapHandler {
+                        enabled: !pedal.batchTotal
+                        onTapped: {
+                            const id = deleteConfirm.target ? deleteConfirm.target.id : ""
+                            deleteConfirm.close()
+                            if (!id) return
+                            setList.remove(id)
+                            userPresets.remove(id)
+                        }
+                    }
+                }
             }
         }
     }

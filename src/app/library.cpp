@@ -15,12 +15,15 @@ static QJsonArray readArray(const QString &path, const char *field) {
 Library::Library(QObject *parent)
     : QObject(parent),
       m_gear(readArray(QStringLiteral(":/data/gear.json"), "entries")),
-      m_presets(readArray(QStringLiteral(":/data/presets.json"), "presets")) {}
+      m_presets(readArray(QStringLiteral(":/data/presets.json"), "presets")) {
+    rebuild();
+}
 
 void Library::setLanguage(const QString &language) {
     if (language == m_language)
         return;
     m_language = language;
+    rebuild();
     emit changed();
 }
 
@@ -43,18 +46,13 @@ QVariantMap Library::localized(const QJsonObject &entry) const {
     return out;
 }
 
-QVariantList Library::gear() const {
-    QVariantList list;
+void Library::rebuild() {
+    m_gearList.clear();
     for (const auto &v : m_gear)
-        list.append(localized(v.toObject()));
-    return list;
-}
-
-QVariantList Library::presets() const {
-    QVariantList list;
+        m_gearList.append(localized(v.toObject()));
+    m_presetList.clear();
     for (const auto &v : m_presets)
-        list.append(localized(v.toObject()));
-    return list;
+        m_presetList.append(localized(v.toObject()));
 }
 
 QVariantMap Library::gearFor(const QString &blockId, const QString &typeName) const {

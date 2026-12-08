@@ -13,6 +13,7 @@
 #include "app/theme.h"
 #include "app/translator.h"
 #include "app/updater.h"
+#include "app/userpresets.h"
 #include "core/gt1blocks.h"
 #include "core/gt1device.h"
 #include "core/gt1params.h"
@@ -874,6 +875,84 @@ private slots:
         QCOMPARE(full.count(), 2);
         QCOMPARE(full.room(), 2);
         QVERIFY(!full.add("x"));
+    }
+
+    void keepsTheOwnersPresets() {
+        QTemporaryDir dir;
+        const QString file = dir.filePath("user-presets.json");
+        PatchModel model;
+        model.setType("preamp", "JC-120");
+        model.setValue("preamp", "gain", 77);
+        model.setName("MY CLEAN");
+        model.moveBlock("delay", 0);
+        QString id;
+        {
+            UserPresets presets(&model, file);
+            QCOMPARE(presets.count(), 0);
+            QVERIFY(!QFile::exists(file)); // nothing written until something is saved
+            QVERIFY(model.dirty());
+            id = presets.saveCurrent("  My   clean tone ", "For the verses");
+            QVERIFY(UserPresets::isUserId(id));
+            QCOMPARE(model.userPresetId(), id);
+            QVERIFY(!model.dirty());
+            const QVariantMap p = presets.find(id);
+            QCOMPARE(p.value("title").toString(), QString("My clean tone"));
+            QCOMPARE(p.value("song").toString(), QString("My clean tone"));
+            QCOMPARE(p.value("notes").toString(), QString("For the verses"));
+            QCOMPARE(p.value("patchName").toString(), QString("MY CLEAN"));
+            QVERIFY(p.value("user").toBool());
+            // The chain lists the blocks switched on, with their types and values.
+            bool preamp = false;
+            for (const QVariant &v : p.value("chain").toList()) {
+                const QVariantMap step = v.toMap();
+                if (step.value("block").toString() != "preamp")
+                    continue;
+                preamp = true;
+                QCOMPARE(step.value("type").toString(), QString("JC-120"));
+                QCOMPARE(step.value("params").toMap().value("gain").toString(), model.format("preamp", "gain", 77));
+            }
+            QVERIFY(preamp);
+        }
+
+        // Kept between runs; loading it back gives the patch as saved.
+        UserPresets again(&model, file);
+        QCOMPARE(again.count(), 1);
+        const gt1::Patch saved = model.patch();
+        model.newPatch();
+        QVERIFY(model.userPresetId().isEmpty());
+        model.loadRecipe(again.find(id));
+        QCOMPARE(model.userPresetId(), id);
+        QVERIFY(!model.dirty());
+        const QJsonObject before = saved.toTslParams(), after = model.patch().toTslParams();
+        for (auto it = before.begin(); it != before.end(); ++it)
+            QVERIFY2(after.value(it.key()) == it.value(), qPrintable(it.key()));
+        QVERIFY(model.patch().chain() == saved.chain());
+        QCOMPARE(model.name(), QString("MY CLEAN"));
+
+        // Update with the edited patch; an empty name keeps the old one.
+        model.setValue("preamp", "gain", 20);
+        QVERIFY(model.dirty());
+        QVERIFY(again.updateFromCurrent(id, "", "Softer"));
+        QVERIFY(!model.dirty());
+        QCOMPARE(again.find(id).value("title").toString(), QString("My clean tone"));
+        QCOMPARE(again.find(id).value("notes").toString(), QString("Softer"));
+        PatchModel other;
+        other.loadRecipe(again.find(id));
+        QCOMPARE(other.value("preamp", "gain"), 20);
+        QVERIFY(again.rename(id, "Verse", "x"));
+        QCOMPARE(again.find(id).value("title").toString(), QString("Verse"));
+        QVERIFY(!again.rename(id, "  ", "x"));
+        QVERIFY(!again.updateFromCurrent("user:nothere", "a", ""));
+        QVERIFY(!again.remove("satisfaction")); // a suggested preset's id
+
+        // Newest first; removing the one being edited leaves it unsaved.
+        QTest::qWait(5);
+        const QString second = again.add(gt1::Patch::initial(), "Second", "");
+        QCOMPARE(again.presets().first().toMap().value("id").toString(), second);
+        QVERIFY(again.remove(id));
+        QVERIFY(model.userPresetId().isEmpty());
+        QVERIFY(model.dirty());
+        QCOMPARE(UserPresets(nullptr, file).count(), 1);
     }
 
     void startsNewPatchesFromARealPatch() {

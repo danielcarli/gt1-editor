@@ -24,6 +24,9 @@ class PatchModel : public QObject {
     Q_PROPERTY(QString name READ name WRITE setName NOTIFY revisionChanged)
     Q_PROPERTY(bool dirty READ dirty NOTIFY revisionChanged)
     Q_PROPERTY(QUrl fileUrl READ fileUrl NOTIFY revisionChanged)
+    // The owner's preset this patch came from or was last saved as ("user:…"),
+    // empty otherwise. See UserPresets.
+    Q_PROPERTY(QString userPresetId READ userPresetId NOTIFY revisionChanged)
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
 
 public:
@@ -38,6 +41,7 @@ public:
     void setName(const QString &name);
     bool dirty() const { return m_dirty; }
     QUrl fileUrl() const { return m_fileUrl; }
+    QString userPresetId() const { return m_userPresetId; }
     QString lastError() const { return m_lastError; }
     const gt1::Patch &patch() const { return m_patch; }
 
@@ -63,8 +67,13 @@ public:
     Q_INVOKABLE void newPatch();
     Q_INVOKABLE bool openFile(const QUrl &url);
     Q_INVOKABLE bool saveFile(const QUrl &url);
-    // A suggested preset (see Library); replaces the patch being edited.
+    // A suggested preset (see Library) or one of the owner's own (see
+    // UserPresets); replaces the patch being edited.
     Q_INVOKABLE void loadRecipe(const QVariantMap &recipe);
+    // The patch was just stored as the owner's preset `id`: no unsaved changes.
+    void savedAsUserPreset(const QString &id);
+    // The owner's preset `id` was deleted: the patch no longer comes from it.
+    void userPresetRemoved(const QString &id);
     // A patch read from the pedal; replaces the patch being edited.
     void loadPatch(const gt1::Patch &patch);
 
@@ -75,7 +84,7 @@ signals:
     void lastErrorChanged();
 
 private:
-    void replace(const gt1::Patch &patch, const QUrl &url);
+    void replace(const gt1::Patch &patch, const QUrl &url, const QString &userPresetId = {});
     void focusFirst(const QString &blockId);
     void changed();
     void setError(const QString &error);
@@ -87,6 +96,7 @@ private:
     QString m_focusBlock = QStringLiteral("preamp");
     QString m_focusParam = QStringLiteral("gain");
     QUrl m_fileUrl;
+    QString m_userPresetId;
     QString m_lastError;
     bool m_dirty = false;
     int m_revision = 0;

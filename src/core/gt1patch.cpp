@@ -280,6 +280,14 @@ QStringList Patch::recipeProblems(const QJsonObject &recipe) {
 }
 
 Patch Patch::fromRecipe(const QJsonObject &recipe) {
+    // A preset of the owner's own: the whole patch, every parameter as saved.
+    if (recipe.value("tsl").isObject()) {
+        if (auto saved = fromTslParams(recipe.value("tsl").toObject())) {
+            if (const QString name = recipe.value("patchName").toString(); !name.isEmpty())
+                saved->setName(name);
+            return *saved;
+        }
+    }
     Patch p = initial();
     p.setName(recipe.value("patchName").toString(recipe.value("song").toString()));
     for (const auto &b : BlockTable::instance().blocks())

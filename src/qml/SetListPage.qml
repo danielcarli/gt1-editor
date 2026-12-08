@@ -3,8 +3,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-// Set list: suggested presets in the order they go into the GT-1's user
-// patches (U01-U99). Pick songs on the right, order them on the left, then
+// Set list: suggested presets and the owner's own (My presets) in the order
+// they go into the GT-1's user patches (U01-U99). Pick songs on the right, order them on the left, then
 // write them all; every slot is backed up before it is replaced.
 Item {
     id: page
@@ -12,7 +12,8 @@ Item {
     property string query: ""
     property string region: ""
     // library.presets converts every preset from C++ on each read: read it once.
-    readonly property var all: library.presets
+    // The owner's presets come first.
+    readonly property var all: userPresets.presets.concat(library.presets)
     readonly property var byId: {
         const map = {}
         for (const p of all) map[p.id] = p
@@ -23,11 +24,12 @@ Item {
         ? ({ id: id, custom: true, patchName: setList.customName(id) })
         : page.byId[id]).filter(p => !!p)
     readonly property int toWrite: entries.filter(e => !e.custom).length
-    readonly property var regions: [["", qsTr("All")], ["world", qsTr("International")], ["br", qsTr("Brazil")], ["fr", qsTr("France")], ["de", qsTr("Germany")], ["es", qsTr("Spain")], ["it", qsTr("Italy")]]
+    readonly property var regions: [["", qsTr("All")], ["mine", qsTr("My presets")], ["world", qsTr("International")], ["br", qsTr("Brazil")], ["fr", qsTr("France")], ["de", qsTr("Germany")], ["es", qsTr("Spain")], ["it", qsTr("Italy")]]
     readonly property var choices: all.filter(p => {
-        if (region && p.region !== region) return false
+        if (region === "mine") { if (!p.user) return false }
+        else if (region && p.region !== region) return false
         const q = query.trim().toLowerCase()
-        return !q || [p.song, p.artist, p.guitarist, p.patchName].join(" ").toLowerCase().indexOf(q) >= 0
+        return !q || [p.song, p.artist, p.guitarist, p.patchName, p.notes].join(" ").toLowerCase().indexOf(q) >= 0
     })
     readonly property bool connected: pedal.available
     readonly property bool working: pedal.batchTotal > 0
@@ -41,16 +43,18 @@ Item {
         else win.readSetListFromUnit()
     }
 
-    // The tag on each entry: one of the editor's presets, or another patch.
+    // The tag on each entry: one of the editor's presets, one of the owner's
+    // (My presets), or another patch.
     component Tag: Rectangle {
         property bool custom: false
+        property bool user: false
         implicitWidth: tagText.implicitWidth + 14; implicitHeight: 18; radius: 9
-        color: custom ? "transparent" : "#2a" + theme.accent.toString().slice(1)
+        color: custom ? "transparent" : user ? "#2a9fe0a0" : "#2a" + theme.accent.toString().slice(1)
         border.color: custom ? Pal.line : "transparent"
         Text {
             id: tagText; anchors.centerIn: parent
-            text: parent.custom ? qsTr("Custom") : qsTr("gt1-editor preset")
-            color: parent.custom ? Pal.muted : Qt.lighter(theme.accent, 1.3)
+            text: parent.custom ? qsTr("Custom") : parent.user ? qsTr("My preset") : qsTr("gt1-editor preset")
+            color: parent.custom ? Pal.muted : parent.user ? "#9fe0a0" : Qt.lighter(theme.accent, 1.3)
             font.family: Pal.ui; font.pixelSize: 10; font.weight: Font.DemiBold
         }
     }
@@ -198,11 +202,11 @@ Item {
                                 text: row.custom ? (page.connected && row.replaced ? row.replaced : row.modelData.patchName) || "—" : row.modelData.song
                                 color: Pal.text; font.family: row.custom ? Pal.mono : Pal.ui; font.weight: Font.DemiBold; font.pixelSize: 14
                             }
-                            Tag { id: rowTag; custom: row.custom; anchors.verticalCenter: parent.verticalCenter }
+                            Tag { id: rowTag; custom: row.custom; user: !!row.modelData.user; anchors.verticalCenter: parent.verticalCenter }
                         }
                         Text {
                             width: parent.width; elide: Text.ElideRight
-                            text: row.custom ? qsTr("Kept as it is on the GT-1") : row.modelData.artist + "  ·  " + row.modelData.patchName
+                            text: row.custom ? qsTr("Kept as it is on the GT-1") : (row.modelData.user ? qsTr("My preset") : row.modelData.artist) + "  ·  " + row.modelData.patchName
                             color: Pal.muted; font.family: Pal.ui; font.pixelSize: 11
                         }
                     }
@@ -298,7 +302,11 @@ Item {
                         Column {
                             x: 38; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 46
                             Text { width: parent.width; elide: Text.ElideRight; text: choice.modelData.song; color: Pal.text; font.family: Pal.ui; font.pixelSize: 13; font.weight: Font.DemiBold }
-                            Text { width: parent.width; elide: Text.ElideRight; text: choice.modelData.artist + (choice.modelData.year ? " · " + choice.modelData.year : ""); color: Pal.muted; font.family: Pal.ui; font.pixelSize: 11 }
+                            Text {
+                                width: parent.width; elide: Text.ElideRight
+                                text: choice.modelData.user ? qsTr("My preset") + " · " + choice.modelData.patchName : choice.modelData.artist + (choice.modelData.year ? " · " + choice.modelData.year : "")
+                                color: choice.modelData.user ? "#9fe0a0" : Pal.muted; font.family: Pal.ui; font.pixelSize: 11
+                            }
                         }
                         HoverHandler { id: choiceHover; cursorShape: choice.canAdd && !page.working ? Qt.PointingHandCursor : Qt.ArrowCursor }
                         TapHandler { enabled: choice.canAdd && !page.working; onTapped: setList.toggle(choice.modelData.id) }

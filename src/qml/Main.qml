@@ -24,7 +24,8 @@ ApplicationWindow {
     // list yet (another computer, a new install), this happens by itself the
     // first time the patch names are read.
     function readSetListFromUnit() {
-        const matched = setList.readFrom(device.userNames, library.presets)
+        // The owner's presets first: their names win over a suggestion's.
+        const matched = setList.readFrom(device.userNames, userPresets.presets.concat(library.presets))
         win.setListNotice = qsTr("Set list read from the GT-1: %1 of the editor's presets, %2 custom.").arg(matched).arg(setList.count - matched)
     }
     property string setListNotice: ""
@@ -58,15 +59,33 @@ ApplicationWindow {
         const a = pendingAction; pendingAction = null
         if (a) a()
     }
+    // Saves where the patch came from: its file and/or the owner's preset it
+    // was loaded from (My presets). With neither, asks for a file.
     function savePatch(then) {
         afterSave = then || null
+        const mine = patch.userPresetId !== "" && userPresets.contains(patch.userPresetId)
+        if (mine) {
+            const p = userPresets.find(patch.userPresetId)
+            userPresets.updateFromCurrent(p.id, p.title, p.notes || "")
+            presetBar.showSaved(p.title)
+        }
         if (patch.fileUrl.toString() !== "") {
             if (patch.saveFile(patch.fileUrl) && afterSave) afterSave()
+            afterSave = null
+        } else if (mine) {
+            if (afterSave) afterSave()
             afterSave = null
         } else {
             saveDialog.open()
         }
     }
+    // Shows the owner's presets in the Presets tab, on a given one.
+    function showUserPresets(id) {
+        win.tab = "presets"
+        presetsLoader.item.source = "mine"
+        if (id) presetsLoader.item.selectedMineId = id
+    }
+    property string lastUserPreset: ""
     // Switching patch on the GT-1 loads it into the editor.
     Connections {
         target: device
@@ -112,6 +131,7 @@ ApplicationWindow {
     Shortcut { sequences: [StandardKey.Open]; context: Qt.ApplicationShortcut; onActivated: win.guarded(() => openDialog.open()) }
     Shortcut { sequences: [StandardKey.Save]; context: Qt.ApplicationShortcut; onActivated: win.savePatch() }
     Shortcut { sequences: [StandardKey.SaveAs]; context: Qt.ApplicationShortcut; onActivated: saveDialog.open() }
+    Shortcut { sequence: "Ctrl+B"; context: Qt.ApplicationShortcut; autoRepeat: false; onActivated: userPresetDialog.begin() }
     Shortcut { sequence: "F1"; context: Qt.ApplicationShortcut; onActivated: win.tab = "help" }
     function moveSelected(delta) {
         const ids = patch.blocks.map(b => b.id)
@@ -141,6 +161,13 @@ ApplicationWindow {
         y: parent ? parent.height - height - 34 : 0
     }
     WriteDialog { id: writeDialog }
+    UserPresetDialog {
+        id: userPresetDialog
+        onSaved: id => {
+            win.lastUserPreset = id
+            if (!userPresetDialog.editOnly) presetBar.showSaved(userPresets.find(id).title)
+        }
+    }
     FileDialog {
         id: backupDialog
         title: qsTr("Restore a backup")
@@ -158,12 +185,31 @@ ApplicationWindow {
         if (dialog.startsWith("filter:")) { const f = dialog.slice(7).split(","); win.tab = "presets"; presetsLoader.item.region = f[0] || ""; presetsLoader.item.family = f[1] || "" }
         if (dialog === "names") { win.tab = "help"; helpLoader.item.category = "names" }
         if (dialog === "update") updatePopup.open()
+        // The owner's presets: a few made up here (kept in memory in screenshots).
+        if (dialog === "mypresets") win.screenshotUserPresets(3)
+        if (dialog === "saveuserpreset") win.screenshotUserPresets(0)
+        if (dialog === "mypresets") win.showUserPresets(userPresets.presets.length ? userPresets.presets[userPresets.presets.length - 1].id : "")
+        if (dialog === "saveuserpreset") userPresetDialog.begin()
         if (dialog === "pedalswitch") { patch.setValue("preamp", "gain", 80); win.guarded(() => pedal.openCurrent(), true) }
         if (dialog.startsWith("help:")) {
             const h = dialog.slice(5).split(","); win.tab = "help"; const help = helpLoader.item; help.category = h[0]
             if (h[1]) Qt.callLater(() => help.selected = help.shown.find(e => e.type === h[1]) || help.selected)
         }
         if (dialog.startsWith("restore:")) writeDialog.beginRestore("file://" + dialog.slice(8))
+    }
+    function screenshotUserPresets(count) {
+        if (userPresets.count > 0) return
+        const made = [
+            [qsTr("Clean for the verses"), qsTr("Neck pickup, light compression. Chorus only in the bridge."), "satisfaction"],
+            [qsTr("Lead with delay"), qsTr("Push the guitar volume to the top for the solo."), ""],
+            [qsTr("Rhythm crunch"), "", ""]
+        ]
+        for (const m of made.slice(0, count)) {
+            const suggested = library.presets.find(p => p.id === (m[2] || "")) || library.presets[made.indexOf(m) * 7]
+            patch.loadRecipe(suggested)
+            patch.name = m[0].toUpperCase()
+            userPresets.saveCurrent(m[0], m[1])
+        }
     }
     SaveChangesDialog {
         id: discardDialog
@@ -203,7 +249,7 @@ ApplicationWindow {
                         Row {
                             id: tabRow; anchors.centerIn: parent; spacing: 2
                             Repeater {
-                                model: [["editor", qsTr("Editor")], ["presets", win.narrow ? qsTr("Presets") : qsTr("Suggested presets")], ["setlist", setList.count ? qsTr("Set list") + " · " + setList.count : qsTr("Set list")], ["help", qsTr("Help")], ["credits", qsTr("Credits")]]
+                                model: [["editor", qsTr("Editor")], ["presets", qsTr("Presets")], ["setlist", setList.count ? qsTr("Set list") + " · " + setList.count : qsTr("Set list")], ["help", qsTr("Help")], ["credits", qsTr("Credits")]]
                                 Rectangle {
                                     readonly property bool current: win.tab === modelData[0]
                                     width: tabText.implicitWidth + 26; height: 28; radius: 14
@@ -274,7 +320,10 @@ ApplicationWindow {
                     spacing: win.short_ ? 8 : 12
 
                     PresetBar {
+                        id: presetBar
                         Layout.fillWidth: true
+                        onUserPresetRequested: userPresetDialog.begin()
+                        onUserPresetsShown: win.showUserPresets(win.lastUserPreset)
                         onNewRequested: win.guarded(() => patch.newPatch())
                         onOpenRequested: win.guarded(() => openDialog.open())
                         onSaveRequested: win.savePatch()
@@ -417,6 +466,7 @@ ApplicationWindow {
                             ["Ctrl+N", qsTr("New preset")],
                             ["Ctrl+O", qsTr("Open a preset")],
                             ["Ctrl+S", qsTr("Save the preset")],
+                            ["Ctrl+B", qsTr("Save to My presets")],
                             ["F1", qsTr("Help: every amp and effect")],
                             ["?", qsTr("Show or hide this help")],
                             ["Q", qsTr("Quit")]
