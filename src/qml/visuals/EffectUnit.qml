@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
+import QtQuick.Window
 import ".."
 
 // Delay or reverb drawn as a piece of gear, the way the preamp is drawn as an
@@ -168,10 +169,37 @@ Item {
                     Text { text: unit.source.format(unit.block.id, "time", unit.time); color: Pal.text; font.family: Pal.ui; font.weight: Font.Light; font.pixelSize: 38 }
                     Text { text: "ms"; color: theme.accent; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 14; anchors.baseline: parent.children[0].baseline }
                 }
+                // The sound travelling from one head to the other: 12 steps a
+                // second, for a few seconds after the delay is shown, switched
+                // on or its time changes. A smooth, endless animation made the
+                // whole window be drawn again 60 times a second (8.5% of a CPU
+                // core for as long as the delay was on the screen). Never in a
+                // picture (help cards), nor with the window minimized.
                 Rectangle {
+                    id: dot
+                    property real t: 0        // 0 at REC, 1 at PLAY
+                    property int remaining: 0      // ms still to play
+                    property real last: 0
+                    readonly property int travel: Math.max(250, unit.time)
+                    readonly property bool live: unit.on && unit.enabled && deck.visible
+                    function play() { if (live) remaining = Math.max(4000, 2 * travel) }
                     width: 9; height: 9; radius: 4.5; y: deck.topY - 4.5; color: "#e9e3d6"
-                    visible: unit.on
-                    NumberAnimation on x { from: deck.recX - 4.5; to: deck.playX - 4.5; loops: Animation.Infinite; duration: Math.max(250, unit.time); running: unit.on && deck.visible }
+                    x: deck.recX + (deck.playX - deck.recX) * t - 4.5
+                    visible: live && remaining > 0
+                    onLiveChanged: { t = 0; remaining = 0; play() }
+                    onTravelChanged: play()
+                    Component.onCompleted: play()
+                    Timer {
+                        interval: 83; repeat: true
+                        running: dot.visible && dot.Window.visibility !== Window.Minimized && dot.Window.visibility !== Window.Hidden
+                        onRunningChanged: dot.last = Date.now()
+                        onTriggered: {
+                            const now = Date.now(), passed = Math.min(250, now - dot.last)
+                            dot.last = now
+                            dot.t = (dot.t + passed / dot.travel) % 1
+                            dot.remaining -= passed
+                        }
+                    }
                 }
             }
         }

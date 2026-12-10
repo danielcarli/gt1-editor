@@ -24,6 +24,7 @@
         <file>qml/Pal.qml</file>
         <file>qml/Press.qml</file>
         <file>qml/KeyScroll.qml</file>
+        <file>qml/SlowBlink.qml</file>
         <file>qml/Readout.qml</file>
         <file>qml/SectionLabel.qml</file>
         <file>qml/SaveChangesDialog.qml</file>

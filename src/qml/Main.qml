@@ -288,8 +288,10 @@ ApplicationWindow {
                             id: pillRow; anchors.centerIn: parent; spacing: 9
                             Rectangle {
                                 width: 9; height: 9; radius: 4.5; anchors.verticalCenter: parent.verticalCenter
+                                id: stateDot
                                 color: ({ connected: Pal.green, error: Pal.red })[device.state] || Pal.amber
-                                SequentialAnimation on opacity { running: device.state === "searching" || device.state === "connecting"; loops: Animation.Infinite; NumberAnimation { to: 0.25; duration: 600 } NumberAnimation { to: 1; duration: 600 } }
+                                opacity: stateBlink.level
+                                SlowBlink { id: stateBlink; dot: stateDot; active: device.state === "searching" || device.state === "connecting" }
                             }
                             Text {
                                 Accessible.role: Accessible.StaticText; Accessible.name: text

@@ -40,8 +40,9 @@ Flickable {
                 color: side.connected ? theme.accent : Pal.cream2
                 Row {
                     id: liveRow; anchors.centerIn: parent; spacing: 6
-                    Rectangle { width: 6; height: 6; radius: 3; anchors.verticalCenter: parent.verticalCenter; color: side.connected ? theme.accentForeground : "#8a8274"
-                        SequentialAnimation on opacity { running: side.connected; loops: Animation.Infinite; NumberAnimation { to: 0.2; duration: 700 } NumberAnimation { to: 1; duration: 700 } } }
+                    Rectangle { id: liveDot; width: 6; height: 6; radius: 3; anchors.verticalCenter: parent.verticalCenter; color: side.connected ? theme.accentForeground : "#8a8274"
+                        opacity: liveBlink.level
+                        SlowBlink { id: liveBlink; dot: liveDot; active: side.connected; low: 0.2 } }
                     Text { Accessible.role: Accessible.StaticText; Accessible.name: text; text: qsTr("LIVE"); color: side.connected ? theme.accentForeground : "#8a8274"; font.family: Pal.label; font.weight: Font.DemiBold; font.pixelSize: 11; font.letterSpacing: 1.5 }
                 }
             }

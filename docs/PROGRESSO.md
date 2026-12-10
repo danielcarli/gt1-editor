@@ -273,6 +273,15 @@ Fase atual: **v0.3: editor de presets, presets sugeridos, ajuda, 6 idiomas, list
 - `TapeLoop` e `ReverbRoom` saíram; os desenhos deles foram para dentro da janela do `EffectUnit`. A chave ON do aparelho liga e desliga o bloco e é alcançável pelo teclado, como a do amp.
 - Capturas do README regeneradas nos 6 idiomas. Versão 0.5.2, tag `v0.5.2`.
 
+### 2026-12-09 (análise de desempenho e animações mais baratas)
+- Medido no Windows (16 núcleos, sem a GT-1 ligada). Antes: parado procurando a pedaleira gastava 8 a 10% de um núcleo; com o delay ligado e à mostra, 8,5%; 315 a 320 MB de memória. A causa da CPU: três animações contínuas (ponto de "procurando", ponto "AO VIVO" com a pedaleira conectada, ponto que viaja no delay). Qualquer coisa que se move faz a janela inteira ser redesenhada, 60 vezes por segundo numa animação suave; o custo cai na proporção da taxa (medido: 60/s 9,5%, 30/s 5,2%, 20/s 4,2%, 12/s 2,6%, 6/s 1,7%, 2/s perto de 0). Um GIF animado teria o mesmo custo na mesma taxa.
+- Corrigido: os dois pontos de estado piscam 2 vezes por segundo (`SlowBlink.qml`), parados com a janela minimizada ou escondida e nas capturas. O ponto do delay anda a 12 passos por segundo, por 4 s (ou duas viagens) depois que o delay aparece, é ligado ou muda de Time, e então para; nunca nos cartões da Ajuda.
+- Depois: parada, a janela é redesenhada 2 vezes por segundo (eram 60), contado pelo registro do Qt (`qt.scenegraph.time.renderloop`); com o delay à mostra, o ponto anda ~6 s e para. A CPU parada fica em geral entre 0 e 1,5% de um núcleo (0,2% numa série de 16 s sem interferência). Algumas leituras isoladas deram 3% e uma deu 9%, sem causa confirmada (suspeita: mouse sobre a janela ou uso do computador durante a medição); a contagem de quadros não mostrou redesenho a mais. A memória não mudou (~320 MB).
+- `bin\measure.ps1` (Linux: `bin/measure`, escrito mas ainda não rodado) repete a medição: CPU da abertura, repouso (mediana de três janelas de 5 s) e memória, em quatro situações. Para isso, `--select` vale também fora das capturas e há `--on <blocos>`.
+- Não medido: com a GT-1 conectada (o ponto "AO VIVO" foi corrigido pelo mesmo mecanismo, sem medição), uso de GPU, máquina mais lenta, Linux e macOS.
+- Fica para depois (ver TODO): a aba Ajuda responde por ~114 MB e ~1,7 s dos ~3,3 s de CPU da abertura, porque cada cartão desenha o aparelho inteiro no tamanho natural (352 dos 369 Canvas, 11,6 de 12,5 megapixels). Presets e Meus presets: ~14 MB; Repertório: ~12 MB; só o editor: 183 MB. Abertura até o primeiro quadro: ~1,9 s; dados: ~30 ms; girar um knob: 1,3 ms por valor; trocar de bloco: 7,5 ms.
+- Capturas do README regeneradas nos 6 idiomas. Versão 0.5.3, tag `v0.5.3`.
+
 ## Próximos passos
 1. **Repetir a gravação** de um patch com a versão corrigida, num slot sem importância (o U01 já foi restaurado). A gravação do repertório já foi testada pelo dono.
 2. Conferir a cadeia na tela MEMORY EDIT e os demais testes da §10 do rascunho.

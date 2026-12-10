@@ -34,3 +34,15 @@
 - [x] Abas pelo teclado, como num navegador: Ctrl+Tab / Ctrl+Shift+Tab, Ctrl+PgDn / Ctrl+PgUp, Ctrl+1 a Ctrl+8, Ctrl+9 (última)
 - [x] Todas as funções pelo teclado (Tab, Enter/Espaço, setas nas listas) e nomes, tipos e estados para leitor de telas
 - [ ] Dono: testar com um leitor de telas de verdade (NVDA ou Narrador do Windows) e dizer o que soa estranho ou falta
+
+## Desempenho (9 dez 2026)
+
+Medições e o que já foi feito em `docs/PROGRESSO.md`. Repetir com `bin/measure` (Windows: `bin\measure.ps1`).
+
+- [x] Animações contínuas trocadas por versões de baixa taxa (pontos de estado a 2 por segundo; ponto do delay a 12 por segundo, parando sozinho)
+- [x] Script de medição em `bin/`
+- [ ] Miniaturas da Ajuda como imagem, desenhadas uma vez no tamanho do cartão (hoje ~114 MB e metade da CPU da abertura); conferir as 125 miniaturas
+- [ ] Opcional: não remontar a lista de blocos nem refazer a busca do texto de ajuda a cada valor de knob
+- [ ] Opcional: guardar presets e equipamentos numa forma só (hoje ficam em JSON e em lista convertida)
+- [ ] Opcional: investigar os 183 MB do editor sozinho (quanto é do Qt)
+- [ ] Dono: rodar `bin\measure.ps1` com a GT-1 conectada e, se puder, numa máquina mais lenta; rodar `bin/measure` no Linux (ainda não testado)

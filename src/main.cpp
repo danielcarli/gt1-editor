@@ -43,7 +43,7 @@ int main(int argc, char *argv[]) {
 
     QGuiApplication app(argc, argv);
     app.setApplicationName("gt1-editor");
-    app.setApplicationVersion("0.5.2");
+    app.setApplicationVersion("0.5.3");
 
     // Matches the window to gt1-editor.desktop, so the compositor (Wayland
     // app_id) and the launcher pick up the installed icon.
@@ -55,13 +55,14 @@ int main(int argc, char *argv[]) {
     cli.addVersionOption();
     QCommandLineOption shotOption("screenshot", "Render offscreen, save a PNG and quit.", "file");
     QCommandLineOption sizeOption("size", "Window size for --screenshot, WIDTHxHEIGHT.", "size", "1342x714");
-    QCommandLineOption selectOption("select", "Block to select for --screenshot.", "block");
+    QCommandLineOption selectOption("select", "Block to select at start (screenshots, bin/measure).", "block");
+    QCommandLineOption onOption("on", "Blocks to switch on at start, comma-separated (screenshots, bin/measure).", "blocks");
     QCommandLineOption tabOption("tab", "Tab to show for --screenshot: editor, mine, presets, setlist, help, credits.", "tab");
     QCommandLineOption languageOption("language", "Interface language (en, pt-BR, fr, de, es, it) instead of the system's.", "code");
     QCommandLineOption offlineOption("offline", "Do not look for the GT-1 (reproducible screenshots).");
     QCommandLineOption setListOption("setlist", "Set list for --screenshot: comma-separated preset ids, or custom:NAME for a kept slot (not saved).", "ids");
     QCommandLineOption dialogOption("dialog", "Dialog to open for --screenshot: write, confirm, names, setlist, filter:<country>,<genre family>, help:<category>,<type>, update, pedalswitch, restore:<backup.bin>, mypresets, saveuserpreset, import:<file.tsl>.", "dialog");
-    cli.addOptions({shotOption, sizeOption, selectOption, tabOption, setListOption, dialogOption, offlineOption, languageOption});
+    cli.addOptions({shotOption, sizeOption, selectOption, onOption, tabOption, setListOption, dialogOption, offlineOption, languageOption});
     cli.process(app);
 
     // One copy at a time: a second launch asks the running one to come to
@@ -211,12 +212,16 @@ int main(int argc, char *argv[]) {
     if (!cli.isSet(offlineOption))
         device.start();
 
+    if (cli.isSet(selectOption))
+        patch.select(cli.value(selectOption));
+    for (const QString &id : cli.value(onOption).split(',', Qt::SkipEmptyParts))
+        if (!patch.isOn(id))
+            patch.toggle(id);
+
     if (cli.isSet(shotOption)) {
         const auto size = cli.value(sizeOption).split('x');
         if (size.size() == 2)
             window->resize(size[0].toInt(), size[1].toInt());
-        if (cli.isSet(selectOption))
-            patch.select(cli.value(selectOption));
         if (cli.isSet(tabOption))
             window->setProperty("tab", cli.value(tabOption));
         if (cli.isSet(dialogOption))

@@ -135,9 +135,10 @@ build/gt1-editor
 bin/test             # pruebas, offscreen
 bin/install          # Arch/Omarchy: paquete con makepkg desde este árbol
 bin/screenshots      # genera las imágenes de este README en los 6 idiomas
+bin/measure          # mide la CPU y la memoria, para comparar antes y después de un cambio
 ```
 
-`build/gt1-editor --screenshot out.png [--size 1342x714] [--select delay] [--tab editor|presets|setlist|help] [--setlist id1,id2…] [--dialog …] [--language es] [--offline]` renderiza sin abrir ventana.
+`build/gt1-editor --screenshot out.png [--size 1342x714] [--select delay] [--on delay] [--tab editor|presets|setlist|help] [--setlist id1,id2…] [--dialog …] [--language es] [--offline]` renderiza sin abrir ventana.
 
 Los paquetes se generan en la CI (`.github/workflows/build.yml`): `packaging/linux` (`.deb`/`.rpm` con nfpm), `packaging/windows` (Inno Setup) y `packaging/aur`. Un tag `v*` publica todo en una Release de GitHub. La documentación interna (`docs/`) está en portugués.
 

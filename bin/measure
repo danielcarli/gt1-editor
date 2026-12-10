@@ -1,0 +1,54 @@
+#!/bin/bash
+# Measures the editor's CPU and memory in a few situations, to compare before
+# and after a change (each round's numbers are in docs/PROGRESSO.md). Uses the
+# editor built by bin/build and takes about a minute and a half.
+# Windows: bin\measure.ps1.
+#
+# The idle figure is the median of three windows, so one burst (the mouse over
+# the window, another program) does not count. Still, use the computer as
+# little as you can while it runs.
+#
+# Close the editor first: only one copy runs at a time. Windows open and close
+# by themselves while it runs; leave them alone and keep them in view.
+set -u
+cd "$(dirname "$0")/.."
+exe=build/gt1-editor
+[ -x "$exe" ] || { echo "Not built yet: run bin/build"; exit 1; }
+pgrep -x gt1-editor >/dev/null && { echo "Close the editor first: only one copy runs at a time."; exit 1; }
+
+start_seconds=10   # the start-up, and time to settle
+idle_seconds=5     # each of the three windows
+ticks=$(getconf CLK_TCK)
+
+# Processor time of a process so far, in ms (utime + stime of /proc/PID/stat).
+cpu_ms() {
+  local rest
+  rest=$(sed 's/^.*) //' "/proc/$1/stat") || return
+  set -- $rest
+  echo $(( ($12 + $13) * 1000 / ticks ))
+}
+
+printf '%-62s %14s %17s %12s\n' "Scenario" "Start CPU (ms)" "Idle (% of core)" "Memory (MB)"
+measure() {
+  local label=$1; shift
+  "$exe" "$@" >/dev/null 2>&1 &
+  local pid=$!
+  sleep "$start_seconds"
+  local start before after idle
+  start=$(cpu_ms "$pid")
+  idle=$(for n in 1 2 3; do
+    before=$(cpu_ms "$pid"); sleep "$idle_seconds"; after=$(cpu_ms "$pid")
+    echo $((after - before))
+  done | sort -n | sed -n 2p)
+  local memory
+  memory=$(awk '/^VmRSS:/ { print int($2 / 1024) }' "/proc/$pid/status")
+  printf '%-62s %14s %17s %12s\n' "$label" "$start" \
+    "$(awk -v ms="$idle" -v s="$idle_seconds" 'BEGIN { printf "%.1f", ms / (s * 10) }')" "$memory"
+  kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null
+  sleep 1
+}
+
+measure "As started (looks for the GT-1; connects if it is plugged in)"
+measure "Offline (no MIDI)" --offline
+measure "Delay on and shown" --offline --select delay --on delay
+echo "Start CPU: processor time in the first $start_seconds s. Idle: share of one core, median of three windows of $idle_seconds s. Memory: resident set."
